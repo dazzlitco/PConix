@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-027 | 2026-12-01 | Can my PC run it; Phase 2 complete | 7 games from Steam; GPU check via one Tom's legacy table (82 cards); Phase 2 done |
 | R-026 | 2026-12-01 | Mini PC database + 7 mini PC guides | 6 mini PCs sourced; N150, Home Assistant, Plex, Jellyfin, home server, emulation, Proxmox requirements |
 | R-025 | 2026-12-01 | 3 LLM guides | Best local LLMs (by memory), best for coding, best open-source LLMs |
 | R-024 | 2026-12-01 | 2 GPU buying guides | Best GPU for AI; Best budget GPU for AI; launch prices added to GPU data |
@@ -44,6 +45,39 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-027 · 2026-12-01 · Can my PC run it; Phase 2 complete
+
+**Done**
+- Data:
+  - `benchmarks.json` gained 82 rows from the Tom's Hardware 2022–2024 GPU hierarchy at 1080p Medium: geometric mean over 8 games on a Core i9-12900K, covering GTX 900 to RTX 40, RX 500 to RX 7000 and Arc A. They are kept apart from the modern suite by the `game` field. The FPS calculator and its test now filter to the 11-game suite, and its table still shows 48 cards.
+  - Left out: GTX 1060 3GB and GTX 1050 (Tom's notes they couldn't run all tests, so their scores are skewed), GT 1030, and the RX 550 row (unclear column).
+  - `src/data/game-requirements.json`: minimum and recommended specs for 7 games, worded as on each Steam store page: Marvel Rivals, Black Myth: Wukong, Palworld, Forza Horizon 5, Apex Legends, Overwatch 2 and Counter-Strike 2. New `gameReqs` collection.
+- Logic: `src/tools/can-my-pc-run-it/logic.ts`.
+  - The GPU meets a tier if its score is at least the lowest-scoring listed card that is in the table.
+  - The result is "unknown" if no listed card is in the table (Apex minimum, Overwatch 2 minimum, CS2).
+  - RAM is checked numerically. The CPU is shown, never auto-judged.
+  - 6 new tests, including that every listed card exists in the data; 64 in total.
+- `/tools/can-my-pc-run-it/` (keyword "can my pc run it", 12,100 / KD 38).
+  - Inputs: GPU dropdown by vendor and RAM chips.
+  - Summary: number of games at recommended settings.
+  - A card per game with a status badge and minimum and recommended rows, with ✓/✗/? marks, CPU and storage.
+  - Below the tool: method, list of games with sources, and FAQ.
+- Brief: data files and shapes updated. Tools hub description now names the new tool.
+- Checks: build 0 errors; 64 tests pass; no broken links in 55 pages. Renders at 360px and 1280px with no overflow and no placeholders; no script errors.
+  - GTX 1660 Super with 16 GB: 3 of 7 recommended, 3 minimum, 1 to check manually.
+  - RTX 3060 Ti with 32 GB: 6 of 7 recommended.
+
+**Findings**
+- Steam's age gate blocks the store pages of mature-rated games (Cyberpunk 2077, Elden Ring, Baldur's Gate 3, Red Dead Redemption 2). Their Steam News posts didn't include the figures as text, so these games are left out for now. The page says so.
+- The legacy table also covers the GPUs needed for a future bottleneck page; per-CPU FPS data is still missing (D-020 stands).
+
+**Decisions**
+- D-022: "Can my PC run it" compares GPUs only within one benchmark table. The bar is the weakest listed card that is in the table; "unknown" when none are. CPU is never auto-judged.
+
+**Phase 2 status:** complete. All Phase 2 pages from the plan are live: #18–36 and the data hub and data pages #44–47.
+
+---
 
 ### R-026 · 2026-12-01 · Mini PC database and mini PC guides
 
@@ -648,6 +682,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-022 | 2026-12-01 | Can my PC run it: GPU compared within one benchmark table; bar = weakest listed card in table; CPU never auto-judged | R-027 |
 | D-021 | 2026-12-01 | Buying guides pick on published specs, cited benchmarks and launch prices only (no testing claims) until we test | R-024 |
 | D-020 | 2026-12-01 | Hold the bottleneck calculator until a CPU FPS source matches the GPU data; no combining mismatched suites | R-017 |
 | D-019 | 2026-12-01 | PSU tier derived from Cybenetics hold-up, PWR_OK and 12V ripple vs Intel ATX v3 limits; never stored | R-016 |

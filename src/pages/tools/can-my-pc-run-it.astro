@@ -1,0 +1,45 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import CanRunIt from '@/tools/can-my-pc-run-it/CanRunIt.astro';
+import { getCollection } from 'astro:content';
+import { liveLinks } from '@/lib/catalog';
+import { formatDate } from '@/lib/site';
+import type { GameReq } from '@/tools/can-my-pc-run-it/logic';
+
+const games = (await getCollection('gameReqs', ({ data }) => !data.example)).map((e) => e.data).sort((a, b) => a.name.localeCompare(b.name));
+const legacy = (await getCollection('benchmarks', ({ data }) => !data.example && data.game.includes('legacy'))).map((e) => e.data);
+const scores = Object.fromEntries(legacy.map((b) => [b.gpu, b.avgFps]));
+const checked = new Date(Math.max(...games.map((g) => g.checked.getTime())));
+const legacySource = legacy[0]!.source;
+---
+<ToolLayout
+  title="Can My PC Run It? Check Your GPU and RAM Against Game Requirements"
+  description={`Can your PC run it? Pick your graphics card and RAM to check them against the official requirements of ${games.length} popular PC games, using benchmark data.`}
+  h1="Can my PC run it?"
+  intro="Pick your graphics card and how much RAM you have to see which games your PC meets at minimum and recommended settings. Your card is compared with each game's listed cards using one consistent benchmark, not a guess."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Can my PC run it' }]}
+  relatedTools={liveLinks(['/tools/fps-calculator/', '/tools/refresh-rate-test/'])}
+  faq={[
+    { q: 'How does this compare graphics cards?', a: 'Your card and the cards a game lists are looked up in the same benchmark table: Tom\'s Hardware\'s 2022–2024 GPU hierarchy, 1080p Medium, 8 games on one test PC. Your card meets a requirement if it scores at least as high as the weakest card the game lists.' },
+    { q: 'Why does it say "check manually" for some games?', a: 'Some games describe their graphics requirement by features (for example "1 GB of video memory, DirectX 11") or name cards too old for our benchmark data. We show the requirement instead of guessing.' },
+    { q: 'Why is my processor not checked?', a: 'We do not have one consistent benchmark covering the processors that games list, so we show each game\'s processor requirement for you to compare yourself.' },
+    { q: 'My card is an RTX 50 or RX 9000. Why is it missing?', a: 'Those cards are newer than the benchmark table this tool uses. For their gaming performance, see the FPS calculator.' },
+  ]}
+>
+  <CanRunIt slot="tool" games={games as GameReq[]} scores={scores} />
+
+  <h2 style="margin-top:0">How it works</h2>
+  <ol>
+    <li><strong>Requirements</strong> come from each game's official Steam store page, worded exactly as the publisher lists them.</li>
+    <li><strong>Graphics cards</strong> are compared using one benchmark table, <a href={legacySource} rel="nofollow">Tom's Hardware's 2022–2024 GPU hierarchy</a>, at 1080p Medium. Every card in it was tested with the same 8 games on the same PC (Core i9-12900K), so scores are directly comparable.</li>
+    <li><strong>The bar for each tier</strong> is the weakest card the game lists that is in the table. Games list roughly equivalent cards from NVIDIA, AMD and Intel, so matching the weakest of them is enough.</li>
+    <li><strong>Memory</strong> is checked against the listed amount. <strong>Processor and storage</strong> are shown for you to check.</li>
+  </ol>
+  <p>Meeting the recommended specs usually means smooth play at the publisher's recommended settings, but performance also depends on your processor, resolution and settings. For frame rates by card, see the <a href="/tools/fps-calculator/">FPS calculator</a>.</p>
+
+  <h2>Games covered</h2>
+  <ul>
+    {games.map((g) => <li><a href={g.source} rel="nofollow">{g.name}</a> (Steam store page, checked {formatDate(g.checked)})</li>)}
+  </ul>
+  <p class="small muted">Some popular games are not included yet because their store pages sit behind an age check our tools cannot pass. Requirements last checked {formatDate(checked)}.</p>
+</ToolLayout>

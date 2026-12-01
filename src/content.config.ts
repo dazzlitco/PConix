@@ -179,4 +179,19 @@ const llmModels = defineCollection({
   }),
 });
 
-export const collections = { guides, hubs, pages, games, psus, gpus, benchmarks, minipcs, llmModels };
+const reqTier = z.object({
+  cpu: z.string(),
+  ramGB: z.number().positive(),
+  /** The graphics requirement exactly as the store page words it. */
+  gpuText: z.string(),
+  /** Listed cards that appear in the legacy benchmark table (exact names); empty when none can be compared. */
+  gpus: z.array(z.string()),
+  storageGB: z.number().positive(),
+});
+
+const gameReqs = defineCollection({
+  loader: file('src/data/game-requirements.json'),
+  schema: z.object({ id: z.string(), name: z.string(), min: reqTier, rec: reqTier.optional(), ...sourced }),
+});
+
+export const collections = { guides, hubs, pages, games, psus, gpus, benchmarks, minipcs, llmModels, gameReqs };

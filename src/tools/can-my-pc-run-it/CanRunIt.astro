@@ -1,0 +1,118 @@
+---
+/** Can my PC run it widget: pick a graphics card and RAM, see each game's result. */
+import type { GameReq, Scores } from './logic';
+import { vendorOf } from '../fps-calculator/logic';
+interface Props { games: GameReq[]; scores: Scores; gpu?: string }
+const { games, scores, gpu = 'GeForce GTX 1660 Super' } = Astro.props;
+const cards = Object.keys(scores).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const vendors = ['NVIDIA', 'AMD', 'Intel'] as const;
+const rams = [8, 16, 32, 64];
+const tierRows = (label: string, t: GameReq['min']) => ({ label, t });
+---
+<div class="cmr stack" style="gap:20px" data-games={JSON.stringify(games)} data-scores={JSON.stringify(scores)}>
+  <div class="tool-shell">
+    <div class="tool-inputs">
+      <div class="field" style="flex:none">
+        <label for="cmr-gpu">Your graphics card</label>
+        <select id="cmr-gpu" class="input select" data-input="gpu">
+          {vendors.map((v) => (
+            <optgroup label={v}>{cards.filter((c) => vendorOf(c) === v).map((c) => <option value={c} selected={c === gpu}>{c}</option>)}</optgroup>
+          ))}
+        </select>
+        <span class="small muted">Covers GTX 900 to RTX 40, RX 500 to RX 7000 and Arc A-series. RTX 50 and RX 9000 cards are not in this dataset yet.</span>
+      </div>
+      <fieldset>
+        <legend>Your RAM (GB)</legend>
+        <div class="chips">{rams.map((r) => <button type="button" class="chip" data-ram={r} aria-pressed={r === 16 ? 'true' : 'false'}>{r}</button>)}</div>
+      </fieldset>
+      <p class="small muted" style="margin:0">Processor requirements are shown for each game, but not checked automatically: compare them with your own processor.</p>
+    </div>
+    <div class="tool-output" aria-live="polite">
+      <span class="label">Games at recommended settings or better</span>
+      <span class="result" data-out="rec">—</span>
+      <span class="label" data-out="summary"></span>
+    </div>
+  </div>
+
+  <ul class="games">
+    {games.map((g) => (
+      <li class="card game" data-game={g.id}>
+        <div class="game-head">
+          <span class="game-name">{g.name}</span>
+          <span class="badge" data-out="badge">—</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table req">
+            <thead><tr><th scope="col"></th><th scope="col">Graphics</th><th scope="col">Memory</th><th scope="col">Processor (check yourself)</th><th scope="col">Storage</th></tr></thead>
+            <tbody>
+              {[tierRows('Minimum', g.min), ...(g.rec ? [tierRows('Recommended', g.rec)] : [])].map(({ label, t }) => (
+                <tr data-tier={label === 'Minimum' ? 'min' : 'rec'}>
+                  <th scope="row">{label}</th>
+                  <td><span class="mark" data-mark="gpu"></span> {t.gpuText}</td>
+                  <td><span class="mark" data-mark="ram"></span> {t.ramGB} GB</td>
+                  <td>{t.cpu}</td>
+                  <td>{t.storageGB} GB</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  import { gpuMeets, ramMeets, gameResult, type GameReq, type Scores, type Verdict } from './logic';
+  const MARK: Record<Verdict, string> = { yes: '✓', no: '✗', unknown: '?' };
+  const LABEL = { recommended: 'Recommended or better', minimum: 'Meets minimum', below: 'Below minimum', unknown: 'Check manually' } as const;
+  for (const root of document.querySelectorAll<HTMLElement>('.cmr')) {
+    const games: GameReq[] = JSON.parse(root.dataset.games ?? '[]');
+    const scores: Scores = JSON.parse(root.dataset.scores ?? '{}');
+    const sel = root.querySelector<HTMLSelectElement>('[data-input="gpu"]')!;
+    let ram = 16;
+    const render = () => {
+      root.querySelectorAll<HTMLButtonElement>('[data-ram]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.ram) === ram)));
+      const counts = { recommended: 0, minimum: 0, below: 0, unknown: 0 };
+      for (const g of games) {
+        const li = root.querySelector<HTMLElement>(`[data-game="${g.id}"]`)!;
+        const res = gameResult(sel.value, ram, g, scores);
+        counts[res]++;
+        const badge = li.querySelector<HTMLElement>('[data-out="badge"]')!;
+        badge.textContent = LABEL[res];
+        badge.dataset.state = res;
+        for (const [key, tier] of [['min', g.min], ['rec', g.rec]] as const) {
+          const row = li.querySelector<HTMLElement>(`tr[data-tier="${key}"]`);
+          if (!row || !tier) continue;
+          const gv = gpuMeets(sel.value, tier, scores), rv = ramMeets(ram, tier);
+          const gm = row.querySelector<HTMLElement>('[data-mark="gpu"]')!, rm = row.querySelector<HTMLElement>('[data-mark="ram"]')!;
+          gm.textContent = MARK[gv]; gm.dataset.state = gv; gm.title = gv === 'unknown' ? 'None of these cards are in our benchmark data' : '';
+          rm.textContent = MARK[rv]; rm.dataset.state = rv;
+        }
+      }
+      root.querySelector('[data-out="rec"]')!.textContent = `${counts.recommended} of ${games.length}`;
+      root.querySelector('[data-out="summary"]')!.textContent = `${counts.minimum} more at minimum, ${counts.below} below minimum, ${counts.unknown} to check manually`;
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-ram]').forEach((b) => b.addEventListener('click', () => { ram = Number(b.dataset.ram); render(); }));
+    sel.addEventListener('change', render);
+    render();
+  }
+</script>
+
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .select { font-family: var(--font-body); font-size: 16px; cursor: pointer; }
+  .games { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .game { padding: 18px; gap: 12px; }
+  .game-head { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+  .game-name { font-family: var(--font-heading); font-weight: 600; font-size: 18px; }
+  .badge { font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--color-surface-sunken); }
+  .badge[data-state='recommended'] { background: var(--color-good); color: #fff; }
+  .badge[data-state='minimum'] { background: var(--color-tier-c); color: var(--color-text); }
+  .badge[data-state='below'] { background: var(--color-bad); color: #fff; }
+  .req { min-width: 640px; font-size: 14px; }
+  .mark { font-weight: 700; }
+  .mark[data-state='yes'] { color: var(--color-good); }
+  .mark[data-state='no'] { color: var(--color-bad); }
+  .mark[data-state='unknown'] { color: var(--color-text-muted); }
+</style>

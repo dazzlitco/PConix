@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { groupByGpu, vendorOf, percentOfTop, refreshTarget, nearestCards, type BenchRow } from '../src/tools/fps-calculator/logic';
 import benchmarks from '../src/data/benchmarks.json';
 
-const rows = benchmarks as unknown as BenchRow[];
+const modern = benchmarks.filter((b) => b.game.includes('11-game'));
+const rows = modern as unknown as BenchRow[];
 const list = groupByGpu(rows);
 
 describe('benchmarks.json', () => {
   it('has all three resolutions for every GPU, and unique ids', () => {
-    expect(list.length * 3).toBe(benchmarks.length);
+    expect(list.length * 3).toBe(modern.length);
     expect(new Set(benchmarks.map((b) => b.id)).size).toBe(benchmarks.length);
   });
   it('matches spot-checked rows from the cited Tom\'s Hardware table', () => {
@@ -16,7 +17,7 @@ describe('benchmarks.json', () => {
     expect(list.find((g) => g.gpu === 'GeForce RTX 5090')!.fps['1080p']).toBe(203.8);
   });
   it('every record cites the source and has positive FPS', () => {
-    for (const b of benchmarks) {
+    for (const b of modern) {
       expect(b.source).toMatch(/^https:\/\/www\.tomshardware\.com\//);
       expect(b.avgFps).toBeGreaterThan(0);
     }

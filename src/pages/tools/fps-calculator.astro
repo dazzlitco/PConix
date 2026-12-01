@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import { liveLinks } from '@/lib/catalog';
 import { formatDate } from '@/lib/site';
 
-const entries = (await getCollection('benchmarks', ({ data }) => !data.example)).map((e) => e.data);
+const entries = (await getCollection('benchmarks', ({ data }) => !data.example && data.game.includes('11-game'))).map((e) => e.data);
 const list = groupByGpu(entries as BenchRow[]);
 const meta = entries[0]!;
 const checked = new Date(Math.max(...entries.map((e) => e.checked.getTime())));

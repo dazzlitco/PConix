@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-026)
-**Phase:** 2 · Pillars, started. Phase 1: 15 of 17 pages live (bottleneck calculator and Roblox page held). Phase 2: RAID, PPI, electricity cost and LLM VRAM calculators, Data hub and 2 more data pages live.
+**Last updated:** 2026-12-01 (session R-027)
+**Phase:** 2 · Pillars, **complete**. 48 of 55 pages live. Phase 1: 15 of 17 (bottleneck calculator and Roblox page held). Phase 2: all pages live. Next: Phase 3.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -20,10 +20,10 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Home page | Built |
 | Trust pages | Built, no placeholders |
 | Search and 404 | Built |
-| Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, RAID, PPI, electricity cost and LLM VRAM calculators, dead pixel, refresh rate, double click |
+| Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, Can my PC run it, RAID, PPI, electricity cost and LLM VRAM calculators, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
 | Hubs live | Tools, Mini PC & Homelab, Local AI, Data |
-| Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 rows (48 GPUs, Tom's Hardware); `llm-models.json` 8 models; `gpus.json` 25 cards; `minipcs.json` 6 mini PCs |
+| Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 modern rows (48 GPUs) + 82 legacy rows (Tom's Hardware); `game-requirements.json` 7 games (Steam); `llm-models.json` 8 models; `gpus.json` 25 cards; `minipcs.json` 6 mini PCs |
 | Link check | `npm run check:links`: 0 broken |
 | Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
 | Indexing | Blocked site-wide until launch (`SITE.noindex = true`) |
@@ -55,16 +55,20 @@ This file shows where the project stands right now. It is rewritten at the end o
   1. Wait for a source with per-CPU FPS limits that matches the GPU data
   2. Ship it as a guide instead: how to check whether your CPU or GPU limits FPS (the GPU usage method), plus the cited CPU and GPU rankings, with no fake percentage
 
-## Next up (Phase 2)
+## Phase 2 (complete)
 
-- [x] RAID calculator (R-018)
-- [x] PPI and electricity cost calculators (R-019)
-- [x] LLM VRAM calculator (R-020)
-- [ ] Can my PC run it
-- [x] Data hub, game sensitivity values, LLM model sizes (R-021)
-- [x] GPU AI specs (R-023)
-- [x] Mini PC database (R-026)
-- [ ] Phase 2 guides: VRAM, Windows install (R-022), best GPU and budget GPU for AI (R-024), 3 LLM guides (R-025), 7 mini PC guides (R-026) done
+- [x] RAID (R-018), PPI and electricity cost (R-019), LLM VRAM (R-020) calculators; Can my PC run it (R-027, D-022)
+- [x] Data hub and all 5 data pages (R-016, R-021, R-023, R-026)
+- [x] Guides: how much VRAM, install on Windows (R-022); best GPU and budget GPU for AI (R-024, D-021); 3 LLM guides (R-025); N150, Home Assistant, Plex, Jellyfin, home server, emulation, Proxmox requirements (R-026)
+
+## Next up (Phase 3, from the plan)
+
+- [ ] Ryzen AI Max+ 395 for local AI (guide)
+- [ ] Minisforum MS-01 review: needs Anjam's hands-on testing, or must be reframed as a spec-based overview (D-021)
+- [ ] Homelab ideas; TrueNAS hardware guide
+- [ ] Refresh top pages; more sens pairs; datasets on GitHub; outreach
+- [ ] Grow datasets: more games in Can my PC run it (age-gated store pages need another official source), more PSUs, SFX units
+- Launch prep (Anjam's go-ahead): delete `src/pages/demo/`, set `SITE.noindex = false`, point pconix.com to Cloudflare, submit the sitemap, apply to AdSense (about 25+ pages needed: now 48)
 
 ## Brand
 
@@ -86,7 +90,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 | Group | Planned | Built |
 | --- | --- | --- |
-| Tools | 12 | 10 |
+| Tools | 12 | 11 |
 | Data pages (incl. PSU tier list) | 5 | 5 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
@@ -96,4 +100,4 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs | 4 | 4 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **47** |
+| **Total** | **55** | **48** |

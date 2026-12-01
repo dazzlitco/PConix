@@ -53,7 +53,7 @@ No jQuery, no UI kits, no WordPress. Keep JavaScript off every page that does no
 │   │   ├── guides/           .mdx guides, comparisons, buying guides, reviews
 │   │   ├── hubs/             .mdx hub overviews
 │   │   └── pages/            trust pages
-│   ├── data/                 games.json, psus.json, gpus.json, benchmarks.json, minipcs.json, llm-models.json
+│   ├── data/                 games.json, psus.json, gpus.json, benchmarks.json, minipcs.json, llm-models.json, game-requirements.json
 │   └── pages/                routes (section 6)
 └── tests/                    unit tests for every tools/*/logic.ts
 ```
@@ -156,6 +156,7 @@ Every record carries a `source` URL and a `checked` date. No value is invented. 
 { gpu, cpu, game, resolution: "1080p"|"1440p"|"4k", preset, avgFps, source, checked }
 // minipcs.json — mini PC guides, database, reviews
 { id, brand, model, cpu, maxRamGB, driveSlots, lan: ["2.5GbE"], idleW, idleWSource, priceUSD, priceChecked, source, checked }
+// game-requirements.json — Can my PC run it (D-022): per game min/rec { cpu, ramGB, gpuText, gpus[], storageGB }, Steam store page as source
 // llm-models.json — VRAM calculator, LLM model sizes page
 { id, name, paramsB, contextK, license, source, checked }
 ```
