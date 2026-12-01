@@ -36,6 +36,16 @@ export const SENS_PAIRS: SensPair[] = [
     commonValues: [0.8, 1.0, 1.2, 1.4, 1.5, 1.6, 1.8, 2.0, 2.2, 2.5],
     note: 'Both games use a linear sensitivity scale, so one multiplier works at every value. Round the result to as many decimal places as the settings box accepts.',
   },
+  {
+    from: 'fortnite',
+    to: 'valorant',
+    keyword: 'fortnite to valorant sens',
+    title: 'Fortnite to Valorant Sensitivity Converter',
+    description: 'Convert your Fortnite mouse sensitivity to Valorant so your aim turns the same distance. Includes a table of common values and the formula.',
+    intro: 'Trying Valorant after Fortnite? Multiply your Fortnite X-Axis Sensitivity by about 0.079 to get the Valorant value with the same turn speed. A Fortnite sensitivity of 8 becomes about 0.63 in Valorant.',
+    commonValues: [4, 5, 6, 6.5, 7, 7.5, 8, 9, 10, 12],
+    note: 'Use the X-Axis Sensitivity number from Fortnite\'s mouse settings. This converts your main (hip-fire) sensitivity only; Fortnite\'s targeting and scope sensitivities are separate settings.',
+  },
 ];
 
 export const pairSlug = (p: SensPair) => `${p.from}-to-${p.to}`;

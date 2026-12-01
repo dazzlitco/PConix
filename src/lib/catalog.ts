@@ -19,7 +19,7 @@ export interface CatalogItem {
 
 export const CATALOG: CatalogItem[] = [
   // Tools
-  { title: 'Sensitivity converter', href: '/tools/sens-converter/', hub: 'tools', intent: 'tool', tag: 'Gaming', blurb: 'Match your aim across Valorant, CS2, Apex and Overwatch 2.', live: true },
+  { title: 'Sensitivity converter', href: '/tools/sens-converter/', hub: 'tools', intent: 'tool', tag: 'Gaming', blurb: 'Match your aim across Valorant, CS2, Fortnite, Apex and Overwatch 2.', live: true },
   { title: 'eDPI calculator', href: '/tools/edpi-calculator/', hub: 'tools', intent: 'tool', tag: 'Gaming', blurb: 'Your effective sensitivity and cm/360 in one number.', live: true },
   { title: 'Dead pixel test', href: '/tools/dead-pixel-test/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Full-screen solid colors to spot dead and stuck pixels.', live: true },
   { title: 'Refresh rate test', href: '/tools/refresh-rate-test/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Check the refresh rate your browser is actually getting.', live: true },

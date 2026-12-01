@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-012 | 2026-12-01 | Phase 1C part 1: Fortnite sens | Fortnite added to the converter with 2 agreeing sources; Fortnite to Valorant pair page; Roblox and Aimlabs findings |
 | R-011 | 2026-12-01 | Phase 1B: comparisons + 2 hubs | 4 cited comparisons; Mini PC & Homelab and Local AI hubs; guide route |
 | R-010 | 2026-12-01 | Phase 1A: first tools | Sens converter + 2 pair pages, eDPI, 3 screen tests, Tools hub, link checker |
 | R-009 | 2026-12-01 | Phase 0 complete | Trust pages, search, 404, sourced game data, Amazon disclosure fix |
@@ -29,6 +30,28 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-012 · 2026-12-01 · Phase 1C part 1: Fortnite sensitivity
+
+**Done**
+- Fortnite added to `games.json`: yaw 0.005555, applied to the X-Axis Sensitivity number. Source: csdb.gg converter table (CS2 1.5 = Fortnite 5.941 at 800 DPI).
+- Cross-checked with a second source: mouse-sensitivity.com's 400 DPI range (5.1 to 20.6 for 20 to 80 cm/360) comes back to within 1 cm at this yaw. Both checks are now tests.
+- New pair page `/tools/sens-converter/fortnite-to-valorant/` (keyword "fortnite to valorant sens", 720 / KD 14). Multiplier 0.0794; a Fortnite sensitivity of 8 is 0.635 in Valorant.
+- Converter and eDPI titles, descriptions and catalog blurb now name Fortnite.
+- Checks: build 0 errors; 23 tests pass; no broken links in 29 pages. Both converter pages render at 360px and 1280px with no overflow.
+
+**Findings**
+- The converter FAQ said Fortnite has no fixed angle per mouse count. That had no source and is now contradicted by two sources, so it was corrected.
+- **Roblox:** no source found that states its angle per mouse count. The planned "roblox sens to valorant" page (2,400 / KD 11) stays unpublished.
+- **Aimlabs:** its own support guide says you pick a Game Profile (for example Valorant or CS2) and enter your game's sensitivity, and Aimlabs converts it itself. There is no single yaw to convert with, so the converter FAQ now explains this and cites the guide.
+
+**Decisions**
+- D-017: Don't publish a numeric Aimlabs pair page. The keyword "aimlabs sens converter" (2,400 / KD 24) is answered with a cited how-to in the converter FAQ. A standalone how-to page can come later.
+
+**Open**
+- Batch 1C continues: benchmark dataset for the FPS and bottleneck calculators; PSU tier list from cited reviews.
+
+---
 
 ### R-011 · 2026-12-01 · Phase 1B: comparisons + 2 hubs
 
@@ -257,6 +280,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
 | D-016 | 2026-12-01 | Never link to unbuilt pages; show them as Coming soon via catalog.ts | R-010 |
+| D-017 | 2026-12-01 | No numeric Aimlabs pair page; Aimlabs converts natively, answered with a cited FAQ | R-012 |
 | D-015 | 2026-12-01 | Build Phase 1 automatically after Phase 0; push and record each batch | R-009 |
 | D-014 | 2026-12-01 | Own PSU tier list from cited reviews; do not copy PSU Cultists' list | R-009 |
 | D-013 | 2026-12-01 | Exact Amazon disclosure sentence site-wide | R-009 |

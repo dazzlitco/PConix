@@ -30,5 +30,13 @@
     "sensType": "linear",
     "source": "https://csdb.gg/sensitivity-converter/overwatch-2-to-cs2/",
     "checked": "2026-12-01"
+  },
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "yaw": 0.005555,
+    "sensType": "linear",
+    "source": "https://csdb.gg/sensitivity-converter/",
+    "checked": "2026-12-01"
   }
 ]

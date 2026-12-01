@@ -67,3 +67,18 @@ describe('parseInput', () => {
     expect(parseInput('abc')).toBeNaN();
   });
 });
+
+describe('games.json cross-checks', () => {
+  it('matches the CS2 → Fortnite example in the cited csdb.gg table (CS2 1.5 = Fortnite 5.94)', async () => {
+    const games: { id: string; yaw: number }[] = (await import('../src/data/games.json')).default;
+    const y = Object.fromEntries(games.map((g) => [g.id, g.yaw]));
+    expect(convertSens(1.5, y.cs2, y.fortnite)).toBeCloseTo(5.94, 2);
+  });
+  it('matches the mouse-sensitivity.com Fortnite range (400 DPI: 5.1 to 20.6 for 80 to 20 cm/360)', async () => {
+    const games: { id: string; yaw: number }[] = (await import('../src/data/games.json')).default;
+    const fn = games.find((g) => g.id === 'fortnite')!.yaw;
+    // The source rounds its range to one decimal, so allow 1 cm either way.
+    expect(Math.abs(cm360(400, 5.1, fn)! - 80)).toBeLessThan(1);
+    expect(Math.abs(cm360(400, 20.6, fn)! - 20)).toBeLessThan(1);
+  });
+});
