@@ -1,0 +1,88 @@
+---
+/** Power cost calculator widget with an optional second device to compare. */
+---
+<div class="tool-shell power-calc">
+  <div class="tool-inputs">
+    <div class="fields">
+      <div class="field">
+        <label for="pc-w">Power draw (watts)</label>
+        <input id="pc-w" class="input" type="text" inputmode="decimal" autocomplete="off" value="100" data-input="w" />
+      </div>
+      <div class="field">
+        <label for="pc-h">Hours per day</label>
+        <input id="pc-h" class="input" type="text" inputmode="decimal" autocomplete="off" value="24" data-input="h" />
+      </div>
+    </div>
+    <div class="fields">
+      <div class="field">
+        <label for="pc-p">Electricity price per kWh</label>
+        <input id="pc-p" class="input" type="text" inputmode="decimal" autocomplete="off" value="0.20" data-input="p" />
+      </div>
+      <div class="field">
+        <label for="pc-c">Currency symbol</label>
+        <input id="pc-c" class="input" type="text" autocomplete="off" value="$" maxlength="4" data-input="c" />
+      </div>
+    </div>
+    <p class="small muted" style="margin:0">Your price per kWh is on your electricity bill. For the most accurate power draw, measure the device with a plug-in power meter.</p>
+    <details class="compare">
+      <summary>Compare with another device</summary>
+      <div class="fields" style="margin-top:12px">
+        <div class="field">
+          <label for="pc-w2">Second device (watts)</label>
+          <input id="pc-w2" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="15" data-input="w2" />
+        </div>
+        <div class="field">
+          <label for="pc-buy">Its price (optional)</label>
+          <input id="pc-buy" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="200" data-input="buy" />
+        </div>
+      </div>
+      <span class="small muted">Uses the same hours and electricity price.</span>
+    </details>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Cost per year</span>
+    <span class="result" data-out="year">—</span>
+    <span class="label" data-out="kwh"></span>
+    <div class="divider"></div>
+    <div class="stack" style="gap:4px"><span class="label">Per month</span><span class="stat" data-out="month">—</span></div>
+    <div class="stack" style="gap:4px"><span class="label">Per day</span><span class="stat" data-out="day">—</span></div>
+    <div class="stack cmp" style="gap:4px" hidden data-out-block="cmp"><span class="label">Second device</span><span class="stat" data-out="cmp">—</span><span class="label" data-out="payback"></span></div>
+  </div>
+</div>
+
+<script>
+  import { powerCost, yearlySaving, paybackYears, num } from './logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.power-calc')) {
+    const el = (k: string) => root.querySelector<HTMLInputElement>(`[data-input="${k}"]`)!;
+    const text = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((e) => (e.textContent = t));
+    const cmpBlock = root.querySelector<HTMLElement>('[data-out-block="cmp"]')!;
+    const render = () => {
+      const cur = el('c').value.trim();
+      const money = (v: number) => `${cur}${v < 10 ? v.toFixed(2) : v.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+      const h = num(el('h').value), p = num(el('p').value);
+      const a = powerCost(num(el('w').value), h, p);
+      if (!a) { ['year', 'month', 'day'].forEach((k) => text(k, '—')); text('kwh', 'Enter watts, hours (0 to 24) and a price'); cmpBlock.hidden = true; return; }
+      text('year', money(a.perYear));
+      text('kwh', `${a.kwhYear.toFixed(1)} kWh per year`);
+      text('month', money(a.perMonth));
+      text('day', money(a.perDay));
+      const b = powerCost(num(el('w2').value), h, p);
+      cmpBlock.hidden = !b;
+      if (b) {
+        const save = yearlySaving(a, b);
+        text('cmp', save >= 0 ? `${money(b.perYear)} per year, saving ${money(save)} per year` : `${money(b.perYear)} per year, ${money(-save)} more per year`);
+        const pb = paybackYears(num(el('buy').value), save);
+        text('payback', pb === null ? '' : pb < 1 ? `Pays for itself in about ${Math.max(1, Math.round(pb * 12))} months` : `Pays for itself in about ${pb.toFixed(1)} years`);
+      }
+    };
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', render));
+    render();
+  }
+</script>
+
+<style>
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .stat { font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .compare summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--color-primary); }
+</style>

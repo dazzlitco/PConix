@@ -1,0 +1,69 @@
+---
+/** PPI calculator widget. */
+import { RESOLUTION_PRESETS } from './logic';
+---
+<div class="tool-shell ppi-calc">
+  <div class="tool-inputs">
+    <fieldset>
+      <legend>Resolution</legend>
+      <div class="chips">
+        {RESOLUTION_PRESETS.map((r, i) => <button type="button" class="chip" data-w={r.w} data-h={r.h} aria-pressed={i === 1 ? 'true' : 'false'}>{r.label}</button>)}
+      </div>
+    </fieldset>
+    <div class="fields">
+      <div class="field">
+        <label for="ppi-w">Width (pixels)</label>
+        <input id="ppi-w" class="input" type="text" inputmode="numeric" autocomplete="off" value="2560" data-input="w" />
+      </div>
+      <div class="field">
+        <label for="ppi-h">Height (pixels)</label>
+        <input id="ppi-h" class="input" type="text" inputmode="numeric" autocomplete="off" value="1440" data-input="h" />
+      </div>
+      <div class="field">
+        <label for="ppi-d">Screen size (inches, diagonal)</label>
+        <input id="ppi-d" class="input" type="text" inputmode="decimal" autocomplete="off" value="27" data-input="d" />
+      </div>
+    </div>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Pixel density</span>
+    <span class="result" data-out="ppi">—</span>
+    <span class="label" data-out="sub"></span>
+    <div class="divider"></div>
+    <div class="stack" style="gap:4px"><span class="label">Screen size</span><span class="stat" data-out="size">—</span></div>
+    <div class="stack" style="gap:4px"><span class="label">Pixels blend together beyond</span><span class="stat" data-out="dist">—</span></div>
+  </div>
+</div>
+
+<script>
+  import { ppi, dotPitchMm, screenSize, pixelBlendDistanceIn, aspectRatio } from './logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.ppi-calc')) {
+    const [wEl, hEl, dEl] = ['w', 'h', 'd'].map((k) => root.querySelector<HTMLInputElement>(`[data-input="${k}"]`)!);
+    const text = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const n = (el: HTMLInputElement) => Number(el.value.trim().replace(',', '.'));
+    const render = () => {
+      const w = n(wEl), h = n(hEl), d = n(dEl);
+      root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.w) === w && Number(b.dataset.h) === h)));
+      const p = ppi(w, h, d);
+      if (p === null) { text('ppi', '—'); text('sub', 'Enter a width, height and screen size above 0'); text('size', '—'); text('dist', '—'); return; }
+      text('ppi', `${p.toFixed(1)} PPI`);
+      const ar = aspectRatio(w, h);
+      text('sub', `${dotPitchMm(p).toFixed(3)} mm per pixel${ar ? ` · ${ar} aspect ratio` : ''}`);
+      const s = screenSize(w, h, d);
+      text('size', `${s.widthIn.toFixed(1)} × ${s.heightIn.toFixed(1)} in (${(s.widthIn * 2.54).toFixed(1)} × ${(s.heightIn * 2.54).toFixed(1)} cm)`);
+      const dist = pixelBlendDistanceIn(p);
+      text('dist', `${(dist * 2.54).toFixed(0)} cm (${dist.toFixed(0)} in)`);
+    };
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => { wEl.value = b.dataset.w!; hEl.value = b.dataset.h!; render(); }));
+    [wEl, hEl, dEl].forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>
+
+<style>
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .fields .field { flex: 1 1 150px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .stat { font-size: 18px; font-weight: 600; line-height: 1.4; }
+</style>

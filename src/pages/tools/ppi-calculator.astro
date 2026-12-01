@@ -1,0 +1,49 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import PpiCalculator from '@/tools/ppi-calculator/PpiCalculator.astro';
+import { ppi, pixelBlendDistanceIn } from '@/tools/ppi-calculator/logic';
+import { liveLinks } from '@/lib/catalog';
+
+const rows = [
+  { size: 24, w: 1920, h: 1080 }, { size: 27, w: 1920, h: 1080 }, { size: 27, w: 2560, h: 1440 },
+  { size: 32, w: 2560, h: 1440 }, { size: 27, w: 3840, h: 2160 }, { size: 32, w: 3840, h: 2160 }, { size: 34, w: 3440, h: 1440 },
+].map((r) => { const p = ppi(r.w, r.h, r.size)!; return { ...r, p, cm: pixelBlendDistanceIn(p) * 2.54 }; });
+const ex = rows[2]!;
+---
+<ToolLayout
+  title="PPI Calculator: Pixel Density for Any Monitor or Screen"
+  description="PPI calculator: enter a resolution and screen size to get pixels per inch, pixel size, screen dimensions and the distance where pixels blend together."
+  h1="PPI calculator"
+  intro="Enter a screen's resolution and diagonal size to get its pixel density in pixels per inch (PPI), plus its physical size and the viewing distance at which single pixels stop being visible."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'PPI calculator' }]}
+  relatedTools={liveLinks(['/tools/dead-pixel-test/', '/tools/refresh-rate-test/', '/tools/fps-calculator/'])}
+  faq={[
+    { q: 'What is a good PPI for a monitor?', a: 'It depends on how far you sit. Higher PPI looks sharper up close, but beyond the distance where pixels blend together, extra density adds little. Compare the "pixels blend together beyond" figure with your usual distance from the screen.' },
+    { q: 'Is PPI the same as DPI?', a: 'Not quite. PPI counts the pixels on a screen. DPI originally means printed dots per inch, and for mice it means sensor counts per inch. People often say DPI when they mean screen PPI.' },
+    { q: 'Why is the screen size an input and not detected?', a: 'Websites cannot read your monitor\'s physical size. Use the size from the product listing or the box: it is the diagonal of the visible screen in inches.' },
+    { q: 'Does a higher PPI cost FPS in games?', a: 'PPI itself does not, but a higher resolution does: a 4K screen has 2.25 times the pixels of a 1440p screen, so your graphics card renders more per frame. The FPS calculator shows the difference for each card.' },
+  ]}
+>
+  <PpiCalculator slot="tool" />
+
+  <h2 style="margin-top:0">How PPI is calculated</h2>
+  <p>PPI divides the number of pixels along the screen's diagonal by the diagonal's length in inches.</p>
+  <div class="formula">PPI = √(width² + height²) ÷ diagonal size</div>
+  <p>Example: a {ex.size}-inch {ex.w} × {ex.h} monitor has √({ex.w}² + {ex.h}²) ≈ {Math.hypot(ex.w, ex.h).toFixed(0)} pixels on its diagonal, so its density is {ex.p.toFixed(1)} PPI.</p>
+
+  <h2>When pixels blend together</h2>
+  <p>A healthy eye with 20/20 vision resolves detail down to about one minute of arc, a sixtieth of a degree. Beyond the distance at which one pixel takes up less than that angle, you can no longer pick out single pixels. The calculator works this distance out from the PPI. Sitting closer than it, you may notice pixels and jagged edges; farther away, extra density brings little visible gain.</p>
+
+  <h2>Common monitor sizes</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:480px">
+      <thead><tr><th scope="col">Screen</th><th scope="col" class="num">PPI</th><th scope="col" class="num">Pixels blend beyond</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row">{r.size}" {r.w} × {r.h}</th><td class="num">{r.p.toFixed(1)}</td><td class="num">{r.cm.toFixed(0)} cm</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://eyewiki.aao.org/Visual_Acuity_Testing_in_Adults" rel="nofollow">American Academy of Ophthalmology EyeWiki: Visual Acuity Testing in Adults</a> (minimum angle of resolution of about 1 minute of arc)</li>
+  </ul>
+</ToolLayout>

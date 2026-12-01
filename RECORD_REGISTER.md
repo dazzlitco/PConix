@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-019 | 2026-12-01 | PPI + electricity cost calculators | Two formula tools live; viewing distance cited (AAO EyeWiki) |
 | R-018 | 2026-12-01 | Phase 2 start: RAID calculator | RAID 0/1/5/6/10 + RAIDZ1-3, cited (Dell, OpenZFS); bottleneck data-source options sent |
 | R-017 | 2026-12-01 | FPS calculator + benchmark dataset | 48 GPUs × 3 resolutions from Tom's Hardware; bottleneck calculator held (no CPU FPS source) |
 | R-016 | 2026-12-01 | PSU tier list live | 20 PSUs from Cybenetics reports, tiers from measured results against Intel's ATX limits; CSV download |
@@ -36,6 +37,31 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-019 · 2026-12-01 · PPI and electricity cost calculators
+
+**Done**
+- `/tools/ppi-calculator/` (keyword "ppi calculator", 2,900 / KD 36).
+  - Inputs: resolution presets or custom width and height, plus diagonal size.
+  - Results: PPI, pixel size in mm, aspect ratio, screen size in inches and cm, and the distance at which pixels blend together. That distance is where one pixel spans 1 arcminute, the 20/20 minimum angle of resolution per the AAO EyeWiki.
+  - Below the tool: a table of common monitor sizes.
+- `/tools/power-cost-calculator/` (keyword "electricity cost calculator", 3,600 / KD 37; catalog title changed to match).
+  - Inputs: watts, hours per day, price per kWh and currency symbol.
+  - Results: cost per year, month and day, and kWh per year. An optional second device shows the yearly saving and the payback time on its purchase price.
+  - No device wattages are built in (no invented presets): the page tells users to measure with a plug-in meter.
+- Logic: `src/tools/ppi-calculator/logic.ts` and `src/tools/power-cost/logic.ts`, both from the brief's formulas. 6 new tests; 50 in total.
+- Checks: build 0 errors; 50 tests pass; no broken links in 34 pages. Both pages render at 360px and 1280px with no overflow and no placeholders, no script errors. Interaction checked:
+  - 27-inch 4K = 163.2 PPI, pixels blend beyond 54 cm
+  - 100 W, 24 h, $0.20/kWh = $175 a year; a 15 W device saves $149 a year, and a $200 device pays for itself in 1.3 years
+
+**Findings**
+- Semrush is unavailable (Anjam). Not needed for these pages: the keywords come from the plan.
+
+**Open**
+- Phase 2 next: LLM VRAM calculator (needs sourced model sizes and a documented KV-cache method), then Can my PC run it.
+- Bottleneck: waiting on Anjam's choice of data source.
+
+---
 
 ### R-018 · 2026-12-01 · Phase 2 start: RAID calculator
 

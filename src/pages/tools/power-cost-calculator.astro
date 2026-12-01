@@ -1,0 +1,47 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import PowerCostCalculator from '@/tools/power-cost/PowerCostCalculator.astro';
+import { powerCost } from '@/tools/power-cost/logic';
+import { liveLinks } from '@/lib/catalog';
+
+const watts = [5, 10, 25, 50, 100, 200, 400];
+const price = 0.2;
+const ex = powerCost(10, 24, price)!;
+---
+<ToolLayout
+  title="Electricity Cost Calculator for PCs, Mini PCs and Servers"
+  description="Electricity cost calculator: enter watts, hours per day and your price per kWh to see what a PC, mini PC or home server costs to run per day, month and year."
+  h1="Electricity cost calculator"
+  intro="Find out what a PC, mini PC or home server costs to run. Enter its power draw, how many hours a day it is on and your electricity price to get the cost per day, month and year. Add a second device to see how much a lower-power machine would save."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Electricity cost calculator' }]}
+  relatedTools={liveLinks(['/tools/raid-calculator/'])}
+  relatedGuides={liveLinks(['/mini-pc/n100-vs-n150/', '/mini-pc/'])}
+  faq={[
+    { q: 'How do I find out how many watts my PC uses?', a: 'The most accurate way is a plug-in power meter between the wall socket and the PC. It shows the real draw at idle and under load. The wattage on a power supply\'s label is its maximum output, not what the PC actually uses.' },
+    { q: 'What does 24 hours a day mean for a home server?', a: 'A server usually runs all day, every day, so it spends most of its time idle. Use its idle power draw with 24 hours a day for a realistic yearly cost.' },
+    { q: 'Where do I find my price per kWh?', a: 'On your electricity bill, as the unit rate. If your rate changes by time of day, use an average, or the rate for the hours the device is on.' },
+    { q: 'Is it worth replacing an old PC server with a mini PC?', a: 'Enter both machines\' power draw using "Compare with another device", and the mini PC\'s price. The calculator shows the yearly saving and how long the mini PC takes to pay for itself in electricity.' },
+  ]}
+>
+  <PowerCostCalculator slot="tool" />
+
+  <h2 style="margin-top:0">How the cost is calculated</h2>
+  <div class="formula">yearly cost = watts × hours per day × 365 ÷ 1000 × price per kWh</div>
+  <p>Dividing by 1000 turns watt-hours into kilowatt-hours (kWh), the unit on your bill. Example: a 10 W mini PC running all day uses {ex.kwhYear.toFixed(1)} kWh a year. At {price.toFixed(2)} per kWh, that is {ex.perYear.toFixed(2)} a year.</p>
+
+  <h2>Yearly cost at a glance</h2>
+  <p>Running 24 hours a day at {price.toFixed(2)} per kWh. Scale the cost in proportion to your own price: at double the price, double the cost.</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:420px">
+      <thead><tr><th scope="col">Power draw</th><th scope="col" class="num">kWh per year</th><th scope="col" class="num">Cost per year</th></tr></thead>
+      <tbody>{watts.map((w) => { const r = powerCost(w, 24, price)!; return <tr><th scope="row">{w} W</th><td class="num">{r.kwhYear.toFixed(0)}</td><td class="num">{r.perYear.toFixed(2)}</td></tr>; })}</tbody>
+    </table>
+  </div>
+
+  <h2>Tips for an accurate result</h2>
+  <ul>
+    <li><strong>Measure, don't guess.</strong> Real power draw is usually far below the power supply's rating, and it changes with load.</li>
+    <li><strong>Split busy and idle time.</strong> For a gaming PC, work out gaming hours at the load figure and the remaining hours at idle, then add the two costs.</li>
+    <li><strong>Count everything plugged in.</strong> A server's drives, network switch and monitor all add to the bill.</li>
+  </ul>
+</ToolLayout>
