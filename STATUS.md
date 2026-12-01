@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-015)
-**Phase:** 1 · Tools, in progress. Batches 1A (first tools) and 1B (comparisons + 2 hubs) done; 1C (sens research, benchmark data, PSU tier list) next.
+**Last updated:** 2026-12-01 (session R-016)
+**Phase:** 1 · Tools, in progress. Batches 1A (first tools) and 1B (comparisons + 2 hubs) done; 1C in progress: Fortnite and PSU tier list done; benchmark dataset next.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -23,7 +23,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Tools live | Sens converter, 3 pair pages, eDPI, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
 | Hubs live | Tools, Mini PC & Homelab, Local AI |
-| Data | `games.json` sourced (5 games, incl. Fortnite); other 5 files empty |
+| Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; other 4 files empty |
 | Link check | `npm run check:links`: 0 broken |
 | Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
 | Indexing | Blocked site-wide until launch (`SITE.noindex = true`) |
@@ -49,7 +49,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 - [x] Batch 1A: sens converter + 2 pair pages, eDPI, dead pixel, refresh rate and double click tests, Tools hub
 - [x] Batch 1B: Jellyfin vs Plex, Ollama vs LM Studio, N100 vs N150, Proxmox vs Unraid; Mini PC & Homelab and Local AI hubs
-- [ ] Batch 1C: Fortnite done (Fortnite to Valorant live); Roblox held (no source); Aimlabs answered in FAQ (D-017); benchmark dataset for FPS and bottleneck calculators; PSU tier list from cited reviews
+- [ ] Batch 1C: Fortnite done (Fortnite to Valorant live); Roblox held (no source); Aimlabs answered in FAQ (D-017); benchmark dataset for FPS and bottleneck calculators; PSU tier list done (D-019)
 
 ## Brand
 
@@ -72,7 +72,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Group | Planned | Built |
 | --- | --- | --- |
 | Tools | 12 | 5 |
-| Data pages (incl. PSU tier list) | 5 | 0 |
+| Data pages (incl. PSU tier list) | 5 | 1 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
 | Guides | 9 | 0 |
@@ -81,4 +81,4 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs | 4 | 3 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **22** |
+| **Total** | **55** | **23** |

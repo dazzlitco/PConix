@@ -1,8 +1,21 @@
 ---
-/** PSU tier table with a tier filter. Rows come from src/data/psus.json (never example rows on the live site). */
+/** PSU tier table with a tier filter and search. Rows come from src/data/psus.json via logic.ts (D-019). */
 import TierBadge from '@/components/TierBadge.astro';
+import type { Tier } from './logic';
 
-export interface TierRow { tier: 'A' | 'B' | 'C' | 'D'; model: string; wattage: string; efficiency: string; formFactor: string; sourceLabel: string; sourceHref: string }
+export interface TierRow {
+  tier: Tier;
+  model: string;
+  reasons: string[];
+  wattage: number;
+  holdUpMs: number;
+  pwrOkHoldUpMs: number;
+  ripple12vMv: number;
+  efficiency: number;
+  atx31: boolean;
+  sourceLabel: string;
+  sourceHref: string;
+}
 interface Props { rows: TierRow[] }
 const { rows } = Astro.props;
 const tiers = ['A', 'B', 'C', 'D'] as const;
@@ -12,26 +25,44 @@ const count = (t: string) => rows.filter((r) => r.tier === t).length;
   <div class="controls">
     <div role="group" aria-label="Filter by tier" class="filters">
       <button type="button" class="chip" data-tier="all" aria-pressed="true">All ({rows.length})</button>
-      {tiers.map((t) => <button type="button" class="chip" data-tier={t} aria-pressed="false">Tier {t} ({count(t)})</button>)}
+      {tiers.filter((t) => count(t) > 0).map((t) => <button type="button" class="chip" data-tier={t} aria-pressed="false">Tier {t} ({count(t)})</button>)}
     </div>
     <div class="search">
       <label for="psu-search" class="sr-only">Search models</label>
-      <input id="psu-search" type="search" class="input" placeholder="Search models" data-search style="font-family:var(--font-body);font-size:15px;min-height:44px" />
+      <input id="psu-search" type="search" class="input" placeholder="Search brand or model" data-search style="font-family:var(--font-body);font-size:15px;min-height:44px" />
     </div>
   </div>
   <p aria-live="polite" class="small muted">Showing <span data-shown>{rows.length}</span> of {rows.length} models</p>
   <div class="table-wrap">
-    <table class="table" style="min-width:820px">
-      <caption class="sr-only">Power supplies by tier</caption>
-      <thead><tr><th scope="col">Tier</th><th scope="col">Model</th><th scope="col">Wattage</th><th scope="col">Efficiency</th><th scope="col">Form factor</th><th scope="col">Source</th></tr></thead>
+    <table class="table" style="min-width:900px">
+      <caption class="sr-only">Power supplies by tier, with the Cybenetics measurements behind each tier</caption>
+      <thead>
+        <tr>
+          <th scope="col">Tier</th>
+          <th scope="col">Model</th>
+          <th scope="col" class="num">Watts</th>
+          <th scope="col" class="num">Hold-up</th>
+          <th scope="col" class="num">PWR_OK hold-up</th>
+          <th scope="col" class="num">12V ripple</th>
+          <th scope="col" class="num">Avg efficiency (115V)</th>
+          <th scope="col">ATX 3.1 excursion</th>
+          <th scope="col">Report</th>
+        </tr>
+      </thead>
       <tbody>
         {rows.map((r) => (
-          <tr data-row-tier={r.tier} data-row-text={`${r.model} ${r.formFactor}`.toLowerCase()}>
+          <tr data-row-tier={r.tier} data-row-text={r.model.toLowerCase()}>
             <td><TierBadge tier={r.tier} /></td>
-            <td style="font-weight:500">{r.model}</td>
+            <td>
+              <span style="font-weight:500">{r.model}</span>
+              {r.reasons.length > 0 && <span class="why xsmall muted">Not higher: {r.reasons.join('; ')}</span>}
+            </td>
             <td class="num">{r.wattage}</td>
-            <td>{r.efficiency}</td>
-            <td class="num">{r.formFactor}</td>
+            <td class="num">{r.holdUpMs.toFixed(1)} ms</td>
+            <td class="num">{r.pwrOkHoldUpMs.toFixed(1)} ms</td>
+            <td class="num">{r.ripple12vMv.toFixed(1)} mV</td>
+            <td class="num">{r.efficiency.toFixed(1)}%</td>
+            <td>{r.atx31 ? 'Yes' : 'Not marked'}</td>
             <td><a href={r.sourceHref} rel="nofollow">{r.sourceLabel}</a></td>
           </tr>
         ))}
@@ -68,4 +99,5 @@ const count = (t: string) => rows.filter((r) => r.tier === t).length;
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   .filters .chip { font-size: 14px; }
   .search { flex: 1 1 220px; }
+  .why { display: block; margin-top: 4px; max-width: 320px; }
 </style>

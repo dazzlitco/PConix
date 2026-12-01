@@ -147,9 +147,9 @@ Every record carries a `source` URL and a `checked` date. No value is invented. 
 ```ts
 // games.json — powers the sens converter, eDPI calculator and pair pages
 { id: "valorant", name: "Valorant", yaw: 0.07, sensType: "linear", source: "https://...", checked: "2026-12-01" }
-// psus.json — PSU tier list
-{ id, brand, model, tier: "A"|"B"|"C"|"D", wattages: [650, 750], efficiency: "80+ Gold",
-  formFactor: "ATX"|"SFX"|"SFX-L", atx3: true, source, checked }
+// psus.json — PSU tier list (D-019: tier is derived by src/tools/psu-tier-list/logic.ts, never stored)
+{ id, brand, model, wattage: 850, formFactor: "ATX"|"SFX"|"SFX-L", avgEfficiency115, holdUpMs,
+  pwrOkHoldUpMs, ripple12vMv, atx31Excursion: true, reportId?, reportDate, source: "<Cybenetics report URL>", checked }
 // gpus.json — VRAM calculator, GPU guides, GPU AI specs page
 { id, name, vendor, vramGB, memoryBandwidthGBs, tdpW, source, checked }
 // benchmarks.json — FPS calculator, bottleneck calculator, Can my PC run it

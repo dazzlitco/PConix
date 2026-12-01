@@ -74,15 +74,25 @@ const games = defineCollection({
 
 const psus = defineCollection({
   loader: file('src/data/psus.json'),
+  // Tier is not stored: src/tools/psu-tier-list/logic.ts derives it from the measurements (D-019).
   schema: z.object({
     id: z.string(),
     brand: z.string(),
     model: z.string(),
-    tier: z.enum(['A', 'B', 'C', 'D']),
-    wattages: z.array(z.number().int().positive()),
-    efficiency: z.string(),
+    wattage: z.number().int().positive(),
     formFactor: z.enum(['ATX', 'SFX', 'SFX-L']),
-    atx3: z.boolean(),
+    /** Cybenetics average efficiency at 115V, percent. */
+    avgEfficiency115: z.number().min(50).max(100),
+    /** Cybenetics hold-up time, ms. */
+    holdUpMs: z.number().positive(),
+    /** Cybenetics AC loss to PWR_OK hold-up time, ms. */
+    pwrOkHoldUpMs: z.number().positive(),
+    /** Cybenetics 12V ripple at full load, 115V input, mV. */
+    ripple12vMv: z.number().positive(),
+    /** Cybenetics report marks "ATX v3.1 PSU Power Excursion" as met. */
+    atx31Excursion: z.boolean(),
+    reportId: z.string().optional(),
+    reportDate: z.coerce.date(),
     ...sourced,
   }),
 });

@@ -32,7 +32,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'PPI calculator', href: '/tools/ppi-calculator/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Pixel density for any screen size and resolution.', live: false },
   { title: 'Power cost calculator', href: '/tools/power-cost-calculator/', hub: 'tools', intent: 'tool', tag: 'Homelab', blurb: 'Yearly electricity cost for a PC, mini PC or home server.', live: false },
   // Data
-  { title: 'PSU tier list', href: '/data/psu-tier-list/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Power supplies ranked by tier, with every source cited.', live: false },
+  { title: 'PSU tier list', href: '/data/psu-tier-list/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Power supplies ranked by lab-measured hold-up time and ripple, with every report linked.', live: true },
   { title: 'Game sensitivity values', href: '/data/game-sens-values/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'The yaw value behind every game in the sensitivity converter.', live: false },
   { title: 'GPU AI specs', href: '/data/gpu-ai-specs/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'VRAM and memory bandwidth for GPUs used to run AI locally.', live: false },
   { title: 'Mini PC database', href: '/data/mini-pc-database/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Specs, ports and idle power for popular mini PCs.', live: false },

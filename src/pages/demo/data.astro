@@ -3,11 +3,10 @@ import DataLayout from '@/layouts/DataLayout.astro';
 import TierBadge from '@/components/TierBadge.astro';
 import TierTable, { type TierRow } from '@/tools/psu-tier-list/TierTable.astro';
 
-// DEMO ONLY: placeholder rows. The live page renders src/data/psus.json (example rows excluded).
+// DEMO ONLY: placeholder rows. The live page is src/pages/data/psu-tier-list.astro.
 const tiers = ['A', 'A', 'B', 'B', 'B', 'C', 'C', 'D'] as const;
-const forms = ['ATX', 'SFX', 'ATX', 'ATX', 'SFX', 'ATX', 'ATX', 'ATX'];
-const rows: TierRow[] = tiers.map((tier, i) => ({
-  tier, model: '[PSU MODEL]', wattage: '[W range]', efficiency: '[80 Plus rating]', formFactor: forms[i] ?? 'ATX', sourceLabel: '[Review]', sourceHref: '#',
+const rows: TierRow[] = tiers.map((tier) => ({
+  tier, model: '[PSU MODEL]', reasons: tier === 'A' ? [] : ['[reason]'], wattage: 0, holdUpMs: 0, pwrOkHoldUpMs: 0, ripple12vMv: 0, efficiency: 0, atx31: false, sourceLabel: '[Report]', sourceHref: '#',
 }));
 const legend = [
   { tier: 'A', text: '[Tier A meaning, e.g. suits high-end builds]' },

@@ -15,3 +15,13 @@ export type Game = Awaited<ReturnType<typeof getGames>>[number];
 /** Latest checked date across records, for "last checked" lines. */
 export const latestChecked = (rows: { checked: Date }[]) =>
   rows.reduce<Date | undefined>((max, r) => (!max || r.checked > max ? r.checked : max), undefined);
+
+/** PSU records with their derived tier and reasons, sorted by tier (D-019). */
+export async function getPsus() {
+  const { psuTier, tierReasons, compareByTier } = await import('@/tools/psu-tier-list/logic');
+  const entries = await getCollection('psus', ({ data }) => !data.example);
+  return entries
+    .map((e) => e.data)
+    .sort(compareByTier)
+    .map((p) => ({ ...p, tier: psuTier(p), reasons: tierReasons(p) }));
+}

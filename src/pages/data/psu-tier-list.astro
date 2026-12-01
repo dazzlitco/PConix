@@ -1,0 +1,91 @@
+---
+import DataLayout from '@/layouts/DataLayout.astro';
+import TierBadge from '@/components/TierBadge.astro';
+import TierTable, { type TierRow } from '@/tools/psu-tier-list/TierTable.astro';
+import { ATX_LIMITS, TIER_RULES } from '@/tools/psu-tier-list/logic';
+import { getPsus } from '@/lib/data';
+import { formatDate } from '@/lib/site';
+
+const psus = await getPsus();
+const rows: TierRow[] = psus.map((p) => ({
+  tier: p.tier,
+  model: `${p.brand} ${p.model}`,
+  reasons: p.reasons,
+  wattage: p.wattage,
+  holdUpMs: p.holdUpMs,
+  pwrOkHoldUpMs: p.pwrOkHoldUpMs,
+  ripple12vMv: p.ripple12vMv,
+  efficiency: p.avgEfficiency115,
+  atx31: p.atx31Excursion,
+  sourceLabel: p.reportId ? `Cybenetics ${p.reportId}` : 'Cybenetics report',
+  sourceHref: p.source,
+}));
+const checked = new Date(Math.max(...psus.map((p) => p.checked.getTime())));
+const tierA = psus.filter((p) => p.tier === 'A');
+const legend = [
+  { tier: 'A', text: `Meets Intel's recommended hold-up times with room to spare: hold-up of at least ${TIER_RULES.aHoldUpMinMs} ms, and 12V ripple of ${TIER_RULES.aRippleMaxMv} mV or less.` },
+  { tier: 'B', text: `Meets Intel's recommended hold-up times (${ATX_LIMITS.holdUpRecommendedMs} ms, PWR_OK above ${ATX_LIMITS.pwrOkRecommendedMs} ms), with 12V ripple of ${TIER_RULES.bRippleMaxMv} mV or less.` },
+  { tier: 'C', text: `Meets the required ATX limits but misses a recommended hold-up time, or has 12V ripple above ${TIER_RULES.bRippleMaxMv} mV.` },
+  { tier: 'D', text: `Misses a required ATX limit: hold-up under ${ATX_LIMITS.holdUpRequiredMs} ms, PWR_OK hold-up of ${ATX_LIMITS.pwrOkRequiredMs} ms or less, or 12V ripple over ${ATX_LIMITS.ripple12vMaxMv} mV.` },
+] as const;
+const faq = [
+  { q: 'What is a PSU tier list?', a: 'A PSU tier list groups power supplies by quality so you can shortlist one quickly. This one groups them only by results measured in a lab: how long the power supply keeps running after a power cut, and how clean its 12V output is.' },
+  { q: 'Which power supplies are tier A?', a: `In this version: ${tierA.map((p) => `${p.brand} ${p.model}`).join(', ')}.` },
+  { q: 'Why is my power supply not on the list?', a: 'We only add a model once we can link to an independent lab report with its hold-up time and ripple. The list grows as we add reports. You can suggest a model through the contact page.' },
+  { q: 'Is a tier C power supply unsafe?', a: 'No. Tier C units meet every required ATX limit we check. They fall short of a recommended hold-up time or have more ripple than tier B allows. Our tiers do not test protections, so check a full review as well.' },
+];
+---
+<DataLayout
+  title="PSU Tier List: Power Supplies Ranked by Lab Results"
+  description="PSU tier list built from Cybenetics lab reports: 20 power supplies ranked by measured hold-up time and 12V ripple against Intel's ATX limits."
+  h1="PSU tier list"
+  intro="Power supplies grouped into tiers by lab measurements, not brand reputation. Every row links to the Cybenetics report its numbers come from, and shows what keeps it out of the next tier up."
+  datasetName="PConix PSU tier list"
+  recordCount={rows.length}
+  sourceCount={rows.length + 1}
+  checked={checked}
+  csvHref="/data/psu-tier-list.csv"
+  faq={faq}
+>
+  <div slot="legend" class="grid-auto" style="--min:240px;gap:12px">
+    {legend.map((l) => (
+      <div class="card" style="padding:16px;flex-direction:row;gap:12px;align-items:flex-start">
+        <TierBadge tier={l.tier} size={32} />
+        <span class="small" style="color:var(--color-text-body)">{l.text}</span>
+      </div>
+    ))}
+  </div>
+
+  <Fragment slot="table">
+    <TierTable rows={rows} />
+    <p class="small muted">Measurements are Cybenetics figures at 115V input. Spotted a wrong value? <a href="/contact/">Tell us</a> with a link to the report.</p>
+  </Fragment>
+
+  <h2 style="margin-top:0">How tiers are assigned</h2>
+  <p>Most PSU tier lists rank units by reputation, component choices or a reviewer's overall opinion. This list uses three numbers that an independent lab, Cybenetics, measures for every power supply it tests:</p>
+  <ul>
+    <li><strong>Hold-up time:</strong> how long the outputs stay within limits after the mains power is cut. Longer is better, because brief power dips are less likely to crash your PC.</li>
+    <li><strong>PWR_OK hold-up time:</strong> how long the power supply keeps telling the motherboard that power is good after the mains is cut.</li>
+    <li><strong>12V ripple at full load:</strong> how much the 12V output, which feeds the graphics card and processor, fluctuates. Lower is cleaner.</li>
+  </ul>
+  <p>We compare those numbers against the limits in Intel's ATX version 3 power supply design guide. It requires a hold-up time of at least {ATX_LIMITS.holdUpRequiredMs} ms at full load and recommends {ATX_LIMITS.holdUpRecommendedMs} ms. It requires PWR_OK hold-up above {ATX_LIMITS.pwrOkRequiredMs} ms and recommends above {ATX_LIMITS.pwrOkRecommendedMs} ms, and caps 12V ripple at {ATX_LIMITS.ripple12vMaxMv} mV. The tier B ripple cap ({TIER_RULES.bRippleMaxMv} mV, half the limit) and the tier A margins ({TIER_RULES.aHoldUpMinMs} ms hold-up, {TIER_RULES.aRippleMaxMv} mV ripple) are our own choices.</p>
+  <p>The tier is worked out by the same code for every model, so no model is placed by hand. The full rules and the data are open: download the CSV above.</p>
+
+  <h2>What this list does not measure</h2>
+  <p>The tiers leave out several things that matter in a full review: how well the protection circuits work, how the unit handles sudden load spikes, fan noise, build quality, warranty and price. Two units in the same tier can differ a lot on those. Use this list to shortlist, then read a full review of the model you pick.</p>
+  <p>A tier applies to the exact model and wattage in the report. A different wattage in the same family, or a newer revision, can measure differently.</p>
+
+  <h2>How many watts do you need?</h2>
+  <p>Add up the power your graphics card and processor draw at full load, then leave headroom for the rest of the system and for sudden spikes. Your graphics card maker's recommended power supply wattage is a safe starting point.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://cdrdv2-public.intel.com/336521/336521_Rev2p1a.pdf" rel="nofollow">Intel: ATX Version 3 Multi Rail Desktop Platform Power Supply Design Guide, rev. 2.1a</a> (Tables 4-6, 4-8 and 4-10)</li>
+    <li>Cybenetics evaluation reports, one per model, linked in the table.</li>
+  </ul>
+
+  <h2 id="changelog">Changelog</h2>
+  <ul>
+    <li><time datetime="2026-12-01">{formatDate(new Date('2026-12-01'))}</time>: first version, 20 ATX power supplies from Cybenetics reports.</li>
+  </ul>
+</DataLayout>

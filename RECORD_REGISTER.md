@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-016 | 2026-12-01 | PSU tier list live | 20 PSUs from Cybenetics reports, tiers from measured results against Intel's ATX limits; CSV download |
 | R-015 | 2026-12-01 | Author bio live | Bio from Anjam's answers on the Author page and author box |
 | R-014 | 2026-12-01 | Cloudflare live + author LinkedIn | pconix.pages.dev deployed; preview kept noindex; LinkedIn on author page |
 | R-013 | 2026-12-01 | Owner inputs + old URL map | Contact email live; 164 old URLs mapped from the sitemap; 4 redirects |
@@ -33,6 +34,52 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-016 · 2026-12-01 · PSU tier list
+
+**Done**
+- `/data/psu-tier-list/` (keyword "psu tier list", 12,100 searches). 20 ATX power supplies (750 to 1,350 W): 7 in tier A, 7 in B, 6 in C, none in D.
+- **Data:** `src/data/psus.json` holds 20 records. Each has a Cybenetics report URL, report ID and report date, and stores:
+  - hold-up time
+  - AC loss to PWR_OK hold-up time
+  - 12V ripple at full load (115V)
+  - average efficiency (115V)
+  - whether the report marks ATX 3.1 power excursion as met
+- **Tier logic:** `src/tools/psu-tier-list/logic.ts`, a pure function with 7 new tests (30 tests in total). Limits come from Intel's ATX v3 design guide 336521 rev. 2.1a:
+  - 12V ripple at most 120 mV (Table 4-6)
+  - hold-up at least 12 ms required, 17 ms recommended (Table 4-8)
+  - PWR_OK hold-up above 11 ms required, above 16 ms recommended (Table 4-10)
+- **Tier rules:**
+  - A: meets the recommended limits, with hold-up of at least 20 ms and ripple of 30 mV or less
+  - B: meets the recommended limits, with ripple of 60 mV or less
+  - C: meets the required limits only
+  - D: misses a required limit
+- **Each row shows** its measurements and a "Not higher:" line explaining what keeps it out of the next tier.
+- **Page extras:**
+  - tier filter and search
+  - FAQ, with FAQ support added to DataLayout
+  - Dataset schema
+  - CSV download at `/data/psu-tier-list.csv`
+  - a method section, a "What this list does not measure" section and a changelog
+- **Breadcrumbs:** a crumb without a link now renders as plain text. DataLayout links "Data" only when the data hub is live.
+- **Brief:** the psus.json shape in section 8 now matches D-019.
+- **Checks:** build 0 errors; 30 tests pass; no broken links in 30 pages. The page renders at 360px and 1280px with no overflow and no placeholders. Schema: Dataset, BreadcrumbList and FAQPage. The filter and search work.
+
+**Findings**
+- Hardware Busters puts its measurements in chart images, so they can't be extracted as text. Cybenetics reports state every number as text.
+- Older Cybenetics reports leave out protection results, so protections are not part of the tiers. The page says so.
+- Spot-check: two records (MSI MAG A850GLS, be quiet! Pure Power 12 M) were re-read from their report PDFs, and all values matched.
+- The Corsair SF750 Platinum report (2018, SFX) measures 11.6 ms hold-up. It was left out: it's an SFX unit tested before ATX v3.
+- Hardware Busters publishes its own PSU tier list. We don't use it (D-014).
+
+**Decisions**
+- D-019: The PSU tier is derived, not stored. It comes from Cybenetics-measured hold-up, PWR_OK hold-up and 12V ripple, checked against Intel's ATX v3 limits. The tier A and B margins are our own and are stated on the page.
+
+**Open**
+- Grow the list (SFX units, 650 W and 1,000 W+ models).
+- Batch 1C: benchmark dataset for the FPS and bottleneck calculators.
+
+---
 
 ### R-015 · 2026-12-01 · Author bio
 
@@ -345,6 +392,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-019 | 2026-12-01 | PSU tier derived from Cybenetics hold-up, PWR_OK and 12V ripple vs Intel ATX v3 limits; never stored | R-016 |
 | D-018 | 2026-12-01 | Old URLs: 301 only real equivalents (4); off-niche posts return 404, no 410 function | R-013 |
 | D-017 | 2026-12-01 | No numeric Aimlabs pair page; Aimlabs converts natively, answered with a cited FAQ | R-012 |
 | D-016 | 2026-12-01 | Never link to unbuilt pages; show them as Coming soon via catalog.ts | R-010 |
