@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-024)
+**Last updated:** 2026-12-01 (session R-025)
 **Phase:** 2 · Pillars, started. Phase 1: 15 of 17 pages live (bottleneck calculator and Roblox page held). Phase 2: RAID, PPI, electricity cost and LLM VRAM calculators, Data hub and 2 more data pages live.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -64,7 +64,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Data hub, game sensitivity values, LLM model sizes (R-021)
 - [x] GPU AI specs (R-023)
 - [ ] Mini PC database
-- [ ] Phase 2 guides: VRAM, Windows install (R-022), best GPU and budget GPU for AI (R-024) done; 9 left
+- [ ] Phase 2 guides: VRAM, Windows install (R-022), best GPU and budget GPU for AI (R-024), 3 LLM guides (R-025) done; 6 mini PC pages left
 
 ## Brand
 
@@ -90,10 +90,10 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Data pages (incl. PSU tier list) | 5 | 4 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
-| Guides | 9 | 2 |
+| Guides | 9 | 5 |
 | Buying guides | 8 | 2 |
 | Reviews | 1 | 0 |
 | Hubs | 4 | 4 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **36** |
+| **Total** | **55** | **39** |

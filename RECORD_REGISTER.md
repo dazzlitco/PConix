@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-025 | 2026-12-01 | 3 LLM guides | Best local LLMs (by memory), best for coding, best open-source LLMs |
 | R-024 | 2026-12-01 | 2 GPU buying guides | Best GPU for AI; Best budget GPU for AI; launch prices added to GPU data |
 | R-023 | 2026-12-01 | GPU AI specs data page | 25 GPUs from NVIDIA/AMD/Intel spec pages; largest model that fits per card |
 | R-022 | 2026-12-01 | 2 Local AI guides | How much VRAM; Install a local LLM on Windows |
@@ -42,6 +43,25 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-025 · 2026-12-01 · Local LLM guides
+
+**Done**
+- `/local-ai/best-local-llm/` (keyword "best local llm", 880 / KD 36). Picks by GPU memory (6–8 GB up to 48 GB or more) from llm-models.json, with memory estimates, context and license.
+- `/local-ai/best-local-llm-coding/` (keyword "best local llm for coding", 880 / KD 36). Covers:
+  - Qwen3-Coder 30B-A3B: 30.5B total, 3.3B active, 262K context
+  - Devstral Small 2 24B: 256K context, 68.0% SWE-bench Verified as reported by Mistral
+  - Qwen2.5-Coder: 0.5B–32B; 32.5B with 131K context; Qwen says it matches GPT-4o
+  - Weights-only estimates at Q4_K_M
+- `/local-ai/best-open-source-llms/` (keyword "best open source llms for local running", 1,900 / KD 41). A directory of the families, with licenses. Its title carries the year (refresh each January, per the plan).
+- Each guide takes a different angle (by memory, coding, families) so they don't compete with each other. Each has a "How we chose" box saying we have not run our own quality tests (D-021), and quotes model makers' claims as theirs.
+- Checks: build 0 errors; no broken links in 46 pages; all 3 render at 360px and 1280px with no overflow and no placeholders.
+
+**Findings**
+- Llama license wording follows Meta's card, "custom commercial license", rather than our own summary of its terms.
+- The coding models are not in llm-models.json: no head-size data was fetched, so the guides give weights-only figures and say context memory comes on top.
+
+---
 
 ### R-024 · 2026-12-01 · GPU buying guides
 
