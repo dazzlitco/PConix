@@ -25,3 +25,16 @@ export async function getPsus() {
     .sort(compareByTier)
     .map((p) => ({ ...p, tier: psuTier(p), reasons: tierReasons(p) }));
 }
+
+/** GPUs with the largest model from llm-models.json that fits at Q4_K_M with an 8,192-token context. */
+export async function getGpusForAi() {
+  const { estimateVram } = await import('@/tools/llm-vram/logic');
+  const gpus = (await getCollection('gpus', ({ data }) => !data.example)).map((e) => e.data);
+  const models = (await getCollection('llmModels', ({ data }) => !data.example)).map((e) => e.data).sort((a, b) => b.paramsB - a.paramsB);
+  return gpus
+    .map((g) => {
+      const fit = models.find((m) => estimateVram(m, 'Q4_K_M', 8192, 'F16')!.totalGB <= g.vramGB);
+      return { ...g, largestFit: fit ? fit.name : null, largestFitGB: fit ? estimateVram(fit, 'Q4_K_M', 8192, 'F16')!.totalGB : null };
+    })
+    .sort((a, b) => b.vramGB - a.vramGB || (b.memoryBandwidthGBs ?? 0) - (a.memoryBandwidthGBs ?? 0));
+}

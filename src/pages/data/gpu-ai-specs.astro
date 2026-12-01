@@ -1,0 +1,68 @@
+---
+import DataLayout from '@/layouts/DataLayout.astro';
+import { getGpusForAi, sourceLabel } from '@/lib/data';
+import { formatDate } from '@/lib/site';
+
+const gpus = await getGpusForAi();
+const checked = new Date(Math.max(...gpus.map((g) => g.checked.getTime())));
+const sources = new Set(gpus.flatMap((g) => [g.source, g.bandwidthSource].filter(Boolean)));
+const byVram = [...new Set(gpus.map((g) => g.vramGB))].sort((a, b) => b - a);
+---
+<DataLayout
+  title="GPU Specs for AI: VRAM, Memory Bandwidth and Power"
+  description="GPU specs for running AI locally: VRAM, memory type, bus width, memory bandwidth and board power for 25 NVIDIA, AMD and Intel graphics cards, with sources."
+  h1="GPU specs for local AI"
+  intro="The specs that matter most for running AI models at home: how much memory each graphics card has, how fast that memory is, and how much power the card draws. Each row also shows the largest model from our list that fits at Q4_K_M."
+  datasetName="PConix GPU AI specs"
+  recordCount={gpus.length}
+  sourceCount={sources.size}
+  checked={checked}
+  csvHref="/data/gpu-ai-specs.csv"
+  faq={[
+    { q: 'Which GPU spec matters most for local AI?', a: 'Memory (VRAM) decides which models fit at all. Once a model fits, memory bandwidth largely sets how fast it generates text, because the card has to read the model\'s weights for every token it writes.' },
+    { q: 'Why are some bandwidth figures missing?', a: 'NVIDIA\'s comparison page does not list memory bandwidth. We take NVIDIA bandwidth from Wikipedia where it is clearly stated and leave the rest blank rather than estimate.' },
+    { q: 'Does the largest model column include long contexts?', a: 'No. It uses an 8,192-token context and the Q4_K_M quantization, plus the 16-bit KV cache, from the LLM VRAM calculator. Longer contexts need more memory.' },
+  ]}
+>
+  <Fragment slot="table">
+    <div class="table-wrap">
+      <table class="table" style="min-width:900px">
+        <caption class="sr-only">GPU memory, bandwidth and power</caption>
+        <thead><tr><th scope="col">Graphics card</th><th scope="col" class="num">VRAM</th><th scope="col">Memory</th><th scope="col" class="num">Bus</th><th scope="col" class="num">Bandwidth</th><th scope="col" class="num">Board power</th><th scope="col">Largest model that fits (Q4_K_M, 8K)</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          {gpus.map((g) => (
+            <tr>
+              <th scope="row">{g.name}</th>
+              <td class="num">{g.vramGB} GB</td>
+              <td>{g.memoryType}</td>
+              <td class="num">{g.busBits ? `${g.busBits}-bit` : '—'}</td>
+              <td class="num">{g.memoryBandwidthGBs ? <>{g.memoryBandwidthGBs} GB/s{g.bandwidthSource && <a href={g.bandwidthSource} rel="nofollow" class="xsmall" style="display:block">Wikipedia</a>}</> : '—'}</td>
+              <td class="num">{g.tdpW} W</td>
+              <td>{g.largestFit ? `${g.largestFit} (${g.largestFitGB!.toFixed(1)} GB)` : 'None from our list'}</td>
+              <td><a href={g.source} rel="nofollow">{sourceLabel(g.source)}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Board power is NVIDIA's total graphics power, AMD's typical board power and Intel's total board power, for the makers' reference specs. Partner cards can differ. "—" means the maker's page does not list it.</p>
+  </Fragment>
+
+  <h2 style="margin-top:0">How to read this table</h2>
+  <p><strong>VRAM</strong> is the first thing to check. A model has to fit in graphics memory, with its KV cache, to run at full speed. This table has {byVram.length} memory sizes, from {byVram.at(-1)} GB to {byVram[0]} GB.</p>
+  <p><strong>Memory bandwidth</strong> is the next. To write each token, a graphics card reads through the model's weights, so faster memory means faster answers for a model that fits. Two cards with the same VRAM can differ a lot here: the {gpus.find((g) => g.id === 'rx-9060-xt-16gb')?.name} lists up to {gpus.find((g) => g.id === 'rx-9060-xt-16gb')?.memoryBandwidthGBs} GB/s and the {gpus.find((g) => g.id === 'rx-9070-xt')?.name} up to {gpus.find((g) => g.id === 'rx-9070-xt')?.memoryBandwidthGBs} GB/s, though both have 16 GB.</p>
+  <p><strong>Board power</strong> matters for your power supply and your electricity bill. Check it against our <a href="/data/psu-tier-list/">PSU tier list</a> and the <a href="/tools/power-cost-calculator/">electricity cost calculator</a>.</p>
+  <p>For gaming performance of the same cards, see the <a href="/tools/fps-calculator/">FPS calculator</a>. To check a specific model and context, use the <a href="/tools/llm-vram-calculator/">LLM VRAM calculator</a>.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.nvidia.com/en-eu/geforce/graphics-cards/compare/" rel="nofollow">NVIDIA: GeForce graphics cards compare</a> (memory, bus width and total graphics power for RTX 50 and 40 series)</li>
+    <li>AMD and Intel product specification pages, linked per row</li>
+    <li><a href="https://en.wikipedia.org/wiki/GeForce_RTX_50_series" rel="nofollow">Wikipedia: GeForce RTX 50 series</a> and <a href="https://en.wikipedia.org/wiki/GeForce_RTX_40_series" rel="nofollow">RTX 40 series</a> (NVIDIA memory bandwidth)</li>
+  </ul>
+
+  <h2 id="changelog">Changelog</h2>
+  <ul>
+    <li><time datetime="2026-12-01">{formatDate(new Date('2026-12-01'))}</time>: first version, {gpus.length} graphics cards.</li>
+  </ul>
+</DataLayout>

@@ -42,3 +42,18 @@ describe('llm-models.json', () => {
     expect(new Set(models.map((m) => m.id)).size).toBe(models.length);
   });
 });
+
+import gpus from '../src/data/gpus.json';
+import benchmarks from '../src/data/benchmarks.json';
+describe('gpus.json', () => {
+  it('has unique ids, sources, and names that match the benchmark data', () => {
+    expect(new Set(gpus.map((g) => g.id)).size).toBe(gpus.length);
+    const benchNames = new Set(benchmarks.map((b) => b.gpu));
+    for (const g of gpus) {
+      expect(g.source).toMatch(/^https:\/\/(www\.nvidia|www\.amd|www\.intel)\.com\//);
+      expect(g.vramGB).toBeGreaterThan(0);
+      if (g.benchmarkName) expect(benchNames.has(g.benchmarkName)).toBe(true);
+      if ('bandwidthSource' in g) expect(g.bandwidthSource).toMatch(/^https:\/\/en\.wikipedia\.org\//);
+    }
+  });
+});

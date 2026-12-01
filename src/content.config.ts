@@ -104,8 +104,16 @@ const gpus = defineCollection({
     name: z.string(),
     vendor: z.enum(['NVIDIA', 'AMD', 'Intel', 'Apple']),
     vramGB: z.number().positive(),
+    memoryType: z.string(),
+    /** Memory bus width in bits, when the maker lists it. */
+    busBits: z.number().int().positive().optional(),
     memoryBandwidthGBs: z.number().positive().optional(),
+    /** Where the bandwidth figure comes from, when it is not the main source. */
+    bandwidthSource: z.url().optional(),
+    /** Board power: NVIDIA total graphics power, AMD typical board power, Intel total board power. */
     tdpW: z.number().positive().optional(),
+    /** Name of the matching row in benchmarks.json, if any. */
+    benchmarkName: z.string().optional(),
     ...sourced,
   }),
 });

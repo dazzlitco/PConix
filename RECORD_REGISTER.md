@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-023 | 2026-12-01 | GPU AI specs data page | 25 GPUs from NVIDIA/AMD/Intel spec pages; largest model that fits per card |
 | R-022 | 2026-12-01 | 2 Local AI guides | How much VRAM; Install a local LLM on Windows |
 | R-021 | 2026-12-01 | Data hub + 2 data pages | /data/ hub live; game sens values and LLM model sizes pages with CSV |
 | R-020 | 2026-12-01 | LLM VRAM calculator | 8 models from Hugging Face configs; weights + KV cache estimate from cited formulas |
@@ -40,6 +41,28 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-023 · 2026-12-01 · GPU AI specs data page
+
+**Done**
+- `src/data/gpus.json`: 25 graphics cards. NVIDIA RTX 50 (8) and RTX 40 (10), AMD RX 9070 XT, 9070, 9060 XT 16 GB and 8 GB, and 7900 XTX, and Intel Arc B580 and B570.
+  - Fields: VRAM, memory type, bus width, bandwidth, board power, and a link to the matching benchmarks.json row.
+- Schema: gpus gained `memoryType`, `busBits`, `bandwidthSource` and `benchmarkName`.
+- `/data/gpu-ai-specs/` (keyword "gpu specs", 320 / KD 37).
+  - Table with the largest model from llm-models.json that fits each card at Q4_K_M with 8K context (new `getGpusForAi()`).
+  - How-to-read section, sources, FAQ, changelog and CSV.
+- Test: gpus.json integrity, including checking every `benchmarkName` against benchmarks.json. 57 tests in total.
+- Checks: build 0 errors; no broken links in 41 pages; renders at 360px and 1280px with no overflow and no placeholders.
+
+**Findings**
+- Sources:
+  - NVIDIA's compare page lists memory, bus width and total graphics power, but not bandwidth.
+  - NVIDIA bandwidth comes from Wikipedia's RTX 50 and 40 series pages, only where the row extracted cleanly.
+  - 6 NVIDIA cards have no bandwidth and are shown as "—": RTX 5060 Ti 8 GB and 16 GB, 4090, 4070 Ti, 4070 Super and 4060 Ti 16 GB.
+  - AMD and Intel bandwidth comes from their own pages (RX 9070 from AMD's March 2025 quick reference guide).
+- Wikipedia's 40 series table merges cells, so some rows can't be extracted reliably; the "4080 12 GB" row was not used for the 4070 Ti.
+
+---
 
 ### R-022 · 2026-12-01 · Local AI guides: VRAM and Windows install
 
