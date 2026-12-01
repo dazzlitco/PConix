@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-014)
+**Last updated:** 2026-12-01 (session R-015)
 **Phase:** 1 · Tools, in progress. Batches 1A (first tools) and 1B (comparisons + 2 hubs) done; 1C (sens research, benchmark data, PSU tier list) next.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -18,7 +18,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Project setup | Done: Astro 7, TypeScript, MDX, sitemap, Pagefind, Vitest |
 | Layouts and components | Done: 6 layouts, 19 components |
 | Home page | Built |
-| Trust pages | Built (1 placeholder: author bio, draft with Anjam) |
+| Trust pages | Built, no placeholders |
 | Search and 404 | Built |
 | Tools live | Sens converter, 3 pair pages, eDPI, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
@@ -32,7 +32,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 ## Waiting on the owner
 
 - [x] Cloudflare Pages connected: https://pconix.pages.dev/
-- [ ] Answer the bio questions (background); LinkedIn added
+- [x] Author bio live (confirm the master's degrees wording)
 - [ ] Check Search Console Manual actions and Security issues for pconix.com
 - [ ] Backlink profile check for pconix.com in Semrush once its API is back (before launch)
 - [ ] Logo file (optional)
@@ -44,7 +44,6 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 | Page | Placeholder |
 | --- | --- |
-| /author/anjam-javed/ | [AUTHOR BIO] |
 
 ## Next up (Phase 1)
 

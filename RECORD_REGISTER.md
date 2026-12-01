@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-015 | 2026-12-01 | Author bio live | Bio from Anjam's answers on the Author page and author box |
 | R-014 | 2026-12-01 | Cloudflare live + author LinkedIn | pconix.pages.dev deployed; preview kept noindex; LinkedIn on author page |
 | R-013 | 2026-12-01 | Owner inputs + old URL map | Contact email live; 164 old URLs mapped from the sitemap; 4 redirects |
 | R-012 | 2026-12-01 | Phase 1C part 1: Fortnite sens | Fortnite added to the converter with 2 agreeing sources; Fortnite to Valorant pair page; Roblox and Aimlabs findings |
@@ -32,6 +33,26 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-015 · 2026-12-01 · Author bio
+
+**Done**
+- Author page bio, from Anjam's answers:
+  - 20 years using PCs
+  - runs the Dazzlit marketing agency and works with two other companies
+  - master's degrees in IT and Marketing Management
+  - mostly HP and Dell laptops (including HP EliteBook), sometimes desktops
+  - has upgraded his laptops many times and run AI video generation on a local server
+- Written in the third person ("Anjam Javed is…"), with no location, as he asked.
+- Author box default bio set (no placeholder left). Author meta description updated.
+- Pre-launch list: a Semrush backlink check for pconix.com once the Semrush API is back (Anjam).
+- Checks: build 0 errors; no broken links in 29 pages.
+
+**Open**
+- Anjam to confirm "master's degrees" (two degrees) is accurate.
+- Batch 1C continues with the PSU tier list.
+
+---
 
 ### R-014 · 2026-12-01 · Cloudflare Pages live, author LinkedIn
 
