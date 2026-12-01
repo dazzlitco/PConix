@@ -1,0 +1,75 @@
+---
+title: "Best GPU for AI at Home: Picks by VRAM and Memory Speed"
+description: "Best GPU for running AI models at home, picked by VRAM, memory bandwidth and software support: RTX 5090, RX 7900 XTX, RTX 5070 Ti and RX 9070 XT compared."
+h1: "Best GPU for AI at home"
+lede: "For local AI, memory comes first: the model must fit in VRAM. The RTX 5090 has the most memory of any card in our data (32 GB). The RX 7900 XTX is the cheapest 24 GB card by launch price, and the RTX 5070 Ti and RX 9070 XT are the strongest 16 GB options."
+keyword: best gpu for ai
+hub: local-ai
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/local-ai/best-budget-gpu-for-ai/", "/data/gpu-ai-specs/", "/tools/llm-vram-calculator/", "/local-ai/how-much-vram/"]
+faq:
+  - q: "How much VRAM do I need for AI?"
+    a: "For 8B models, 8 GB is enough at Q4_K_M. 14B models need about 10 GB, 24B models about 16 GB and 32B models about 22 GB, each with an 8,192-token context. See our VRAM guide for the full table."
+  - q: "Is NVIDIA or AMD better for local AI?"
+    a: "Both work with Ollama. Ollama supports NVIDIA cards with compute capability 5.0 or newer. On Windows, its AMD ROCm support lists the RX 7000 series. RX 9000 cards are listed for ROCm on Linux, and other GPUs run through Ollama's Vulkan backend. Check that the app you plan to use supports your card."
+  - q: "Have you tested these cards?"
+    a: "No. These picks are based on each card's published specifications, its launch price and the benchmark data we cite, not on our own testing."
+  - q: "Are the prices current?"
+    a: "No. We list each card's launch price (MSRP) as published by Tom's Hardware. Street prices change often and can be well above or below it."
+sources:
+  - title: "NVIDIA: GeForce graphics cards compare (memory and power)"
+    url: "https://www.nvidia.com/en-eu/geforce/graphics-cards/compare/"
+  - title: "AMD: Radeon RX 7900 XTX specifications"
+    url: "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html"
+  - title: "AMD: Radeon RX 9070 XT specifications"
+    url: "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html"
+  - title: "Wikipedia: GeForce RTX 50 series (memory bandwidth)"
+    url: "https://en.wikipedia.org/wiki/GeForce_RTX_50_series"
+  - title: "Tom's Hardware: GPU benchmarks hierarchy (launch prices and gaming FPS)"
+    url: "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html"
+  - title: "Ollama docs: Hardware support (GPUs)"
+    url: "https://docs.ollama.com/gpu"
+---
+
+## How we picked
+
+> We have not tested these cards ourselves. Each pick is based on three published facts: **how much VRAM** it has, **how fast that memory is** (bandwidth) and **its launch price**. VRAM decides which models fit. Bandwidth largely sets how fast a model that fits writes its answer.
+
+Every number comes from our [GPU AI specs table](/data/gpu-ai-specs/), which links each figure to the maker's spec page.
+
+## The picks at a glance
+
+| Card | VRAM | Bandwidth | Board power | Launch price | Largest model in our list that fits (Q4_K_M, 8K) |
+| --- | --- | --- | --- | --- | --- |
+| GeForce RTX 5090 | 32 GB | 1,792 GB/s | 575 W | $1,999.99 | Qwen3 32B (22.2 GB) |
+| Radeon RX 7900 XTX | 24 GB | 960 GB/s | 355 W | $999.99 | Qwen3 32B (22.2 GB) |
+| GeForce RTX 5070 Ti | 16 GB | 896 GB/s | 300 W | $749.99 | Mistral Small 3.1 24B (16.0 GB) |
+| Radeon RX 9070 XT | 16 GB | 640 GB/s | 304 W | $599.99 | Mistral Small 3.1 24B (16.0 GB) |
+
+## Most memory: GeForce RTX 5090
+
+The RTX 5090 has 32 GB of GDDR7, the most of any card in our data, and the highest memory bandwidth at 1,792 GB/s. That leaves room for a 32B model at Q4_K_M with a long context: about 28.7 GB with 32,768 tokens by our estimate. It is also the most power-hungry card listed, at 575 W of total graphics power, so check your power supply. 70B models still do not fit: Llama 3.3 70B needs about 45 GB at Q4_K_M.
+
+## Cheapest 24 GB card: Radeon RX 7900 XTX
+
+The RX 7900 XTX has 24 GB of GDDR6 and up to 960 GB/s of bandwidth, at a launch price of half the RTX 5090's. 24 GB fits a 32B model at Q4_K_M with a moderate context. Ollama lists it for AMD ROCm on both Windows and Linux. The RTX 4090 also has 24 GB, at a higher launch price of $1,599.99.
+
+## Best 16 GB for NVIDIA software: GeForce RTX 5070 Ti
+
+The RTX 5070 Ti pairs 16 GB of GDDR7 with 896 GB/s of bandwidth. Among the 16 GB cards in our data, only the RTX 5080 is faster (960 GB/s), and it launched at $250 more. 16 GB fits 14B models with room for long contexts, and 24B models at Q4_K_M right at the limit. As an NVIDIA card it runs tools that require NVIDIA's CUDA, and Ollama supports it on Windows and Linux.
+
+## Best 16 GB value: Radeon RX 9070 XT
+
+The RX 9070 XT also has 16 GB, with up to 640 GB/s of bandwidth, at $150 less than the RTX 5070 Ti at launch. One thing to check first: Ollama's docs list the RX 9000 series for ROCm on Linux but not on Windows, where it runs through Ollama's Vulkan backend instead.
+
+## Which should you choose?
+
+- **For the largest models on one card:** RTX 5090.
+- **For 24 GB at the lowest launch price:** RX 7900 XTX.
+- **For 16 GB and the widest software support:** RTX 5070 Ti.
+- **For 16 GB at a lower price, especially on Linux:** RX 9070 XT.
+- **On a tighter budget:** see the [best budget GPU for AI](/local-ai/best-budget-gpu-for-ai/).
+
+Before buying, check the exact model and context you want in the [LLM VRAM calculator](/tools/llm-vram-calculator/).

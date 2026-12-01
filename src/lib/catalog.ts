@@ -59,8 +59,8 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Best local LLM for coding', href: '/local-ai/best-local-llm-coding/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Coding models you can run yourself.', live: false },
   { title: 'Best open-source LLMs to run locally', href: '/local-ai/best-open-source-llms/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'The open models people actually run.', live: false },
   { title: 'Ryzen AI Max+ 395 for local AI', href: '/local-ai/ryzen-ai-max-395/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'What the big-memory APU can run.', live: false },
-  { title: 'Best GPU for AI', href: '/local-ai/best-gpu-for-ai/', hub: 'local-ai', intent: 'buy', tag: 'Local AI', blurb: 'GPUs for running models at home.', live: false },
-  { title: 'Best budget GPU for AI', href: '/local-ai/best-budget-gpu-for-ai/', hub: 'local-ai', intent: 'buy', tag: 'Local AI', blurb: 'Cheaper GPUs that still fit useful models.', live: false },
+  { title: 'Best GPU for AI', href: '/local-ai/best-gpu-for-ai/', hub: 'local-ai', intent: 'buy', tag: 'Local AI', blurb: 'GPUs for running models at home.', live: true },
+  { title: 'Best budget GPU for AI', href: '/local-ai/best-budget-gpu-for-ai/', hub: 'local-ai', intent: 'buy', tag: 'Local AI', blurb: 'Cheaper GPUs that still fit useful models.', live: true },
 ];
 
 export const byHub = (hub: Hub) => CATALOG.filter((i) => i.hub === hub);

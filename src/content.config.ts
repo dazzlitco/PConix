@@ -114,6 +114,9 @@ const gpus = defineCollection({
     tdpW: z.number().positive().optional(),
     /** Name of the matching row in benchmarks.json, if any. */
     benchmarkName: z.string().optional(),
+    /** Launch price (MSRP) in US dollars, and where it is listed. */
+    msrpUSD: z.number().positive().optional(),
+    msrpSource: z.url().optional(),
     ...sourced,
   }),
 });

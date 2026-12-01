@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-024 | 2026-12-01 | 2 GPU buying guides | Best GPU for AI; Best budget GPU for AI; launch prices added to GPU data |
 | R-023 | 2026-12-01 | GPU AI specs data page | 25 GPUs from NVIDIA/AMD/Intel spec pages; largest model that fits per card |
 | R-022 | 2026-12-01 | 2 Local AI guides | How much VRAM; Install a local LLM on Windows |
 | R-021 | 2026-12-01 | Data hub + 2 data pages | /data/ hub live; game sens values and LLM model sizes pages with CSV |
@@ -41,6 +42,38 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-024 · 2026-12-01 · GPU buying guides
+
+**Done**
+- gpus.json: `msrpUSD` and `msrpSource` added to all 25 cards (launch prices from the Tom's Hardware GPU hierarchy). The GPU AI specs page and CSV gain a launch price column.
+- `/local-ai/best-gpu-for-ai/` (keyword "best gpu for ai", 720 / KD 19). Picks:
+  - RTX 5090 (most memory)
+  - RX 7900 XTX (cheapest 24 GB)
+  - RTX 5070 Ti (16 GB, NVIDIA)
+  - RX 9070 XT (16 GB value)
+- `/local-ai/best-budget-gpu-for-ai/` (keyword "best budget gpu for ai", 90 / KD 4). Picks:
+  - RX 9060 XT 16GB (cheapest 16 GB)
+  - RTX 5060 Ti 16GB
+  - Arc B580 (lowest price and most VRAM per dollar)
+- Both guides say plainly that the picks come from published specs and launch prices, not our testing, and that street prices differ. No affiliate links yet.
+- Software support is cited from Ollama's GPU docs:
+  - NVIDIA: compute capability 5.0+
+  - Windows ROCm list: RX 7000 only
+  - Linux ROCm list: RX 9000 and 7000
+  - Other GPUs: Vulkan backend
+- Checks: build 0 errors; no broken links in 43 pages; both guides render at 360px and 1280px with no overflow and no placeholders.
+
+**Findings**
+- Self-check caught two wrong claims before shipping:
+  - The RX 9060 XT 16GB is not the most VRAM per dollar: the Arc B580 is (4.8 vs 4.6 GB per $100). Reworded to "cheapest 16 GB".
+  - The RTX 5070 Ti is not the fastest 16 GB card: the RTX 5080 is (960 GB/s).
+- Removed an unsourced claim that "most local AI tools" support CUDA.
+
+**Decisions**
+- D-021: Until we test hardware ourselves, buying guides pick on published specs, cited benchmarks and launch prices only. Each guide says so in a "How we picked" box and in an FAQ.
+
+---
 
 ### R-023 · 2026-12-01 · GPU AI specs data page
 
@@ -562,6 +595,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-021 | 2026-12-01 | Buying guides pick on published specs, cited benchmarks and launch prices only (no testing claims) until we test | R-024 |
 | D-020 | 2026-12-01 | Hold the bottleneck calculator until a CPU FPS source matches the GPU data; no combining mismatched suites | R-017 |
 | D-019 | 2026-12-01 | PSU tier derived from Cybenetics hold-up, PWR_OK and 12V ripple vs Intel ATX v3 limits; never stored | R-016 |
 | D-018 | 2026-12-01 | Old URLs: 301 only real equivalents (4); off-niche posts return 404, no 410 function | R-013 |

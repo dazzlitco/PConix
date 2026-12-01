@@ -1,0 +1,67 @@
+---
+title: "Best Budget GPU for AI: 12 GB and 16 GB Cards Under $450"
+description: "Best budget GPU for local AI by VRAM per dollar: Radeon RX 9060 XT 16GB, GeForce RTX 5060 Ti 16GB and Intel Arc B580 compared."
+h1: "Best budget GPU for AI"
+lede: "On a budget, buy memory first. The Radeon RX 9060 XT 16GB is the lowest-priced 16 GB card in our data, the GeForce RTX 5060 Ti 16GB adds NVIDIA's software support, and the Intel Arc B580 gives 12 GB for the lowest launch price and the most VRAM per dollar."
+keyword: best budget gpu for ai
+hub: local-ai
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/local-ai/best-gpu-for-ai/", "/data/gpu-ai-specs/", "/tools/llm-vram-calculator/", "/local-ai/install-local-llm-windows/"]
+faq:
+  - q: "Is an 8 GB graphics card enough for local AI?"
+    a: "For small models, yes: 8B models at Q4_K_M need about 6 GB with an 8,192-token context. But the 16 GB versions of the same cards cost little more at launch and fit 14B models too, so they are the better budget buy for AI."
+  - q: "Can I use an Intel Arc card for local AI?"
+    a: "Ollama's documentation says GPUs beyond its NVIDIA and AMD ROCm lists are supported through its Vulkan backend on Windows and Linux, and it links Intel GPU instructions for Linux. Check support in the app you plan to use before buying."
+  - q: "Have you tested these cards?"
+    a: "No. These picks are based on published specifications and launch prices, not on our own testing."
+sources:
+  - title: "AMD: Radeon RX 9060 XT (16GB) specifications"
+    url: "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9060xt.html"
+  - title: "Intel: Arc B580 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html"
+  - title: "NVIDIA: GeForce graphics cards compare"
+    url: "https://www.nvidia.com/en-eu/geforce/graphics-cards/compare/"
+  - title: "Tom's Hardware: GPU benchmarks hierarchy (launch prices)"
+    url: "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html"
+  - title: "Ollama docs: Hardware support (GPUs)"
+    url: "https://docs.ollama.com/gpu"
+---
+
+## How we picked
+
+> We have not tested these cards. The picks compare **VRAM**, **memory bandwidth** and **launch price (MSRP)** from the makers' spec pages and Tom's Hardware. For AI, running out of memory is the hard limit, so the more VRAM per dollar, the better.
+
+## Budget picks at a glance
+
+| Card | VRAM | Bandwidth | Board power | Launch price | VRAM per $100 |
+| --- | --- | --- | --- | --- | --- |
+| Radeon RX 9060 XT 16GB | 16 GB | 320 GB/s | 160 W | $349.99 | 4.6 GB |
+| GeForce RTX 5060 Ti 16GB | 16 GB | Not listed by NVIDIA | 180 W | $429.99 | 3.7 GB |
+| Intel Arc B580 | 12 GB | 456 GB/s | 190 W | $249.99 | 4.8 GB |
+
+All three fit 8B models with long contexts. The two 16 GB cards also fit 14B models at Q4_K_M: Qwen3 14B needs about 10.4 GB with 8,192 tokens and 14.4 GB with 32,768.
+
+## Cheapest 16 GB: Radeon RX 9060 XT 16GB
+
+16 GB for a $349.99 launch price is the lowest cost of 16 GB in our data. Its memory bandwidth is up to 320 GB/s, lower than more expensive cards, so a model that fits will write its answer more slowly than on an RX 9070 XT. Ollama's docs list the RX 9060 XT for ROCm on Linux; on Windows it runs through Ollama's Vulkan backend.
+
+## 16 GB with NVIDIA support: GeForce RTX 5060 Ti 16GB
+
+The RTX 5060 Ti 16GB has the same memory size at $80 more at launch. In exchange you get an NVIDIA card: Ollama supports NVIDIA cards on both Windows and Linux, and tools that require NVIDIA's CUDA will run on it. Make sure you buy the 16 GB version: the 8 GB version shares the name.
+
+## Lowest price: Intel Arc B580
+
+The Arc B580 has 12 GB of GDDR6 and 456 GB/s of bandwidth for a $249.99 launch price. 12 GB fits 8B models at higher quality and 14B models at Q4_K_M with a short context. Software support is the trade-off: check that your app supports Intel Arc before buying.
+
+## Cards to avoid for AI
+
+Cards with 8 GB, such as the RTX 5060 and the RX 9060 XT 8GB, are fine for gaming but leave little room for larger models. For a small step up in launch price, the 16 GB versions fit far more.
+
+## Which should you choose?
+
+- **The cheapest 16 GB:** RX 9060 XT 16GB.
+- **16 GB and the widest software support:** RTX 5060 Ti 16GB.
+- **Lowest launch price and most VRAM per dollar, if your app supports it:** Arc B580.
+- **A bigger budget:** see the [best GPU for AI](/local-ai/best-gpu-for-ai/).

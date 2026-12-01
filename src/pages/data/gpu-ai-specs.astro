@@ -26,9 +26,9 @@ const byVram = [...new Set(gpus.map((g) => g.vramGB))].sort((a, b) => b - a);
 >
   <Fragment slot="table">
     <div class="table-wrap">
-      <table class="table" style="min-width:900px">
+      <table class="table" style="min-width:980px">
         <caption class="sr-only">GPU memory, bandwidth and power</caption>
-        <thead><tr><th scope="col">Graphics card</th><th scope="col" class="num">VRAM</th><th scope="col">Memory</th><th scope="col" class="num">Bus</th><th scope="col" class="num">Bandwidth</th><th scope="col" class="num">Board power</th><th scope="col">Largest model that fits (Q4_K_M, 8K)</th><th scope="col">Source</th></tr></thead>
+        <thead><tr><th scope="col">Graphics card</th><th scope="col" class="num">VRAM</th><th scope="col">Memory</th><th scope="col" class="num">Bus</th><th scope="col" class="num">Bandwidth</th><th scope="col" class="num">Board power</th><th scope="col" class="num">Launch price</th><th scope="col">Largest model that fits (Q4_K_M, 8K)</th><th scope="col">Source</th></tr></thead>
         <tbody>
           {gpus.map((g) => (
             <tr>
@@ -38,6 +38,7 @@ const byVram = [...new Set(gpus.map((g) => g.vramGB))].sort((a, b) => b - a);
               <td class="num">{g.busBits ? `${g.busBits}-bit` : '—'}</td>
               <td class="num">{g.memoryBandwidthGBs ? <>{g.memoryBandwidthGBs} GB/s{g.bandwidthSource && <a href={g.bandwidthSource} rel="nofollow" class="xsmall" style="display:block">Wikipedia</a>}</> : '—'}</td>
               <td class="num">{g.tdpW} W</td>
+              <td class="num">{g.msrpUSD ? `$${g.msrpUSD.toFixed(0)}` : '—'}</td>
               <td>{g.largestFit ? `${g.largestFit} (${g.largestFitGB!.toFixed(1)} GB)` : 'None from our list'}</td>
               <td><a href={g.source} rel="nofollow">{sourceLabel(g.source)}</a></td>
             </tr>
@@ -58,6 +59,7 @@ const byVram = [...new Set(gpus.map((g) => g.vramGB))].sort((a, b) => b - a);
   <ul>
     <li><a href="https://www.nvidia.com/en-eu/geforce/graphics-cards/compare/" rel="nofollow">NVIDIA: GeForce graphics cards compare</a> (memory, bus width and total graphics power for RTX 50 and 40 series)</li>
     <li>AMD and Intel product specification pages, linked per row</li>
+    <li><a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" rel="nofollow">Tom's Hardware GPU benchmarks hierarchy</a> (launch prices, US MSRP rounded to the dollar)</li>
     <li><a href="https://en.wikipedia.org/wiki/GeForce_RTX_50_series" rel="nofollow">Wikipedia: GeForce RTX 50 series</a> and <a href="https://en.wikipedia.org/wiki/GeForce_RTX_40_series" rel="nofollow">RTX 40 series</a> (NVIDIA memory bandwidth)</li>
   </ul>
 
