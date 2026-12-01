@@ -142,13 +142,20 @@ const minipcs = defineCollection({
     brand: z.string(),
     model: z.string(),
     cpu: z.string(),
-    maxRamGB: z.number().positive(),
+    /** Memory as the maker describes it, e.g. "DDR4 SO-DIMM, 1 slot" or "LPDDR5, soldered". */
+    ram: z.string(),
+    /** Maximum memory the maker lists; omitted when no source confirms one. */
+    maxRamGB: z.number().positive().optional(),
+    ramNote: z.string().optional(),
     driveSlots: z.number().int().nonnegative(),
+    drives: z.string(),
     lan: z.array(z.string()),
-    idleW: z.number().positive().optional(),
+    lanNote: z.string().optional(),
+    extras: z.string().optional(),
+    /** Measured idle power from a cited review, as text (it is often a range). */
+    idleNote: z.string().optional(),
     idleWSource: z.url().optional(),
-    priceUSD: z.number().positive().optional(),
-    priceChecked: z.coerce.date().optional(),
+    useCases: z.array(z.enum(['home-server', 'nas', 'media', 'home-assistant', 'emulation', 'virtualization'])),
     ...sourced,
   }),
 });

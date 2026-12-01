@@ -1,0 +1,61 @@
+---
+title: "Best Mini PC for Home Assistant: What It Needs and What Fits"
+description: "Mini PC for Home Assistant: the official x86-64 requirements (64-bit, UEFI) and which low-power N150 mini PCs fit, with install options."
+h1: "Best mini PC for Home Assistant"
+lede: "Home Assistant runs on almost any 64-bit Intel or AMD mini PC that can boot with UEFI, so a low-power Intel N150 box is plenty. The Beelink EQ14 is a good fit, with replaceable memory and two network ports."
+keyword: best mini pc for home assistant
+hub: mini-pc
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/n150-mini-pc/", "/mini-pc/best-mini-pc-home-server/", "/mini-pc/proxmox-hardware-requirements/", "/tools/power-cost-calculator/"]
+faq:
+  - q: "What are the Home Assistant hardware requirements for a mini PC?"
+    a: "Home Assistant's generic x86-64 guide says the system must be 64-bit capable and able to boot using UEFI, with Secure Boot disabled. Its installer USB stick should be at least 8 GB."
+  - q: "Should I install Home Assistant OS directly or in Proxmox?"
+    a: "Installing Home Assistant OS directly is the simplest. Running it as a virtual machine in Proxmox lets the same mini PC run other services too, at the cost of a little more setup."
+  - q: "Why a mini PC instead of a Raspberry Pi?"
+    a: "A mini PC usually has more processing power, faster SSD storage and more memory, and installs Home Assistant like any other x86-64 PC."
+sources:
+  - title: "Home Assistant: Generic x86-64 installation"
+    url: "https://home-assistant.io/installation/generic-x86-64"
+  - title: "Beelink: EQ14 product page"
+    url: "https://www.bee-link.com/products/beelink-eq14-n150"
+  - title: "GMKtec: NucBox G3 Plus product page"
+    url: "https://www.gmktec.com/products/nucbox-g3-plus-enhanced-performance-mini-pc-with-intel-n150-processor"
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+---
+
+## What Home Assistant needs
+
+Home Assistant's own guide for generic x86-64 machines, such as an Intel NUC, sets only a few rules:
+
+- The PC must be **64-bit** capable.
+- It must boot with **UEFI**, with **Secure Boot disabled**. Home Assistant notes that most systems made in the last 10 years support UEFI.
+- The boot drive must support **512-byte sectors**.
+- To install, you need a USB stick of at least **8 GB**.
+
+It does not set a minimum for memory or processor speed, so any current mini PC qualifies.
+
+## Our picks
+
+> We have not tested these with Home Assistant. They are picked from published specs in our [mini PC database](/data/mini-pc-database/).
+
+| Mini PC | Why it fits | Memory | Network |
+| --- | --- | --- | --- |
+| Beelink EQ14 | Replaceable memory, two network ports, two SSD slots | DDR4 SO-DIMM, up to 16 GB | 2 × 2.5GbE |
+| GMKtec NucBox G3 Plus | Low-power N150, an NVMe and a SATA slot | DDR4-3200 | 2.5GbE |
+
+Both use the Intel N150, which Intel rates at 6 W TDP. That matters for a machine that runs all day. Estimate the yearly cost with our [electricity cost calculator](/tools/power-cost-calculator/).
+
+## Two ways to install
+
+1. **Home Assistant OS directly.** Write the image to the mini PC's SSD using the official guide. The machine becomes a dedicated Home Assistant box.
+2. **As a virtual machine.** Install [Proxmox](/mini-pc/proxmox-hardware-requirements/) first, then run Home Assistant OS as one virtual machine alongside other services. Leave room in the N150's 16 GB memory limit for everything else you run.
+
+## Tips
+
+- **Check the BIOS first:** enable UEFI boot and disable Secure Boot before installing.
+- **Use an SSD, not a memory card,** for the system drive.
+- **Plan for radios:** Zigbee or Z-Wave sticks plug into a USB port, so check the mini PC has a free one.

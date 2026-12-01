@@ -1,0 +1,57 @@
+---
+title: "Mini PC for a Jellyfin Server: Intel Quick Sync on a Budget"
+description: "Choose a mini PC for a Jellyfin media server: Jellyfin's Intel hardware acceleration support, low-power N150 picks and storage options for your library."
+h1: "Mini PC for a Jellyfin server"
+lede: "Jellyfin supports hardware transcoding on most Intel graphics, so a low-power Intel N150 mini PC makes a capable Jellyfin server. Pick the Beelink EQ14 for a general server, or the Beelink ME mini to keep the library on SSDs."
+keyword: mini pc for jellyfin server
+hub: mini-pc
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/jellyfin-vs-plex/", "/mini-pc/mini-pc-for-plex/", "/mini-pc/n150-mini-pc/", "/data/mini-pc-database/"]
+faq:
+  - q: "Does Jellyfin support hardware transcoding on Intel mini PCs?"
+    a: "Yes. Jellyfin's documentation says hardware-accelerated transcoding is supported on most Intel GPUs, with VA-API on Linux supporting nearly all of them and QSV on Linux supporting Broadwell (5th-gen Core) and newer."
+  - q: "Is Jellyfin free?"
+    a: "Yes. Jellyfin is free and open-source software, with no paid tier. See our Jellyfin vs Plex comparison."
+  - q: "How much storage do I need?"
+    a: "That depends on your library. NAS-style mini PCs such as the Beelink ME mini fit six M.2 SSDs. For large libraries on hard drives, use a NAS or a USB drive enclosure."
+sources:
+  - title: "Jellyfin docs: Intel GPU hardware acceleration"
+    url: "https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration/intel"
+  - title: "Beelink: EQ14 product page"
+    url: "https://www.bee-link.com/products/beelink-eq14-n150"
+  - title: "Beelink: ME mini product page"
+    url: "https://www.bee-link.com/products/beelink-me-mini-n150"
+  - title: "TechRadar: GMKtec NucBox G9 review"
+    url: "https://www.techradar.com/computing/gmktec-nucbox-g9-review"
+---
+
+## What Jellyfin needs from the hardware
+
+Jellyfin's Intel hardware acceleration guide says:
+
+- Hardware transcoding is supported on **most Intel GPUs**.
+- On Linux, **VA-API** supports nearly all Intel GPUs, and **QSV** supports Broadwell (5th-gen Core) and newer.
+- **AV1 decoding** needs Gen 12 Tiger Lake (11th-gen Core) graphics or newer. Jasper Lake and Elkhart Lake chips lack it.
+- Older low-power chips, such as Jasper Lake, are losing QSV support on Linux.
+
+Our picks use the Intel N150, launched in 2025.
+
+## Our picks
+
+> Picked from published specs, not our testing. Full specs in the [mini PC database](/data/mini-pc-database/).
+
+| Mini PC | Best for | Storage | Network |
+| --- | --- | --- | --- |
+| Beelink EQ14 | A general Jellyfin and home server | 2 × M.2 2280 | 2 × 2.5GbE |
+| Beelink ME mini | A library on SSDs | 6 × M.2 2280 | 2 ports, 2.5GbE |
+| GMKtec NucBox G9 | A smaller SSD library | 4 × M.2 2280 | 2 × 2.5GbE |
+
+## Setting it up
+
+1. Install Linux or a homelab OS on the mini PC. Jellyfin also runs on Windows.
+2. Install Jellyfin and add your media folders.
+3. In Jellyfin's dashboard, turn on hardware acceleration and choose Intel QSV or VA-API, following Jellyfin's Intel guide.
+
+Choosing between Jellyfin and Plex? See [Jellyfin vs Plex](/mini-pc/jellyfin-vs-plex/).

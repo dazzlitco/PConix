@@ -1,0 +1,61 @@
+---
+title: "N150 Mini PC Guide: Which Intel N150 Mini PC Fits Your Use?"
+description: "Intel N150 mini PCs compared: Beelink EQ14, GMKtec G3 Plus, GMKtec NucBox G9 and Beelink ME mini, by memory, drive slots and network ports."
+h1: "N150 mini PC guide"
+lede: "Intel N150 mini PCs share the same 4-core, 6 W chip, so the differences are in the box: memory, drive slots and network ports. For a general home server, the Beelink EQ14's two 2.5GbE ports stand out. For SSD storage, the GMKtec NucBox G9 and Beelink ME mini fit four and six drives."
+keyword: n150 mini pc
+hub: mini-pc
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/n100-vs-n150/", "/data/mini-pc-database/", "/mini-pc/best-mini-pc-home-server/", "/mini-pc/mini-pc-for-plex/"]
+faq:
+  - q: "Is the Intel N150 good enough for a home server?"
+    a: "For light jobs, yes: media serving, Home Assistant, file sharing and a few containers. Its limits are four cores and, per Intel, 16 GB of memory on one channel, so it is not suited to many virtual machines at once."
+  - q: "Can an N150 mini PC take 32 GB of RAM?"
+    a: "Intel lists 16 GB as the N150's maximum. Some makers list more, for example GMKtec lists up to 32 GB for the NucBox G3 Plus, but that is beyond Intel's official specification."
+  - q: "Have you tested these mini PCs?"
+    a: "No. This guide compares published specifications from the makers' pages and cited reviews."
+sources:
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+  - title: "Beelink: EQ14 product page"
+    url: "https://www.bee-link.com/products/beelink-eq14-n150"
+  - title: "GMKtec: NucBox G3 Plus product page"
+    url: "https://www.gmktec.com/products/nucbox-g3-plus-enhanced-performance-mini-pc-with-intel-n150-processor"
+  - title: "TechRadar: GMKtec NucBox G9 review"
+    url: "https://www.techradar.com/computing/gmktec-nucbox-g9-review"
+  - title: "Beelink: ME mini product page"
+    url: "https://www.bee-link.com/products/beelink-me-mini-n150"
+---
+
+## How we picked
+
+> We have not tested these mini PCs. Every spec below comes from the maker's product page or a cited review, and is in our [mini PC database](/data/mini-pc-database/). All four use the same Intel N150 chip, so we compare what surrounds it.
+
+## The N150 in brief
+
+Intel lists the N150 with 4 cores and 4 threads, a 3.6 GHz maximum turbo, a 6 W TDP and a 16 GB memory maximum on a single channel. It is a faster-clocked version of the N100: see [N100 vs N150](/mini-pc/n100-vs-n150/).
+
+## Four N150 mini PCs compared
+
+| Mini PC | Memory | Drive slots | Network |
+| --- | --- | --- | --- |
+| Beelink EQ14 | DDR4 SO-DIMM, 1 slot, up to 16 GB | 2 × M.2 2280 PCIe 3.0 | 2 × 2.5GbE |
+| GMKtec NucBox G3 Plus | DDR4-3200, GMKtec lists up to 32 GB | 1 × M.2 2280 NVMe + 1 × M.2 2242 SATA | 2.5GbE (count not stated) |
+| GMKtec NucBox G9 | 12 GB LPDDR5, soldered | 4 × M.2 2280 PCIe 3.0 | 2 × 2.5GbE |
+| Beelink ME mini | 12 or 16 GB LPDDR5, soldered | 6 × M.2 2280 PCIe 3.0 | 2 ports (2.5GbE; a 5G + 2.5G version is also listed) |
+
+## Which one for which job
+
+- **General home server, Home Assistant or a router-style box:** Beelink EQ14. Two 2.5GbE ports and memory you can replace.
+- **A small SSD NAS:** Beelink ME mini, with six M.2 slots, or the GMKtec NucBox G9, with four. Both have soldered memory, so pick the amount you need at purchase.
+- **A simple media player or media server:** GMKtec NucBox G3 Plus or Beelink EQ14. Both have two HDMI outputs.
+
+## Things to check before buying
+
+- **Memory is soldered on some models.** The G9 and ME mini cannot be upgraded later.
+- **NAS slots are slower per drive.** The ME mini's five storage slots run at PCIe 3.0 x1, which is plenty for a 2.5GbE network but slower than a full desktop SSD slot.
+- **16 GB is the official ceiling.** Plan your virtual machines and containers around it.
+
+For more server options, including bigger processors and 10GbE, see the [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/).

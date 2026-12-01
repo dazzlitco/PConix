@@ -1,0 +1,56 @@
+---
+title: "Proxmox Hardware Requirements: Minimum, Recommended and Mini PCs"
+description: "Proxmox VE hardware requirements from the official docs: CPU virtualization, memory for host, guests and ZFS, storage and network, plus what mini PCs suit."
+h1: "Proxmox hardware requirements"
+lede: "Proxmox VE needs a 64-bit Intel or AMD processor with Intel VT or AMD-V. The official recommendation is at least 2 GB of memory for Proxmox itself plus whatever your virtual machines use, about 1 GB more per TB of storage for ZFS or Ceph, fast redundant SSD storage and Gigabit networking."
+keyword: proxmox hardware requirements
+hub: mini-pc
+type: guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/tools/raid-calculator/", "/data/mini-pc-database/"]
+faq:
+  - q: "What is the minimum RAM for Proxmox?"
+    a: "For evaluation, Proxmox lists 1 GB plus memory for guests. For real use, it recommends at least 2 GB for the OS and Proxmox services, plus the memory you assign to guests, plus about 1 GB per TB of used storage with ZFS or Ceph."
+  - q: "Can Proxmox run on a mini PC?"
+    a: "Yes, as long as the processor supports Intel VT or AMD-V. Most current mini PCs do. The practical limit is memory: Intel N150 mini PCs top out at 16 GB, while models like the Minisforum MS-01 take up to 64 GB."
+  - q: "Should I use a hardware RAID card with Proxmox?"
+    a: "Not with ZFS or Ceph. The Proxmox wiki says neither works with a hardware RAID controller."
+sources:
+  - title: "Proxmox VE wiki: System Requirements"
+    url: "https://pve.proxmox.com/wiki/System_Requirements"
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+  - title: "Tom's Hardware: Minisforum MS-01 specifications"
+    url: "https://www.tomshardware.com/desktops/servers/minsiforum-enters-the-mini-server-market-laptop-processor-packing-box-bristles-with-network-connectivity-starting-at-dollar549"
+---
+
+## Official requirements
+
+From the Proxmox VE wiki:
+
+| | Minimum (evaluation only) | Recommended |
+| --- | --- | --- |
+| Processor | 64-bit (Intel 64 or AMD64) with Intel VT or AMD-V for KVM virtualization | Intel 64 or AMD64 with the Intel VT or AMD-V flag |
+| Memory | 1 GB plus memory for guests | At least 2 GB for the OS and Proxmox services, plus memory for guests. For ZFS or Ceph, about 1 GB more per TB of used storage |
+| Storage | A hard drive | Fast, redundant storage; SSDs give the best results |
+| Network | One network card | Redundant Gigabit (or faster) NICs, more depending on storage and clustering |
+
+Proxmox also notes that ZFS and Ceph do not work with a hardware RAID controller, and advises SSDs with power-loss protection over consumer SSDs.
+
+## Working out your memory
+
+Add up three parts:
+
+1. **2 GB** for Proxmox itself.
+2. **Every virtual machine's** assigned memory. Containers usually need less than full VMs.
+3. **About 1 GB per TB** of used storage if you use ZFS or Ceph.
+
+Example: two VMs with 4 GB each, plus 4 TB of used ZFS storage, comes to about 2 + 8 + 4 = 14 GB. That fits a 16 GB mini PC with little room to spare.
+
+## Which mini PCs suit Proxmox
+
+- **Intel N150 mini PCs** (16 GB maximum per Intel) suit a handful of light VMs and containers. See the [N150 mini PC guide](/mini-pc/n150-mini-pc/).
+- **The Minisforum MS-01** takes two memory modules up to 64 GB, three M.2 drives, two 10G SFP+ ports and a PCIe card, so it can run many more VMs. See the [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/).
+
+Planning a ZFS pool? Check its usable space in the [RAID calculator](/tools/raid-calculator/). Choosing between Proxmox and Unraid? See [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/).

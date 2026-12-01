@@ -1,0 +1,58 @@
+---
+title: "Best Mini PC for a Home Server: Picks for Every Kind of Homelab"
+description: "Best mini PC for a home server: low-power N150 boxes for light services, NAS-style mini PCs for SSD storage, and the Minisforum MS-01 for VMs and 10GbE."
+h1: "Best mini PC for a home server"
+lede: "Pick by job. For light services, an Intel N150 mini PC such as the Beelink EQ14 is low-power and has two 2.5GbE ports. For SSD storage, the Beelink ME mini fits six drives. For many virtual machines and 10GbE, the Minisforum MS-01 takes up to 64 GB of memory and a PCIe card."
+keyword: mini pc home server
+hub: mini-pc
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/n150-mini-pc/", "/mini-pc/proxmox-hardware-requirements/", "/data/mini-pc-database/", "/tools/power-cost-calculator/"]
+faq:
+  - q: "How much power does a mini PC home server use?"
+    a: "It varies a lot. ServeTheHome measured the Minisforum MS-01 with a Core i9-13900H at about 25 to 29 W at idle. Intel N150 mini PCs use a chip rated at 6 W, but the whole machine draws more. Measure yours with a plug-in meter and use our electricity cost calculator."
+  - q: "Is an N150 enough for Proxmox?"
+    a: "For a few lightweight virtual machines and containers, yes. Intel limits it to 16 GB of memory, so for many VMs choose a mini PC with a bigger processor and two memory slots."
+  - q: "Have you tested these?"
+    a: "No. The picks come from makers' published specs and cited reviews."
+sources:
+  - title: "Beelink: EQ14 product page"
+    url: "https://www.bee-link.com/products/beelink-eq14-n150"
+  - title: "Beelink: ME mini product page"
+    url: "https://www.bee-link.com/products/beelink-me-mini-n150"
+  - title: "Tom's Hardware: Minisforum MS-01 specifications"
+    url: "https://www.tomshardware.com/desktops/servers/minsiforum-enters-the-mini-server-market-laptop-processor-packing-box-bristles-with-network-connectivity-starting-at-dollar549"
+  - title: "ServeTheHome: Minisforum MS-01 review, power consumption"
+    url: "https://www.servethehome.com/minisforum-ms-01-review-the-10gbe-with-pcie-slot-mini-pc-intel/5/"
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+---
+
+## How we picked
+
+> We have not tested these mini PCs. Each pick matches a common home-server job to published specs from our [mini PC database](/data/mini-pc-database/).
+
+## The picks at a glance
+
+| Pick | Mini PC | Processor | Memory | Drives | Network |
+| --- | --- | --- | --- | --- | --- |
+| Light services | Beelink EQ14 | Intel N150 | Up to 16 GB, replaceable | 2 × M.2 | 2 × 2.5GbE |
+| SSD NAS | Beelink ME mini | Intel N150 | 12 or 16 GB, soldered | 6 × M.2 | 2 ports, 2.5GbE |
+| VMs and 10GbE | Minisforum MS-01 | Core i9-13900H, i9-12900H or i5-12450H | 2 slots, up to 64 GB | 3 × M.2 (one can be U.2) | 2 × 10G SFP+, 2 × 2.5GbE |
+
+## Light services: Beelink EQ14
+
+For Home Assistant, a media server, ad-blocking DNS, backups and a few containers, a 6 W-rated Intel N150 is enough. The EQ14 adds two 2.5GbE ports and replaceable memory up to the N150's 16 GB limit. See the [N150 mini PC guide](/mini-pc/n150-mini-pc/) for similar models.
+
+## SSD NAS: Beelink ME mini
+
+Six M.2 slots make the ME mini a small, quiet SSD NAS. Five of the slots run at PCIe 3.0 x1, which is plenty to fill a 2.5GbE network. Its memory is soldered, so choose 16 GB at purchase if you plan to run more than file sharing. The GMKtec NucBox G9 is a four-slot alternative.
+
+## Virtual machines and fast networking: Minisforum MS-01
+
+The MS-01 is a different class of machine. Two memory slots take up to 64 GB, three M.2 slots (one of which can take a U.2 drive), two 10G SFP+ ports, two 2.5GbE ports and a half-height PCIe slot make it suited to [Proxmox](/mini-pc/proxmox-hardware-requirements/) with many virtual machines. The trade-off is power: ServeTheHome measured about 25 to 29 W at idle with the Core i9-13900H.
+
+## Running costs
+
+A home server runs all day, so idle power matters. As an example, a machine idling at 27 W costs about $47 a year at $0.20 per kWh. Work out your own with the [electricity cost calculator](/tools/power-cost-calculator/).

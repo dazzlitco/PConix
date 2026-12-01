@@ -1,1 +1,137 @@
-[]
+[
+  {
+    "id": "beelink-eq14",
+    "brand": "Beelink",
+    "model": "EQ14",
+    "cpu": "Intel N150",
+    "ram": "DDR4 SO-DIMM, 1 slot",
+    "maxRamGB": 16,
+    "driveSlots": 2,
+    "drives": "2 \u00d7 M.2 2280 PCIe 3.0",
+    "lan": [
+      "2.5GbE",
+      "2.5GbE"
+    ],
+    "extras": "2 \u00d7 HDMI (4K 60 Hz), Wi-Fi 6",
+    "useCases": [
+      "home-server",
+      "media",
+      "home-assistant"
+    ],
+    "source": "https://www.bee-link.com/products/beelink-eq14-n150",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "gmktec-g3-plus",
+    "brand": "GMKtec",
+    "model": "NucBox G3 Plus",
+    "cpu": "Intel N150",
+    "ram": "DDR4-3200",
+    "maxRamGB": 32,
+    "ramNote": "GMKtec lists up to 32 GB; Intel lists 16 GB as the N150's maximum",
+    "driveSlots": 2,
+    "drives": "1 \u00d7 M.2 2280 NVMe + 1 \u00d7 M.2 2242 SATA",
+    "lan": [
+      "2.5GbE"
+    ],
+    "lanNote": "GMKtec's page does not state the port count",
+    "extras": "2 \u00d7 4K HDMI",
+    "useCases": [
+      "media",
+      "home-assistant"
+    ],
+    "source": "https://www.gmktec.com/products/nucbox-g3-plus-enhanced-performance-mini-pc-with-intel-n150-processor",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "gmktec-g9",
+    "brand": "GMKtec",
+    "model": "NucBox G9",
+    "cpu": "Intel N150",
+    "ram": "12 GB LPDDR5-4800, soldered",
+    "maxRamGB": 12,
+    "driveSlots": 4,
+    "drives": "4 \u00d7 M.2 2280 NVMe PCIe 3.0",
+    "lan": [
+      "2.5GbE",
+      "2.5GbE"
+    ],
+    "useCases": [
+      "nas",
+      "home-server",
+      "media"
+    ],
+    "source": "https://www.techradar.com/computing/gmktec-nucbox-g9-review",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "beelink-me-mini",
+    "brand": "Beelink",
+    "model": "ME mini",
+    "cpu": "Intel N150",
+    "ram": "12 or 16 GB LPDDR5-4800, soldered",
+    "maxRamGB": 16,
+    "driveSlots": 6,
+    "drives": "5 \u00d7 M.2 2280 PCIe 3.0 x1 + 1 \u00d7 M.2 2280 PCIe 3.0 (system)",
+    "lan": [
+      "2.5GbE",
+      "2.5GbE"
+    ],
+    "lanNote": "Beelink's page also lists a 5G + 2.5G configuration",
+    "extras": "Built-in power supply",
+    "useCases": [
+      "nas",
+      "home-server",
+      "media"
+    ],
+    "source": "https://www.bee-link.com/products/beelink-me-mini-n150",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "minisforum-ms-01",
+    "brand": "Minisforum",
+    "model": "MS-01",
+    "cpu": "Intel Core i9-13900H, i9-12900H or i5-12450H",
+    "ram": "DDR5 SO-DIMM, 2 slots",
+    "maxRamGB": 64,
+    "driveSlots": 3,
+    "drives": "1 \u00d7 M.2 2280 PCIe 4.0 x4 (or U.2) + 1 \u00d7 M.2 PCIe 3.0 x4 + 1 \u00d7 M.2 PCIe 3.0 x2",
+    "lan": [
+      "10G SFP+",
+      "10G SFP+",
+      "2.5GbE",
+      "2.5GbE"
+    ],
+    "extras": "1 \u00d7 half-height PCIe slot (up to PCIe 4.0 x8)",
+    "idleNote": "25\u201329 W (Core i9-13900H, ServeTheHome)",
+    "idleWSource": "https://www.servethehome.com/minisforum-ms-01-review-the-10gbe-with-pcie-slot-mini-pc-intel/5/",
+    "useCases": [
+      "virtualization",
+      "home-server",
+      "nas"
+    ],
+    "source": "https://www.tomshardware.com/desktops/servers/minsiforum-enters-the-mini-server-market-laptop-processor-packing-box-bristles-with-network-connectivity-starting-at-dollar549",
+    "checked": "2026-12-01"
+  },
+  {
+    "id": "beelink-ser8",
+    "brand": "Beelink",
+    "model": "SER8",
+    "cpu": "AMD Ryzen 7 8845HS (Radeon 780M graphics)",
+    "ram": "DDR5-5600 SO-DIMM",
+    "ramNote": "Beelink lists up to 256 GB; no review we cite confirms a maximum",
+    "driveSlots": 2,
+    "drives": "2 \u00d7 M.2 2280 PCIe 4.0 x4",
+    "lan": [
+      "2.5GbE"
+    ],
+    "extras": "HDMI 2.1, DisplayPort 1.4, USB4",
+    "useCases": [
+      "emulation",
+      "media",
+      "home-server"
+    ],
+    "source": "https://www.bee-link.com/products/beelink-ser8-8845hs",
+    "checked": "2026-12-01"
+  }
+]

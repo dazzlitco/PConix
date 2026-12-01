@@ -57,3 +57,16 @@ describe('gpus.json', () => {
     }
   });
 });
+
+import minipcs from '../src/data/minipcs.json';
+describe('minipcs.json', () => {
+  it('has unique ids, a source, drive and network details, and an idle-power source whenever idle power is given', () => {
+    expect(new Set(minipcs.map((p) => p.id)).size).toBe(minipcs.length);
+    for (const p of minipcs) {
+      expect(p.source).toMatch(/^https:\/\//);
+      expect(p.lan.length).toBeGreaterThan(0);
+      expect(p.useCases.length).toBeGreaterThan(0);
+      if ('idleNote' in p) expect((p as { idleWSource?: string }).idleWSource).toMatch(/^https:\/\//);
+    }
+  });
+});

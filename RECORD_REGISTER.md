@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-026 | 2026-12-01 | Mini PC database + 7 mini PC guides | 6 mini PCs sourced; N150, Home Assistant, Plex, Jellyfin, home server, emulation, Proxmox requirements |
 | R-025 | 2026-12-01 | 3 LLM guides | Best local LLMs (by memory), best for coding, best open-source LLMs |
 | R-024 | 2026-12-01 | 2 GPU buying guides | Best GPU for AI; Best budget GPU for AI; launch prices added to GPU data |
 | R-023 | 2026-12-01 | GPU AI specs data page | 25 GPUs from NVIDIA/AMD/Intel spec pages; largest model that fits per card |
@@ -43,6 +44,38 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-026 · 2026-12-01 · Mini PC database and mini PC guides
+
+**Done**
+- `src/data/minipcs.json`: 6 mini PCs.
+  - Beelink EQ14, GMKtec NucBox G3 Plus, GMKtec NucBox G9 and Beelink ME mini (all Intel N150)
+  - Minisforum MS-01 (Core i9/i5)
+  - Beelink SER8 (Ryzen 7 8845HS)
+- Schema reworked: `ram` text, optional `maxRamGB`, `ramNote`, `drives`, `lanNote`, `extras`, `idleNote` (measured, cited) and `useCases`. `priceUSD` was removed: prices change too often to keep accurate.
+- `/data/mini-pc-database/` (keyword "mini pc specs") with CSV. All 5 data pages are now live.
+- 7 guides, all with "How we picked" boxes (D-021):
+  - `/mini-pc/n150-mini-pc/` (880 / KD 21): four N150 boxes compared.
+  - `/mini-pc/mini-pc-for-home-assistant/` (210 / KD 17): Home Assistant x86-64 requirements (64-bit, UEFI, Secure Boot off, 512-byte sectors, 8 GB installer).
+  - `/mini-pc/mini-pc-for-plex/` (140 / KD 11): Plex support article covers Quick Sync, Plex Pass, AMD "as is" and the HEVC generation limits.
+  - `/mini-pc/mini-pc-for-jellyfin/` (210 / KD 9): Jellyfin Intel docs cover VA-API/QSV support and AV1 on Gen 12 and newer.
+  - `/mini-pc/best-mini-pc-home-server/` (390 / KD 32): EQ14, ME mini and MS-01. The MS-01 idles at 25–29 W per ServeTheHome; running cost $47/year at 27 W.
+  - `/mini-pc/mini-pc-for-emulation/` (260 / KD 19): RPCS3 and PCSX2 requirements against the 8845HS (AMD: 8C/16T Zen 4, AVX2 and AVX-512, Radeon 780M).
+  - `/mini-pc/proxmox-hardware-requirements/` (210 / KD 17): Proxmox wiki minimum and recommended specs, with a worked memory example.
+- Test: minipcs.json integrity; 58 tests in total.
+- Checks: build 0 errors; no broken links in 54 pages; all 9 pages render at 360px and 1280px with no overflow and no placeholders.
+
+**Findings**
+- Maker claims are kept, but flagged where they conflict:
+  - GMKtec lists 32 GB for the N150-based G3 Plus; Intel lists 16 GB.
+  - Beelink lists 256 GB for the SER8; AMD lists 256 GB for the 8845HS chip, but no review confirms what the box takes.
+- TweakTown and TechRadar don't report measured idle power for the N150 boxes, so the idle column shows "—" except for the MS-01.
+- Unsourced wording removed before shipping: a dual-channel memory tip, "excellent home servers", and loose wording on Plex generation limits.
+
+**Open**
+- Phase 2 left: Can my PC run it (#21).
+
+---
 
 ### R-025 · 2026-12-01 · Local LLM guides
 

@@ -1,0 +1,64 @@
+---
+title: "Mini PC for Emulation: What PS2 and PS3 Emulators Need"
+description: "Mini PC for emulation: official PCSX2 and RPCS3 requirements, and why a Ryzen 7 8845HS mini PC like the Beelink SER8 suits them better than an N150."
+h1: "Mini PC for emulation"
+lede: "For PlayStation 2 and 3 emulation, the processor matters most. RPCS3 recommends 6 cores and 12 threads or more, and warns that CPUs with 4 threads or fewer perform badly. That rules out Intel N150 mini PCs. A Ryzen 7 8845HS mini PC such as the Beelink SER8, with 8 cores, 16 threads and Radeon 780M graphics, meets the recommended tier."
+keyword: mini pc for emulation
+hub: mini-pc
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/data/mini-pc-database/", "/mini-pc/n150-mini-pc/", "/tools/fps-calculator/"]
+faq:
+  - q: "Can an Intel N150 mini PC run emulators?"
+    a: "Older, lighter consoles, yes. For PlayStation 3 emulation, RPCS3 warns that CPUs with 4 threads or fewer perform badly, and the N150 has 4 cores and 4 threads."
+  - q: "Does the Ryzen 7 8845HS support AVX-512?"
+    a: "Yes. AMD lists AVX2 and AVX-512 among its instruction set extensions. RPCS3's guidance for laptops recommends at least 8 cores with AVX-512."
+  - q: "Have you tested emulators on these mini PCs?"
+    a: "No. This guide compares the emulators' published requirements with the processors' published specifications."
+sources:
+  - title: "RPCS3: Quickstart (system requirements)"
+    url: "https://www.rpcs3.net/quickstart"
+  - title: "Wikipedia: PCSX2 (system requirements)"
+    url: "https://en.wikipedia.org/wiki/PCSX2"
+  - title: "AMD: Ryzen 7 8845HS specifications"
+    url: "https://www.amd.com/en/products/processors/laptop/ryzen/8000-series/amd-ryzen-7-8845hs.html"
+  - title: "Beelink: SER8 product page"
+    url: "https://www.bee-link.com/products/beelink-ser8-8845hs"
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+---
+
+## What the emulators ask for
+
+**RPCS3 (PlayStation 3)** publishes these requirements:
+
+| | CPU | GPU |
+| --- | --- | --- |
+| Recommended | AMD: 6 cores and 12 threads or more, Zen 3 or newer. Intel: 6 cores and 12 threads, or 8 cores or more, Comet Lake or newer | Vulkan-compatible with active driver support |
+| Minimum | Any x64 CPU. CPUs without AVX2, or with 4 threads or fewer, "should perform badly" | OpenGL 4.3 or newer |
+
+For laptops, RPCS3 recommends a CPU with at least 8 cores and AVX-512.
+
+**PCSX2 (PlayStation 2)** lists an i5-4790K or Ryzen 5 1500X as minimum and an i5-12400 or Ryzen 5 5600 as recommended. Its recommended GPU supports DirectX 12, Vulkan 1.3 or Metal, with 4 GB of video memory.
+
+## Our pick: Beelink SER8 (Ryzen 7 8845HS)
+
+> Picked by matching published specs to the requirements above, not by our own testing.
+
+AMD lists the Ryzen 7 8845HS with:
+
+- **8 cores and 16 threads** on Zen 4, above RPCS3's recommended 6 cores, 12 threads and Zen 3.
+- **AVX2 and AVX-512**, which RPCS3 points to for laptop-class chips.
+- **Radeon 780M** integrated graphics with 12 graphics cores.
+
+The Beelink SER8 pairs it with DDR5-5600 memory, two PCIe 4.0 M.2 slots, HDMI 2.1, DisplayPort 1.4 and USB4.
+
+## Why not an N150 mini PC?
+
+The Intel N150 has 4 cores and 4 threads. That is exactly the case RPCS3 warns will perform badly. N150 mini PCs suit home-server jobs, not PS3 emulation. See the [N150 mini PC guide](/mini-pc/n150-mini-pc/) for what they do well.
+
+## Tips
+
+- **Use the Vulkan renderer** where the emulator offers it, as RPCS3 recommends Vulkan-compatible graphics.
+- **Check per-game compatibility lists** on each emulator's website: some games need far more power than others.

@@ -1,0 +1,54 @@
+---
+title: "Mini PC for Plex: What You Need for Hardware Transcoding"
+description: "Mini PC for a Plex server: why Intel Quick Sync matters, the Plex Pass requirement for hardware transcoding, and low-power N150 mini PCs that suit Plex."
+h1: "Mini PC for Plex"
+lede: "For Plex, pick a mini PC with Intel graphics. Plex's hardware transcoding uses Intel Quick Sync Video, and Plex calls AMD support 'as is'. An Intel N150 mini PC such as the Beelink EQ14 is a low-power fit. Hardware transcoding also needs an active Plex Pass."
+keyword: mini pc for plex
+hub: mini-pc
+type: buying-guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/jellyfin-vs-plex/", "/mini-pc/mini-pc-for-jellyfin/", "/mini-pc/n150-mini-pc/", "/data/mini-pc-database/"]
+faq:
+  - q: "Does Plex hardware transcoding need Plex Pass?"
+    a: "Yes. Plex says hardware-accelerated streaming is a premium feature that requires an active Plex Pass subscription, except on certain specific devices it lists."
+  - q: "Is an AMD mini PC good for Plex?"
+    a: "Plex says AMD GPU support is provided 'as is' and recommends Intel Quick Sync or a dedicated NVIDIA GPU instead. For a Plex mini PC, Intel is the safer choice."
+  - q: "Do I need transcoding at all?"
+    a: "Only when a device cannot play a file as it is, or your connection is too slow for the original quality. If your TVs and phones play your files directly, the server does very little work."
+sources:
+  - title: "Plex: Using hardware-accelerated streaming"
+    url: "https://support.plex.tv/articles/115002178853-using-hardware-accelerated-streaming/"
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+  - title: "Beelink: EQ14 product page"
+    url: "https://www.bee-link.com/products/beelink-eq14-n150"
+  - title: "Beelink: ME mini product page"
+    url: "https://www.bee-link.com/products/beelink-me-mini-n150"
+---
+
+## What Plex needs from the hardware
+
+Plex's support article sets out what matters:
+
+- **Intel Quick Sync Video** is what Plex Media Server uses for hardware decoding and encoding.
+- **NVIDIA GeForce cards** are supported on Windows and Linux. **AMD GPUs** are supported only "as is", and Plex recommends Intel or NVIDIA instead.
+- **A Plex Pass** is required for hardware-accelerated streaming.
+- **HEVC encoding** needs a 7th-generation Intel Core or newer. NAS-class chips need Jasper Lake or newer to reliably transcode to HEVC.
+
+The Intel N150, which Intel lists as launched in Q1 2025, has Intel integrated graphics and is years newer than the 7th-gen Core and Jasper Lake chips Plex names.
+
+## Our picks
+
+> Picked from published specs, not our testing. Full details in the [mini PC database](/data/mini-pc-database/).
+
+| Mini PC | Why it suits Plex | Storage |
+| --- | --- | --- |
+| Beelink EQ14 (Intel N150) | Intel graphics for Quick Sync, two 2.5GbE ports | 2 × M.2 2280 |
+| Beelink ME mini (Intel N150) | Intel graphics, room for a library on SSDs | 6 × M.2 2280 |
+
+For a library on large hard drives, connect the mini PC to a NAS over the network, or attach a USB drive enclosure.
+
+## Plex Pass or Jellyfin?
+
+If you do not want to pay for Plex Pass, Jellyfin is a free alternative that also supports Intel Quick Sync. See [Jellyfin vs Plex](/mini-pc/jellyfin-vs-plex/) and the [mini PC for Jellyfin](/mini-pc/mini-pc-for-jellyfin/) guide.

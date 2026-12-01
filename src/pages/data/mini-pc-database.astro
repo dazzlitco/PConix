@@ -1,0 +1,63 @@
+---
+import DataLayout from '@/layouts/DataLayout.astro';
+import { getCollection } from 'astro:content';
+import { sourceLabel } from '@/lib/data';
+import { formatDate } from '@/lib/site';
+
+const pcs = (await getCollection('minipcs', ({ data }) => !data.example)).map((e) => e.data);
+const checked = new Date(Math.max(...pcs.map((p) => p.checked.getTime())));
+const sources = new Set(pcs.flatMap((p) => [p.source, p.idleWSource].filter(Boolean)));
+const useLabel: Record<string, string> = { 'home-server': 'Home server', nas: 'NAS', media: 'Media server', 'home-assistant': 'Home Assistant', emulation: 'Emulation', virtualization: 'Virtualization' };
+---
+<DataLayout
+  title="Mini PC Database: Specs for Homelab and Home Server Mini PCs"
+  description="Mini PC specs for homelab use: processor, memory limits, drive slots, network ports and measured idle power for popular N150, Ryzen and Core mini PCs, with sources."
+  h1="Mini PC database"
+  intro="The specs that matter for a home server or homelab mini PC: how much memory it takes, how many drives fit, how fast its network ports are and, where a review measured it, how much power it draws at idle."
+  datasetName="PConix mini PC database"
+  recordCount={pcs.length}
+  sourceCount={sources.size}
+  checked={checked}
+  csvHref="/data/mini-pc-database.csv"
+  faq={[
+    { q: 'Why are prices not listed?', a: 'Mini PC prices change often and vary by memory and storage configuration, so we leave them out rather than show a figure that is already out of date. Check the maker\'s page for the current price.' },
+    { q: 'Why is idle power missing for most models?', a: 'We only list idle power that an independent review measured. Many reviews do not measure it, and a processor\'s TDP is not the same as the whole machine\'s power draw.' },
+  ]}
+>
+  <Fragment slot="table">
+    <div class="table-wrap">
+      <table class="table" style="min-width:1000px">
+        <caption class="sr-only">Mini PC specifications</caption>
+        <thead><tr><th scope="col">Mini PC</th><th scope="col">Processor</th><th scope="col">Memory</th><th scope="col" class="num">Drive slots</th><th scope="col">Network</th><th scope="col">Idle power</th><th scope="col">Good for</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          {pcs.map((p) => (
+            <tr>
+              <th scope="row">{p.brand} {p.model}</th>
+              <td>{p.cpu}</td>
+              <td>{p.ram}{p.maxRamGB && <>, up to {p.maxRamGB} GB</>}{p.ramNote && <span class="xsmall muted" style="display:block">{p.ramNote}</span>}</td>
+              <td class="num">{p.driveSlots}<span class="xsmall muted" style="display:block;text-align:left">{p.drives}</span></td>
+              <td>{p.lan.join(', ')}{p.lanNote && <span class="xsmall muted" style="display:block">{p.lanNote}</span>}</td>
+              <td>{p.idleNote ? <a href={p.idleWSource} rel="nofollow">{p.idleNote}</a> : '—'}</td>
+              <td>{p.useCases.map((u) => useLabel[u]).join(', ')}</td>
+              <td><a href={p.source} rel="nofollow">{sourceLabel(p.source)}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Specs from each maker's product page or the cited review. "Good for" is our grouping from the specs, not a test result.</p>
+  </Fragment>
+
+  <h2 style="margin-top:0">What to look for</h2>
+  <ul>
+    <li><strong>Memory limit:</strong> Intel lists the N150 at 16 GB on one memory channel, which limits how many virtual machines you can run. Bigger processors such as the Core i9 in the Minisforum MS-01 take two memory modules.</li>
+    <li><strong>Drive slots:</strong> NAS-style models such as the Beelink ME mini and GMKtec NucBox G9 fit four to six SSDs. Most others fit one or two.</li>
+    <li><strong>Network:</strong> 2.5GbE is now common. 10GbE (SFP+) is rarer and mainly matters if the rest of your network is that fast.</li>
+    <li><strong>Idle power:</strong> a home server spends most of its time idle. Work out the yearly cost with the <a href="/tools/power-cost-calculator/">electricity cost calculator</a>.</li>
+  </ul>
+
+  <h2 id="changelog">Changelog</h2>
+  <ul>
+    <li><time datetime="2026-12-01">{formatDate(new Date('2026-12-01'))}</time>: first version, {pcs.length} mini PCs.</li>
+  </ul>
+</DataLayout>
