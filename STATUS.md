@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-020)
-**Phase:** 2 · Pillars, started. Phase 1: 15 of 17 pages live (bottleneck calculator and Roblox page held). Phase 2: RAID, PPI, electricity cost and LLM VRAM calculators live.
+**Last updated:** 2026-12-01 (session R-021)
+**Phase:** 2 · Pillars, started. Phase 1: 15 of 17 pages live (bottleneck calculator and Roblox page held). Phase 2: RAID, PPI, electricity cost and LLM VRAM calculators, Data hub and 2 more data pages live.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -22,7 +22,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Search and 404 | Built |
 | Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, RAID, PPI, electricity cost and LLM VRAM calculators, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
-| Hubs live | Tools, Mini PC & Homelab, Local AI |
+| Hubs live | Tools, Mini PC & Homelab, Local AI, Data |
 | Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 rows (48 GPUs, Tom's Hardware); `llm-models.json` 8 models; gpus and minipcs empty |
 | Link check | `npm run check:links`: 0 broken |
 | Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
@@ -61,7 +61,9 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] PPI and electricity cost calculators (R-019)
 - [x] LLM VRAM calculator (R-020)
 - [ ] Can my PC run it
-- Pillar guides and the remaining data pages
+- [x] Data hub, game sensitivity values, LLM model sizes (R-021)
+- [ ] GPU AI specs and mini PC database data pages
+- [ ] 14 pillar guides
 
 ## Brand
 
@@ -84,13 +86,13 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Group | Planned | Built |
 | --- | --- | --- |
 | Tools | 12 | 10 |
-| Data pages (incl. PSU tier list) | 5 | 1 |
+| Data pages (incl. PSU tier list) | 5 | 3 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
 | Guides | 9 | 0 |
 | Buying guides | 8 | 0 |
 | Reviews | 1 | 0 |
-| Hubs | 4 | 3 |
+| Hubs | 4 | 4 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **28** |
+| **Total** | **55** | **31** |

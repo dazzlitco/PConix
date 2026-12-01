@@ -1,0 +1,25 @@
+---
+import HubLayout from '@/layouts/HubLayout.astro';
+import CatalogCard from '@/components/CatalogCard.astro';
+import { byHub } from '@/lib/catalog';
+
+const items = byHub('data').sort((a, b) => Number(b.live) - Number(a.live));
+const live = items.filter((i) => i.live);
+---
+<HubLayout
+  title="PC Hardware Datasets with Sources"
+  description="Open PC hardware datasets: PSU tier list, game sensitivity values and LLM model sizes. Every row cites its source, and each dataset downloads as CSV."
+  h1="Data"
+  lede={`${live.length} datasets behind our tools. Every row links to where its numbers come from, each dataset shows when it was last checked, and all of them download as CSV.`}
+  label="Data"
+  methodLink={{ label: 'How we source data', href: '/methodology/' }}
+>
+  <Fragment slot="grid">
+    <h2 class="h2" style="font-size:28px">Datasets</h2>
+    <div class="grid-auto" style="--min:260px">{items.map((i) => <CatalogCard item={i} />)}</div>
+  </Fragment>
+
+  <h2>How our data works</h2>
+  <p>Every number on PConix lives in one data file. When a value changes, the tools, tables and pages that use it all update together. Each record carries the link to its source and the date we last checked it, and records we cannot source are left out rather than guessed.</p>
+  <p>You are free to reuse these datasets with a link back to the page you took them from. If you spot a wrong value, <a href="/contact/">tell us</a> with a link to a better source.</p>
+</HubLayout>

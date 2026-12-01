@@ -1,0 +1,59 @@
+---
+import DataLayout from '@/layouts/DataLayout.astro';
+import { getCollection } from 'astro:content';
+import { weightsGB, bpwOf, kvBytesPerToken } from '@/tools/llm-vram/logic';
+import { formatDate } from '@/lib/site';
+
+const models = (await getCollection('llmModels', ({ data }) => !data.example)).map((e) => e.data).sort((a, b) => a.paramsB - b.paramsB);
+const checked = new Date(Math.max(...models.map((m) => m.checked.getTime())));
+---
+<DataLayout
+  title="LLM Model Sizes: Parameters, Context and Memory for Open Models"
+  description="LLM model sizes for popular open models: parameter counts, context length, architecture and weight size at Q4_K_M, Q8_0 and 16-bit, each linked to its source."
+  h1="LLM model sizes"
+  intro="Parameter counts, context lengths and architecture for popular open language models, with the memory their weights take at common quantizations. These are the figures behind our LLM VRAM calculator."
+  datasetName="PConix LLM model sizes"
+  recordCount={models.length}
+  sourceCount={models.length * 2 + 1}
+  checked={checked}
+  csvHref="/data/llm-model-sizes.csv"
+  faq={[
+    { q: 'What does 8B mean in a model name?', a: 'It is the number of parameters, the learned weights, in billions. More parameters usually means a more capable model that needs more memory.' },
+    { q: 'How big is a model file at Q4_K_M?', a: 'About parameters × 4.89 bits ÷ 8. An 8-billion-parameter model is roughly 4.9 GB at Q4_K_M. The table shows each model.' },
+  ]}
+>
+  <Fragment slot="table">
+    <div class="table-wrap">
+      <table class="table" style="min-width:860px">
+        <caption class="sr-only">Open model sizes</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col" class="num">Parameters</th><th scope="col" class="num">Max context</th><th scope="col" class="num">Layers</th><th scope="col" class="num">KV heads × size</th><th scope="col" class="num">KV cache per 1K tokens (16-bit)</th><th scope="col" class="num">Q4_K_M</th><th scope="col" class="num">Q8_0</th><th scope="col" class="num">16-bit</th><th scope="col">License</th></tr></thead>
+        <tbody>
+          {models.map((m) => (
+            <tr>
+              <th scope="row"><a href={m.source} rel="nofollow">{m.name}</a></th>
+              <td class="num">{m.paramsB}B</td>
+              <td class="num">{m.contextK}K{m.contextNote && <span class="xsmall muted" style="display:block">{m.contextNote}</span>}</td>
+              <td class="num"><a href={m.configSource} rel="nofollow">{m.layers}</a></td>
+              <td class="num">{m.kvHeads} × {m.headDim}</td>
+              <td class="num">{((kvBytesPerToken(m, 2) * 1024) / 1e9).toFixed(2)} GB</td>
+              <td class="num">{weightsGB(m.paramsB, bpwOf('Q4_K_M')).toFixed(1)} GB</td>
+              <td class="num">{weightsGB(m.paramsB, bpwOf('Q8_0')).toFixed(1)} GB</td>
+              <td class="num">{weightsGB(m.paramsB, bpwOf('F16')).toFixed(1)} GB</td>
+              <td>{m.license}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Model name links to the model card; layer count links to its config.json. Weight sizes are estimates from llama.cpp's measured bits per weight.</p>
+  </Fragment>
+
+  <h2 style="margin-top:0">Where the numbers come from</h2>
+  <p>Parameter counts, context lengths and licenses come from each model's Hugging Face page. Layers, KV heads and head size come from the model's <code>config.json</code>. Weight sizes multiply the parameter count by the bits per weight that the <a href="https://docs.rs/crate/llama-cpp-sys-4/0.4.4/source/llama.cpp/tools/quantize/README.md" rel="nofollow">llama.cpp project measured</a> for each format. The KV cache column uses the formula explained by <a href="https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations/" rel="nofollow">Sebastian Raschka</a>.</p>
+  <p>To see whether a model fits your graphics card at a given context length, use the <a href="/tools/llm-vram-calculator/">LLM VRAM calculator</a>.</p>
+
+  <h2 id="changelog">Changelog</h2>
+  <ul>
+    <li><time datetime="2026-12-01">{formatDate(new Date('2026-12-01'))}</time>: first version, {models.length} models.</li>
+  </ul>
+</DataLayout>

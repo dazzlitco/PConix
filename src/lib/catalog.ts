@@ -33,10 +33,10 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Electricity cost calculator', href: '/tools/power-cost-calculator/', hub: 'tools', intent: 'tool', tag: 'Homelab', blurb: 'Yearly electricity cost for a PC, mini PC or home server.', live: true },
   // Data
   { title: 'PSU tier list', href: '/data/psu-tier-list/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Power supplies ranked by lab-measured hold-up time and ripple, with every report linked.', live: true },
-  { title: 'Game sensitivity values', href: '/data/game-sens-values/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'The yaw value behind every game in the sensitivity converter.', live: false },
+  { title: 'Game sensitivity values', href: '/data/game-sens-values/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'The yaw value behind every game in the sensitivity converter.', live: true },
   { title: 'GPU AI specs', href: '/data/gpu-ai-specs/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'VRAM and memory bandwidth for GPUs used to run AI locally.', live: false },
   { title: 'Mini PC database', href: '/data/mini-pc-database/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Specs, ports and idle power for popular mini PCs.', live: false },
-  { title: 'LLM model sizes', href: '/data/llm-model-sizes/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Parameter counts and context lengths for open models.', live: false },
+  { title: 'LLM model sizes', href: '/data/llm-model-sizes/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Parameter counts and context lengths for open models.', live: true },
   // Mini PC & Homelab
   { title: 'Jellyfin vs Plex', href: '/mini-pc/jellyfin-vs-plex/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Which media server should you run?', live: true },
   { title: 'N100 vs N150', href: '/mini-pc/n100-vs-n150/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Is the newer low-power chip worth it?', live: true },
@@ -71,4 +71,4 @@ export const liveLinks = (hrefs: string[]) =>
   hrefs.map(find).filter((i): i is CatalogItem => !!i && i.live).map((i) => ({ label: i.title, href: i.href }));
 
 /** Hub index pages that are built. Add a hub here when its page ships. */
-export const HUBS_LIVE: Hub[] = ['tools', 'mini-pc', 'local-ai'];
+export const HUBS_LIVE: Hub[] = ['tools', 'mini-pc', 'local-ai', 'data'];

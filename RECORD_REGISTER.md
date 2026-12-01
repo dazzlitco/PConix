@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-021 | 2026-12-01 | Data hub + 2 data pages | /data/ hub live; game sens values and LLM model sizes pages with CSV |
 | R-020 | 2026-12-01 | LLM VRAM calculator | 8 models from Hugging Face configs; weights + KV cache estimate from cited formulas |
 | R-019 | 2026-12-01 | PPI + electricity cost calculators | Two formula tools live; viewing distance cited (AAO EyeWiki) |
 | R-018 | 2026-12-01 | Phase 2 start: RAID calculator | RAID 0/1/5/6/10 + RAIDZ1-3, cited (Dell, OpenZFS); bottleneck data-source options sent |
@@ -38,6 +39,21 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-021 · 2026-12-01 · Data hub and two data pages
+
+**Done**
+- `/data/game-sens-values/`: yaw per game, cm/360 at 800 DPI and sensitivity 1, source and checked date, plus a method note, FAQ, changelog and CSV.
+- `/data/llm-model-sizes/`: parameters, context, layers, KV heads × head size, KV cache per 1K tokens, and weight size at Q4_K_M, Q8_0 and 16-bit, with model card and config.json links, FAQ, changelog and CSV.
+- `/data/` hub: dataset cards and a short note on how our data works. `HUBS_LIVE` now includes data, so "Data" appears in the header and the PSU breadcrumb links to it.
+- `src/lib/csv.ts`: shared CSV helper. All three CSV endpoints use it, including the refactored `psu-tier-list.csv.ts`.
+- Tools hub meta description now lists the new calculators.
+- Checks: build 0 errors; 56 tests pass; no broken links in 38 pages. The 3 data pages and the hub render at 360px and 1280px with no overflow and no placeholders. The home page's Open data card now links all three datasets.
+
+**Open**
+- Phase 2 next: Can my PC run it (sourced game requirements), GPU AI specs (gpus.json), mini PC database (minipcs.json) and the 14 pillar guides.
+
+---
 
 ### R-020 · 2026-12-01 · LLM VRAM calculator
 

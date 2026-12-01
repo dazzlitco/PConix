@@ -1,0 +1,59 @@
+---
+import DataLayout from '@/layouts/DataLayout.astro';
+import { getGames, sourceLabel } from '@/lib/data';
+import { cm360 } from '@/tools/sens-converter/logic';
+import { formatDate } from '@/lib/site';
+
+const games = await getGames();
+const checked = new Date(Math.max(...games.map((g) => g.checked.getTime())));
+const sources = new Set(games.map((g) => g.source));
+---
+<DataLayout
+  title="Game Sensitivity Values: Yaw for Valorant, CS2, Fortnite, Apex"
+  description="The yaw values (degrees turned per mouse count) behind PConix's sensitivity converter, for Valorant, CS2, Fortnite, Apex Legends and Overwatch 2, with sources."
+  h1="Game sensitivity values"
+  intro="Each game turns your view by a fixed angle for every count your mouse sends, multiplied by your sensitivity. That angle is the game's yaw. These are the values our sensitivity converter and eDPI calculator use, each with its source."
+  datasetName="PConix game sensitivity (yaw) values"
+  recordCount={games.length}
+  sourceCount={sources.size}
+  checked={checked}
+  csvHref="/data/game-sens-values.csv"
+  faq={[
+    { q: 'What is yaw in mouse sensitivity?', a: 'Yaw is how many degrees a game turns your view for each count your mouse reports at a sensitivity of 1. Multiply it by your sensitivity to get degrees per count.' },
+    { q: 'Why are Roblox and Aimlabs not listed?', a: 'We have not found a published, checkable yaw value for Roblox. Aimlabs converts sensitivity itself through game profiles, so it has no single value to list.' },
+  ]}
+>
+  <Fragment slot="table">
+    <div class="table-wrap">
+      <table class="table" style="min-width:640px">
+        <caption class="sr-only">Yaw value per game</caption>
+        <thead><tr><th scope="col">Game</th><th scope="col" class="num">Yaw (degrees per count)</th><th scope="col" class="num">cm/360 at 800 DPI, sens 1</th><th scope="col">Source</th><th scope="col">Checked</th></tr></thead>
+        <tbody>
+          {games.map((g) => (
+            <tr>
+              <th scope="row">{g.name}</th>
+              <td class="num">{g.yaw}</td>
+              <td class="num">{cm360(800, 1, g.yaw)!.toFixed(2)}</td>
+              <td><a href={g.source} rel="nofollow">{sourceLabel(g.source)}</a></td>
+              <td>{formatDate(g.checked)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Fortnite's value applies to the X-Axis Sensitivity number in its mouse settings. Spotted a wrong value? <a href="/contact/">Tell us</a> with a source.</p>
+  </Fragment>
+
+  <h2 style="margin-top:0">How these values are used</h2>
+  <p>To carry your aim from one game to another, multiply your sensitivity by the first game's yaw and divide by the second game's. The distance your mouse travels for a full turn, cm/360, comes from the same value:</p>
+  <div class="formula">cm/360 = 360 ÷ (DPI × sensitivity × yaw) × 2.54</div>
+  <p>Use the <a href="/tools/sens-converter/">sensitivity converter</a> to do this for you, or the <a href="/tools/edpi-calculator/">eDPI calculator</a> to see your cm/360 in one game.</p>
+
+  <h2>How we check them</h2>
+  <p>We add a game only when its value is published somewhere we can cite. Fortnite's value is cross-checked against a second source, and our tests confirm the math against both. A game whose sensitivity does not scale in a straight line cannot be described by one number, so it is left out until a correct method is published.</p>
+
+  <h2 id="changelog">Changelog</h2>
+  <ul>
+    <li><time datetime="2026-12-01">{formatDate(new Date('2026-12-01'))}</time>: first version with Valorant, Counter-Strike 2, Apex Legends, Overwatch 2 and Fortnite.</li>
+  </ul>
+</DataLayout>
