@@ -279,8 +279,8 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
-| D-016 | 2026-12-01 | Never link to unbuilt pages; show them as Coming soon via catalog.ts | R-010 |
 | D-017 | 2026-12-01 | No numeric Aimlabs pair page; Aimlabs converts natively, answered with a cited FAQ | R-012 |
+| D-016 | 2026-12-01 | Never link to unbuilt pages; show them as Coming soon via catalog.ts | R-010 |
 | D-015 | 2026-12-01 | Build Phase 1 automatically after Phase 0; push and record each batch | R-009 |
 | D-014 | 2026-12-01 | Own PSU tier list from cited reviews; do not copy PSU Cultists' list | R-009 |
 | D-013 | 2026-12-01 | Exact Amazon disclosure sentence site-wide | R-009 |
