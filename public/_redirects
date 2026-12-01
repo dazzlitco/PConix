@@ -1,3 +1,9 @@
 # Cloudflare Pages redirects. Format: /from /to status
-# Old WordPress URLs (301 to closest new page, or 410 Gone) are added before launch from the Search Console export.
+# Old WordPress URLs: full list and handling in docs/migration/old-urls.txt (D-018).
+# Only pages with a real new equivalent are redirected. Old off-niche posts, categories and
+# web stories return 404; Cloudflare's _redirects file cannot send 410.
+/about-us/            /about/     301
+/contact-us/          /contact/   301
+/privacy-policy-2/    /privacy/   301
+/blog/                /           301
 # Affiliate links: /go/<product>/ -> retailer URL with tracking, status 302. Added as products are sourced.

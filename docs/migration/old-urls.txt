@@ -1,0 +1,177 @@
+# Old WordPress URLs on pconix.com, taken from https://pconix.com/sitemap.xml on 2026-12-01.
+# Sub-sitemaps: page, post, category, web-story, post-archive. 164 URLs in total.
+# Handling (D-018): pages with a new equivalent get a 301 in public/_redirects.
+# Everything else returns 404 on the new site: the old posts are off-niche (laptop deals, chairs,
+# Windows news, sports, stocks) and have no close new page.
+
+## Pages (6)
+https://pconix.com/                          -> same URL (new home)
+https://pconix.com/about-us/                 -> 301 /about/
+https://pconix.com/contact-us/               -> 301 /contact/
+https://pconix.com/privacy-policy-2/         -> 301 /privacy/
+https://pconix.com/affiliate-disclosure/     -> same URL (new page)
+https://pconix.com/terms-and-conditions/     -> 404 (no terms page planned yet)
+
+## Archives (12)
+https://pconix.com/blog/                     -> 301 /
+https://pconix.com/web-stories/
+https://pconix.com/category/all-products/
+https://pconix.com/category/comparison/
+https://pconix.com/category/reviews/
+https://pconix.com/category/deals/
+https://pconix.com/category/news/
+https://pconix.com/category/all-products/gaming-laptops/
+https://pconix.com/category/all-products/gaming-chair/
+https://pconix.com/category/all-products/keyboard/
+https://pconix.com/category/all-products/mouse/
+https://pconix.com/category/all-products/cooling-pad/
+
+## Web stories (4)
+https://pconix.com/web-stories/wireless-gaming-mice-for-fast-competitive-esports/
+https://pconix.com/web-stories/best-budget-shintenchi-with-superior-comfort/
+https://pconix.com/web-stories/acer-nitro-v-delivers-smooth-and-efficient-gaming/
+https://pconix.com/web-stories/apple-macbook-pro-2025-review-16-inch-model-test/
+
+## Posts (142)
+https://pconix.com/sony-wh-1000xm5-wireless-noise-canceling-headphones-premium-audio-deal/
+https://pconix.com/black-friday-laptop-deals-are-already-here-smart-tips-what-to-watch/
+https://pconix.com/logitech-mx-master-4-productivity-mouse-premium-features-at-89-deal/
+https://pconix.com/ergonomic-gaming-mice-balancing-wrist-comfort-with-gaming-performance/
+https://pconix.com/logitech-g-pro-x2-superstrike-gaming-mouse-with-analog-clicks-haptics/
+https://pconix.com/hp-15″-ryzen-laptop-with-16-gb-ram-1-tb-ssd-now-under-450/
+https://pconix.com/get-the-nuphy-node75-keyboard-with-touch-bar-early-deal/
+https://pconix.com/asus-rtx-5060-laptop-just-dropped-290-a-powerhouse-deal-for-gamers/
+https://pconix.com/logitech-g305-lightspeed-best-budget-wireless-gaming-mouse-under-50-2025-deal/
+https://pconix.com/razers-new-phantom-white-collection-a-translucent-throwback-for-modern-gamers/
+https://pconix.com/lenovo-rtx-5050-laptop-deal-260-off-on-affordable-gaming-machine/
+https://pconix.com/msi-stealth-14-studio-deal-rtx-4060-model-sees-major-price-drop/
+https://pconix.com/razer-naga-v2-wireless-gaming-mouse-38-off-grab-the-19-button-wireless-mmo-beast/
+https://pconix.com/save-43-on-bose-cozy-noise-cancelling-headphones-experience-premium-sound-and-comfort-for-less/
+https://pconix.com/googles-rotary-dial-keyboard-concept-a-nostalgic-twist-on-modern-typing/
+https://pconix.com/microsoft-removes-more-ways-to-bypass-local-account-in-windows-11-setup/
+https://pconix.com/gigabyte-aero-16-rtx-5070-laptop-deal-450-off-the-ai-powered-beast/
+https://pconix.com/top-5-noise-cancelling-headphones-for-laptop-gamers-in-2025/
+https://pconix.com/top-5-laptops-with-snapdragon-x2-elite-chips-for-gaming-and-productivity/
+https://pconix.com/logitech-mx-master-4-new-productivity-mouse-launches-with-upgraded-features/
+https://pconix.com/hp-elitebook-8-g1a-review-business-laptop-with-ai-power-and-practical-trade-offs/
+https://pconix.com/energizer-laptop-energybook-pro-ultra-this-is-too-powerful-for-planes/
+https://pconix.com/snapdragon-x2-gaming-laptop-review-arms-big-move-against-intel-amd/
+https://pconix.com/inside-the-windows-11-start-menu-redesign-smarter-cleaner-more-useful/
+https://pconix.com/microsoft-tests-windows-11-photos-ai-auto-categorization-on-copilot-pcs/
+https://pconix.com/hp-omnibook-x-ai-14-review-snapdragon-ai-power-in-a-refurb-deal/
+https://pconix.com/take-sony-wh-1000xm4-noise-canceling-headphones-at-34-off-are-a-great-value/
+https://pconix.com/the-top-10-signs-you-need-a-new-laptop-how-to-decide-what-to-do/
+https://pconix.com/jumper-gaming-laptop-with-16gb-ram-deal-review-under-500/
+https://pconix.com/razer-basilisk-v3-gaming-mouse-deal-43-off-now/
+https://pconix.com/lenovo-ideapad-5-2-in-1-with-16gb-ram-core-5-cpu-just-at-410/
+https://pconix.com/logitech-g515-keyboard-pro-x2-mouse-bring-adjustable-actuation/
+https://pconix.com/wireless-hall-effect-keyboards-in-2025-top-picks-battery-life/
+https://pconix.com/best-wireless-gaming-mouse-battery-life-in-2025-top-picks-trade-offs/
+https://pconix.com/gaming-chairs-with-4d-armrests-what-they-are-top-models-in-2025/
+https://pconix.com/quiet-laptop-cooling-pad-stand-combo-review-best-picks-for-2025/
+https://pconix.com/amazon-is-offering-the-macbook-air-m3-at-300-off-which-model-should-you-buy/
+https://pconix.com/best-laptop-deals-under-500-top-5-best-picks-in2025-buying-guide/
+https://pconix.com/touchscreen-hp-laptop-16gb-ram-deal-just-550-now/
+https://pconix.com/gigabyte-gaming-a16-rtx-5060-deal-is-this-1050-laptop-your-best-gaming-pick/
+https://pconix.com/best-rtx-50-series-gaming-laptops-of-2025-performance-value-picks/
+https://pconix.com/dell-inspiron-14-with-intel-core-7-now-just-600-in-limited-time-deal/
+https://pconix.com/hp-overtakes-apple-as-the-most-preferred-pc-in-2025-survey-microsoft-and-acer-see-declines/
+https://pconix.com/acer-aspire-16-ai-review-big-screen-great-price-value/
+https://pconix.com/asus-tuf-a15-rtx-4060-gaming-laptop-deal-for-650/
+https://pconix.com/best-gaming-laptop-accessories-2025-to-upgrade-your-setup/
+https://pconix.com/microsoft-tests-ai-for-webcams-windows-in-11-with-copilot/
+https://pconix.com/gaming-laptop-checklist-things-to-check-before-buy-in-2025/
+https://pconix.com/sony-inzone-h9-ii-brings-wh-1000xm6-audio-power-to-gaming-headsets/
+https://pconix.com/asus-rog-falcata-split-gaming-keyboard-launches-at-a-shocking-price/
+https://pconix.com/new-logitech-solar-powered-wireless-keyboard-announced/
+https://pconix.com/best-laptop-deals-2025-to-get-in-september-right-now/
+https://pconix.com/grab-the-lenovo-ideapad-slim-3-touchscreen-laptop-with-16gb-ram-for-420-today/
+https://pconix.com/top-5-affordable-gaming-laptops-under-1000-in-2025/
+https://pconix.com/lenovo-legion-5i-oled-with-rtx-5060-is-350-off-now/
+https://pconix.com/best-laptop-cooling-pad-for-gamers-is-aimiuzi-cooling-pad/
+https://pconix.com/acer-nitro-v-16s-big-gaming-power-in-a-slim-laptop/
+https://pconix.com/cheap-touchscreen-laptop-deal-with-16gb-ram-in-2025/
+https://pconix.com/hp-elitebook-845-g8-deal-with-32gb-ram-just-279-today/
+https://pconix.com/razer-joro-keyboard-review-a-magic-keyboard-alternative-made-for-serious-gamers/
+https://pconix.com/massive-laptop-deal-alert-save-1200-on-the-ultra-powerful-premium-alienware-x16-r2-gaming-machine/
+https://pconix.com/dell-plus-14-2-in-1-best-convertible-laptop-under-500/
+https://pconix.com/acer-nitro-v-delivers-smooth-and-efficient-gaming/
+https://pconix.com/top-affordable-gaming-laptop-for-every-gamer-under-1000/
+https://pconix.com/i-dont-need-windows-11-anymore-best-alternatives-to-free/
+https://pconix.com/windows-11-problems-and-downgrade-guide/
+https://pconix.com/czlolo-gaming-chair-built-in-speakers-limited-time-deal/
+https://pconix.com/windows-11-25h2-update-version-enters-final-release-preview-stage/
+https://pconix.com/windows-11-shutdown-hangs-adobe-telemetry-may-be-to-blame/
+https://pconix.com/windows-11-bluetooth-le-audio-update-fixes-game-chat-call-quality/
+https://pconix.com/top-laptop-cooling-pads-of-2025-for-cooler-performance/
+https://pconix.com/gigabyte-rtx-5060-gaming-laptop-drops-to-1100-in-this-sale/
+https://pconix.com/logitech-mx-master-4-leaks-haptic-feedback-action-ring/
+https://pconix.com/snapdragon-laptop-deal-with-22-hour-battery-now-just-499/
+https://pconix.com/score-an-awesome-asus-rtx-5060-gaming-laptop-deal-at-1275/
+https://pconix.com/acer-predator-helios-neo-16-ai-review-oled-powerhouse/
+https://pconix.com/hp-budget-ryzen-laptop-with-16gb-ram-just-450-deal/
+https://pconix.com/windows-11-android-apps-resume-on-pc-spotify-first/
+https://pconix.com/how-to-disable-windows-11-ads-9-effective-settings-tweaks/
+https://pconix.com/windows-11-ssd-missing-bug-how-to-avoid-losing-your-drive/
+https://pconix.com/unlock-windows-11-god-mode-ultimate-control-panel-tool/
+https://pconix.com/intel-core-i7-laptop-with-16-gb-ram-at-only-550-limited-best-deal/
+https://pconix.com/windows-11-update-issue-hurts-performance-fix-streaming-app-lag/
+https://pconix.com/dell-14-premium-2025-review-sleek-powerful-portable/
+https://pconix.com/microsoft-tests-ai-powered-file-search-in-windows-11-by-copilot/
+https://pconix.com/sony-wh-1000xm4-deal-headphones-now-43-off-today/
+https://pconix.com/razer-cooling-pad-review-smart-computing-cooler/
+https://pconix.com/windows-11-screen-recording-update-lets-you-capture-app-windows/
+https://pconix.com/upgrade-windows-11-with-remote-help-quick-assist-more/
+https://pconix.com/logitech-g305-wireless-gaming-mouse-just-30-now/
+https://pconix.com/macbook-air-m4-hits-lowest-price799-deal/
+https://pconix.com/best-gaming-chairs-in-2025-for-every-setup-of-gamers/
+https://pconix.com/new-notepad-update-windows-11-notepad-improved-context-menus/
+https://pconix.com/lenovo-legion-5i-15irx10-review-rtx-gaming-laptop-tested/
+https://pconix.com/razer-launches-sleek-low-profile-blackwidow-v4-keyboards/
+https://pconix.com/how-to-upgrade-your-pc-for-windows-11-by-replacing-only-the-processor/
+https://pconix.com/get-the-logitech-mx-master-2s-for-50-today-lenovo-coupon-deal/
+https://pconix.com/save-650-on-lenovo-legion-pro-oled-laptop-with-rtx-5070-ti/
+https://pconix.com/asus-oled-rtx-5060-gaming-laptop-deal-gets-450-off/
+https://pconix.com/ignore-windows-11-firewall-error-after-june-2025-update/
+https://pconix.com/msi-modern-laptop-with-32-gb-ram-core-ultra-9-48-off-today/
+https://pconix.com/windows-11-august-2025-update-adds-remote-recovery-fixes/
+https://pconix.com/asus-laptop-deal-ultra-light-model-now-even-cheaper/
+https://pconix.com/news-biwin-nv7400-sets-new-standard-for-budget-pcie-4-0-ssds/
+https://pconix.com/dell-latitude-5455-snapdragon-x-plus-400-off/
+https://pconix.com/dowinx-gaming-chair-review-2025-most-comfortable-ergonomic-seat-best-for-long-hours/
+https://pconix.com/40-solakaka-sm809-replaces-180-razer-naga-pro/
+https://pconix.com/save-200-on-lenovo-legion-5i-oled-rtx-5060-32-gb-ram/
+https://pconix.com/dell-inspiron-14-snapdragon-x-now-just-499/
+https://pconix.com/best-laptops-under-500-smart-choices-that-dont-skimp-on-quality/
+https://pconix.com/this-28-chillcore-laptop-cooling-pad-with-9-fans-rgb-lighting-and-adjustable-height-is-the-ultimate-summer-fix-for-overheating-laptops/
+https://pconix.com/the-szbox-dsx156-is-the-most-affordable-dual-screen-laptop-yet-featuring-a-built-in-7-inch-touchscreen-tablet-for-just-425/
+https://pconix.com/football-games-today-full-nfl-and-soccer-schedule-you-cant-miss/
+https://pconix.com/you-wont-believe-these-10-best-gaming-laptops-under-1000-powerful-fast-and-affordable/
+https://pconix.com/2025s-most-efficient-laptop-cooling-pad-reviewed-rated/
+https://pconix.com/best-wireless-keyboard-of-2025-logitech-mx-keys-mini-deal-save-40-right-now/
+https://pconix.com/latest-stock-market-news-today-what-investors-must-know/
+https://pconix.com/top-gaming-chairs-for-comfort-and-style-in-2025/
+https://pconix.com/you-wont-believe-this-1400-gaming-laptop-packs-an-rtx-5060-oled-display/
+https://pconix.com/samsung-stock-forecast-2025-should-you-buy-now-or-wait/
+https://pconix.com/gravastar-m1-pro-review-the-most-futuristic-gaming-mouse-of-2025/
+https://pconix.com/tour-de-france-2025-you-wont-believe-whats-coming/
+https://pconix.com/top-picks-for-gaming-laptop-cooling-pads/
+https://pconix.com/corrupted-kitsune-grow-a-garden-but-not-for-the-reason-you-think/
+https://pconix.com/best-ergonomic-gaming-chairs-to-improve-your-posture-in-2025/
+https://pconix.com/rays-vs-reds-showdown-turns-wild-benches-clear-bats-explode-fans-go-crazy/
+https://pconix.com/asus-rog-keris-ii-ace-wireless-gaming-mouse-is-44-off-deal/
+https://pconix.com/elon-musks-starlink-satellites-suddenly-go-dark-leaving-thousands-without-internet-in-a-shocking-global-outage/
+https://pconix.com/apex-5-vs-scorpion-v1-in-depth-comparison-of-budget-gaming-keyboards-for-performance-features-and-value/
+https://pconix.com/acer-nitro-v-vs-asus-tuf-f16-which-is-better-for-gamers/
+https://pconix.com/microsoft-surface-laptop-5g-the-ultimate-business-companion-launching-news-august-26-2025/
+https://pconix.com/top-rated-wireless-gaming-mice-for-every-budget/
+https://pconix.com/affordable-backlit-keyboard-with-bright-led-lighting/
+https://pconix.com/apple-macbook-pro-2025-review-16-inch-model-test/
+https://pconix.com/the-best-ergonomic-gaming-chair-for-long-hours-of-comfort-and-support/
+https://pconix.com/save-350-on-msi-katana-a15-ai-rtx-4070-gaming-laptop/
+https://pconix.com/alienware-pro-wireless-gaming-keyboard-review-features/
+https://pconix.com/best-budget-gaming-chair-with-superior-comfort/
+https://pconix.com/gtplayer-dragon-series-gaming-chair-review-for-gamers-2025/
+https://pconix.com/targus-17-inch-dual-fan-chill-mat-review-stay-cool-work-fast/
+https://pconix.com/logitech-g-pro-x-tkl-vs-snpurdiri-60-best-gaming-keyboard/
+https://pconix.com/wireless-hyperx-gaming-mice-for-fast-competitive-esports/

@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-012)
+**Last updated:** 2026-12-01 (session R-013)
 **Phase:** 1 · Tools, in progress. Batches 1A (first tools) and 1B (comparisons + 2 hubs) done; 1C (sens research, benchmark data, PSU tier list) next.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -18,7 +18,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Project setup | Done: Astro 7, TypeScript, MDX, sitemap, Pagefind, Vitest |
 | Layouts and components | Done: 6 layouts, 19 components |
 | Home page | Built |
-| Trust pages | Built (2 placeholders: contact email, author bio) |
+| Trust pages | Built (1 placeholder: author bio, draft with Anjam) |
 | Search and 404 | Built |
 | Tools live | Sens converter, 3 pair pages, eDPI, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
@@ -32,17 +32,16 @@ This file shows where the project stands right now. It is rewritten at the end o
 ## Waiting on the owner
 
 - [ ] Connect Cloudflare Pages to the repo: build command `npm run build`, output `dist`. Use the `*.pages.dev` preview URL; keep pconix.com on WordPress for now
-- [ ] Contact email (Contact page)
-- [ ] Short author bio (Author page)
+- [ ] Approve the author bio draft (Author page)
 - [ ] Logo file (optional)
-- [ ] Old URL list from Google Search Console, and a manual-actions check (before launch)
+- [x] Old URL list: taken from the sitemap, 164 URLs in `docs/migration/old-urls.txt`, 4 redirects (D-018)
+- [ ] Optional: Search Console Pages export and a manual-actions check (before launch)
 - [ ] Have a lawyer or a policy generator review the Privacy page before launch, especially for EU/UK visitors
 
 ## Placeholders on built pages
 
 | Page | Placeholder |
 | --- | --- |
-| /contact/ | [CONTACT EMAIL] |
 | /author/anjam-javed/ | [AUTHOR BIO] |
 
 ## Next up (Phase 1)

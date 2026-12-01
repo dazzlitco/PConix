@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-013 | 2026-12-01 | Owner inputs + old URL map | Contact email live; 164 old URLs mapped from the sitemap; 4 redirects |
 | R-012 | 2026-12-01 | Phase 1C part 1: Fortnite sens | Fortnite added to the converter with 2 agreeing sources; Fortnite to Valorant pair page; Roblox and Aimlabs findings |
 | R-011 | 2026-12-01 | Phase 1B: comparisons + 2 hubs | 4 cited comparisons; Mini PC & Homelab and Local AI hubs; guide route |
 | R-010 | 2026-12-01 | Phase 1A: first tools | Sens converter + 2 pair pages, eDPI, 3 screen tests, Tools hub, link checker |
@@ -30,6 +31,27 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-013 · 2026-12-01 · Owner inputs and old URL map
+
+**Done**
+- Contact page now shows hello@pconix.com (owner provided).
+- Old URLs: Anjam pointed to the live sitemap instead of a Search Console export. All five sub-sitemaps were read: 164 URLs (6 pages, 12 archives, 4 web stories, 142 posts). Saved with their handling in `docs/migration/old-urls.txt`.
+- `public/_redirects`: 301s for /about-us/, /contact-us/, /privacy-policy-2/ and /blog/. /affiliate-disclosure/ and / keep the same URL.
+- Author bio: a draft was sent to Anjam for review. The page keeps `[AUTHOR BIO]` until he approves it.
+
+**Findings**
+- Every old post is off-niche (laptop deals, chairs, headphones, Windows news, and sports and stock posts). None has a close equivalent on the new site.
+- Cloudflare Pages `_redirects` supports only 301/302/303/307/308 and 200, not 410. The plan's "410 Gone" would need a Pages Function.
+
+**Decisions**
+- D-018: Redirect only old pages with a real equivalent (4 URLs). Old posts, categories and web stories return 404 rather than being redirected to unrelated pages, which Google treats as soft 404s. No Pages Function for 410s.
+
+**Open**
+- Anjam: approve or edit the author bio; connect Cloudflare Pages. A Search Console "Pages" export is optional; it would catch any old URL with links that is missing from the sitemap.
+- Batch 1C continues with the PSU tier list.
+
+---
 
 ### R-012 · 2026-12-01 · Phase 1C part 1: Fortnite sensitivity
 
@@ -279,6 +301,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-018 | 2026-12-01 | Old URLs: 301 only real equivalents (4); off-niche posts return 404, no 410 function | R-013 |
 | D-017 | 2026-12-01 | No numeric Aimlabs pair page; Aimlabs converts natively, answered with a cited FAQ | R-012 |
 | D-016 | 2026-12-01 | Never link to unbuilt pages; show them as Coming soon via catalog.ts | R-010 |
 | D-015 | 2026-12-01 | Build Phase 1 automatically after Phase 0; push and record each batch | R-009 |
