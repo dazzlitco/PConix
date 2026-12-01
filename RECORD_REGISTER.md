@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-028 | 2026-12-01 | Phase 3 pages | Ryzen AI Max+ 395, Minisforum MS-01 overview, TrueNAS hardware, homelab ideas |
 | R-027 | 2026-12-01 | Can my PC run it; Phase 2 complete | 7 games from Steam; GPU check via one Tom's legacy table (82 cards); Phase 2 done |
 | R-026 | 2026-12-01 | Mini PC database + 7 mini PC guides | 6 mini PCs sourced; N150, Home Assistant, Plex, Jellyfin, home server, emulation, Proxmox requirements |
 | R-025 | 2026-12-01 | 3 LLM guides | Best local LLMs (by memory), best for coding, best open-source LLMs |
@@ -45,6 +46,37 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-028 · 2026-12-01 · Phase 3 content pages
+
+**Done**
+- Anjam: "Build Phase 3".
+- `/local-ai/ryzen-ai-max-395/` (keyword "ryzen ai max 395", 1,600 / KD 33). Covers:
+  - AMD specs: 16C/32T Zen 5, Radeon 8060S with 40 graphics cores, 256-bit LPDDR5X-8000 up to 128 GB, 55 W default (45–120 W configurable)
+  - AMD's Variable Graphics Memory FAQ: 96 GB of graphics memory on 128 GB systems and 48 GB on 64 GB; runs 4-bit models up to 128B or 16-bit up to 32B
+  - Bandwidth: 256 GB/s, worked out from the bus width and memory speed and matching Framework's figure
+  - A fit table from our estimates, a bandwidth trade-off section, and the Framework Desktop and GMKtec EVO-X2
+- `/mini-pc/minisforum-ms-01/` (keyword "minisforum ms-01", 3,600 / KD 39). A spec-based overview from Tom's Hardware specs and ServeTheHome measurements: idle 25–29 W, load 90–95 W, 115 W spike.
+- `/mini-pc/truenas-hardware/` (keyword "truenas hardware", 170 / KD 15). From the official TrueNAS hardware guide:
+  - minimum: x86-64, 8 GB, 20 GB SSD boot, two matching drives
+  - RAM sizing rules
+  - ECC is optional
+  - avoid hardware RAID, USB-attached drives and SMR drives
+  - network advice
+- `/mini-pc/homelab-ideas/` (keyword "homelab ideas", 210 / KD 7): 12 self-hosted ideas, each linked to the project's site and to our related guides and tools, plus a suggested order.
+- Catalog: all four pages live. Only the bottleneck calculator remains unbuilt among catalog entries.
+- Checks: build 0 errors; 64 tests pass; no broken links in 59 pages; the 4 pages plus home and two hubs render at 360px and 1280px with no overflow and no placeholders.
+
+**Decisions**
+- D-023: The planned "Minisforum MS-01 review" ships as a spec-based overview at `/mini-pc/minisforum-ms-01/` (not `/reviews/`), labelled "not a hands-on review", per D-021. A real review can replace it if Anjam gets a unit to test.
+
+**Phase 3 status:** content pages 37–40 done. Remaining Phase 3 work is ongoing:
+- refresh top pages
+- more sensitivity pairs (needs keyword data once Semrush is back)
+- datasets on GitHub (already in the repo)
+- outreach, which is Anjam's
+
+---
 
 ### R-027 · 2026-12-01 · Can my PC run it; Phase 2 complete
 
@@ -682,6 +714,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-023 | 2026-12-01 | MS-01 review ships as a spec-based overview at /mini-pc/minisforum-ms-01/ until hands-on testing is possible | R-028 |
 | D-022 | 2026-12-01 | Can my PC run it: GPU compared within one benchmark table; bar = weakest listed card in table; CPU never auto-judged | R-027 |
 | D-021 | 2026-12-01 | Buying guides pick on published specs, cited benchmarks and launch prices only (no testing claims) until we test | R-024 |
 | D-020 | 2026-12-01 | Hold the bottleneck calculator until a CPU FPS source matches the GPU data; no combining mismatched suites | R-017 |

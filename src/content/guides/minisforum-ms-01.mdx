@@ -1,0 +1,64 @@
+---
+title: "Minisforum MS-01: Specs, Power and Who It Suits for a Homelab"
+description: "Minisforum MS-01 overview for homelab use: Core i9 or i5 options, up to 64 GB DDR5, three M.2 slots, dual 10G SFP+, a PCIe slot and measured idle power."
+h1: "Minisforum MS-01 for a homelab"
+lede: "The Minisforum MS-01 is a mini PC built like a small server: dual 10G SFP+ and dual 2.5GbE ports, three M.2 slots (one can take a U.2 drive), up to 64 GB of DDR5 and a half-height PCIe slot. ServeTheHome measured about 25 to 29 W at idle with the Core i9-13900H."
+keyword: minisforum ms-01
+hub: mini-pc
+type: guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/best-mini-pc-home-server/", "/mini-pc/proxmox-hardware-requirements/", "/data/mini-pc-database/", "/tools/power-cost-calculator/"]
+faq:
+  - q: "How much RAM does the Minisforum MS-01 support?"
+    a: "Tom's Hardware lists a maximum of 64 GB of DDR5 SO-DIMM, in two slots on two channels."
+  - q: "What processors does the MS-01 come with?"
+    a: "Three options: Intel Core i9-13900H, Core i9-12900H or Core i5-12450H. The i9 options include vPro Enterprise support."
+  - q: "How much power does the MS-01 use?"
+    a: "ServeTheHome measured about 25 to 29 W at idle and 90 to 95 W under sustained load with the Core i9-13900H, with a short spike to about 115 W."
+  - q: "Is this a hands-on review?"
+    a: "No. We have not tested an MS-01 ourselves. This overview collects the published specifications and ServeTheHome's measurements, and explains who the machine suits."
+sources:
+  - title: "Tom's Hardware: Minisforum MS-01 specifications"
+    url: "https://www.tomshardware.com/desktops/servers/minsiforum-enters-the-mini-server-market-laptop-processor-packing-box-bristles-with-network-connectivity-starting-at-dollar549"
+  - title: "ServeTheHome: Minisforum MS-01 review"
+    url: "https://www.servethehome.com/minisforum-ms-01-review/"
+  - title: "ServeTheHome: MS-01 power consumption and noise"
+    url: "https://www.servethehome.com/minisforum-ms-01-review-the-10gbe-with-pcie-slot-mini-pc-intel/5/"
+---
+
+## How we wrote this
+
+> We have not tested an MS-01. Specifications come from Tom's Hardware's coverage of Minisforum's spec sheet; measurements come from ServeTheHome's review. It is also in our [mini PC database](/data/mini-pc-database/).
+
+## Specifications
+
+| | Minisforum MS-01 |
+| --- | --- |
+| Processor options | Core i9-13900H, Core i9-12900H (both with vPro Enterprise), Core i5-12450H |
+| Memory | DDR5 SO-DIMM, 2 slots, up to 64 GB |
+| Storage | 1 × M.2 2280 PCIe 4.0 x4 (or U.2), 1 × M.2 2280/22110 PCIe 3.0 x4, 1 × M.2 2280/22110 PCIe 3.0 x2 |
+| Network | 2 × 10G SFP+, 2 × 2.5GbE RJ45 |
+| Expansion | 1 × half-height, single-slot PCIe x16 slot, up to PCIe 4.0 x8 |
+
+ServeTheHome reports the 2.5GbE ports as Intel i226-V and i226-LM, and the SFP+ ports on an Intel X710 controller. At launch, it quoted $549 for the barebones Core i9-12900H and $829 for the Core i9-13900H configuration it tested. Prices have changed since.
+
+## Power
+
+ServeTheHome measured, with the Core i9-13900H:
+
+- **Idle:** about 25 to 29 W.
+- **Sustained load:** about 90 to 95 W, after a roughly 45-second spike to about 115 W.
+
+At 27 W around the clock and $0.20 per kWh, idling costs about $47 a year. Work out your own in the [electricity cost calculator](/tools/power-cost-calculator/).
+
+## Who it suits
+
+- **Yes:** a Proxmox host running many virtual machines (up to 64 GB of memory), a home lab with a 10GbE network, or a build that needs a PCIe card such as a low-profile network or storage card.
+- **Probably not:** a simple media server or Home Assistant box. An Intel N150 mini PC does those jobs at a fraction of the processor's rated power. See the [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/).
+
+## Things to check
+
+- **The PCIe slot is half-height and single-slot only,** so most full-size graphics cards will not fit.
+- **10G SFP+ needs SFP+ modules or cables** and a switch that supports them.
+- **Memory headroom for Proxmox:** see [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/) to plan memory for your VMs and ZFS.

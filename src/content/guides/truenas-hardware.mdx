@@ -1,0 +1,72 @@
+---
+title: "TrueNAS Hardware Guide: Requirements, RAM, Boot Drive and Disks"
+description: "TrueNAS hardware requirements from the official guide: CPU, 8 GB minimum RAM and sizing, 20 GB SSD boot device, ECC advice and which drives to avoid."
+h1: "TrueNAS hardware guide"
+lede: "TrueNAS runs on any 64-bit Intel or AMD processor. Its official guide asks for at least 8 GB of RAM for up to eight drives, a 20 GB SSD to boot from and two matching drives for a storage pool, and warns against hardware RAID, USB-attached drives and SMR disks."
+keyword: truenas hardware
+hub: mini-pc
+type: guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/tools/raid-calculator/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/data/mini-pc-database/"]
+faq:
+  - q: "How much RAM does TrueNAS need?"
+    a: "The TrueNAS hardware guide says at least 8 GB for basic use with up to eight drives, plus 1 GB per drive beyond eight, plus whatever your apps and VMs need. For VMs on iSCSI it suggests at least 16 GB, and 32 GB or more for best performance. Deduplication adds about 5 GB per TB."
+  - q: "Do I need ECC memory for TrueNAS?"
+    a: "It is not required. The guide says most users strongly favor ECC as an extra data-integrity safeguard, and also that many TrueNAS systems run every day without it. Not every CPU or motherboard supports ECC."
+  - q: "Can I boot TrueNAS from a USB stick?"
+    a: "The guide advises against it: USB drives and SATA DOMs vary too widely in quality and usually cannot handle TrueNAS's writes to the boot pool. Use an SSD of at least 20 GB."
+sources:
+  - title: "TrueNAS docs: Hardware Guide"
+    url: "https://www.truenas.com/docs/scale/gettingstarted/tnhardwareguide/"
+  - title: "OpenZFS zpoolconcepts(7) manual (RAIDZ)"
+    url: "https://manpages.ubuntu.com/manpages/noble/man7/zpoolconcepts.7.html"
+---
+
+## Minimum requirements
+
+From the TrueNAS hardware guide:
+
+| Part | Minimum |
+| --- | --- |
+| Processor | Any x86-64 (Intel or AMD) |
+| Memory | 8 GB |
+| Boot device | 20 GB SSD |
+| Storage | Two identically sized drives for one pool |
+
+## Memory: how much you really need
+
+The guide's sizing rules:
+
+1. **8 GB** for basic TrueNAS with up to eight drives.
+2. **+1 GB per drive** beyond eight.
+3. **+ what your apps and VMs need.** For VMs on iSCSI, at least 16 GB, and 32 GB or more for best performance.
+4. **+ about 5 GB per TB** if you turn on deduplication.
+
+Example: ten drives with a few apps that need 4 GB comes to about 8 + 2 + 4 = 14 GB, so 16 GB is a sensible fit.
+
+**ECC memory** is optional. The guide notes most users strongly favor it for data integrity, and that many systems run without it. Check that your CPU and motherboard support ECC before buying ECC memory.
+
+## Boot device
+
+Use an SSD of **at least 20 GB**; a bigger one leaves room for more boot environments. The guide advises against USB sticks and SATA DOMs, which vary too widely in quality to handle TrueNAS's boot-pool writes.
+
+## Drives and controllers to avoid
+
+- **Hardware RAID:** do not use a RAID card's RAID features. If it supports HBA mode, use that.
+- **USB-attached drives** for main storage. They are fine for basic backups.
+- **SMR drives:** TrueNAS does not support host-managed SMR drives and does not recommend drive-managed or host-aware SMR drives.
+
+Plan your pool's usable space with the [RAID calculator](/tools/raid-calculator/), which includes RAIDZ1, RAIDZ2 and RAIDZ3.
+
+## Networking
+
+The guide recommends keeping network setups simple, preferring one faster interface over several slower ones combined, and lists Intel and Chelsio network cards as the best supported.
+
+## Choosing hardware
+
+- **SSD-only NAS:** NAS-style mini PCs such as the Beelink ME mini (six M.2 slots) meet the minimums, but their soldered memory caps you at the amount you buy.
+- **More drives, VMs or 10GbE:** a machine like the Minisforum MS-01, with up to 64 GB of memory and dual 10G SFP+, leaves room to grow.
+- **Large hard-drive pools:** need a case with drive bays, which most mini PCs lack.
+
+See the [mini PC database](/data/mini-pc-database/) for specs, and [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/) if you are still choosing an operating system.

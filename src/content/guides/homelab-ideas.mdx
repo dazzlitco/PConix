@@ -1,0 +1,78 @@
+---
+title: "Homelab Ideas: 12 Useful Things to Run on a Home Server"
+description: "Homelab ideas for beginners: media servers, home automation, ad blocking, photo backup, password manager, monitoring and more, with what each needs."
+h1: "Homelab ideas: what to run on your home server"
+lede: "Start with one or two services you will use every day, such as a media server and network-wide ad blocking, then add more as you learn. All of the ideas below are free, open-source or free to self-host, and most run happily on a low-power mini PC."
+keyword: homelab ideas
+hub: mini-pc
+type: guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/best-mini-pc-home-server/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/jellyfin-vs-plex/", "/mini-pc/mini-pc-for-home-assistant/"]
+faq:
+  - q: "What should my first homelab project be?"
+    a: "Something you will use daily, so you notice if it breaks and keep learning. A media server like Jellyfin or network-wide ad blocking are popular first projects."
+  - q: "What hardware do I need to start a homelab?"
+    a: "A low-power mini PC is enough for most of these ideas. See our guide to the best mini PC for a home server, or reuse an old PC to start for free."
+  - q: "Should I run everything in Docker or virtual machines?"
+    a: "Containers (such as Docker or LXC) are lighter and suit most services. Use a virtual machine when something needs its own operating system, like Home Assistant OS."
+sources:
+  - title: "Jellyfin"
+    url: "https://jellyfin.org/"
+  - title: "Home Assistant"
+    url: "https://www.home-assistant.io/"
+  - title: "Pi-hole"
+    url: "https://pi-hole.net/"
+  - title: "Immich"
+    url: "https://immich.app/"
+  - title: "Nextcloud"
+    url: "https://nextcloud.com/"
+  - title: "Vaultwarden (GitHub)"
+    url: "https://github.com/dani-garcia/vaultwarden"
+  - title: "Uptime Kuma (GitHub)"
+    url: "https://github.com/louislam/uptime-kuma"
+  - title: "WireGuard"
+    url: "https://www.wireguard.com/"
+  - title: "Proxmox VE"
+    url: "https://www.proxmox.com/en/products/proxmox-virtual-environment/overview"
+  - title: "Ollama"
+    url: "https://ollama.com/"
+---
+
+## Before you start
+
+You need one machine that stays on. A low-power mini PC is a common choice: see the [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/). Many people install [Proxmox or Unraid](/mini-pc/proxmox-vs-unraid/) first, so each service can live in its own container or virtual machine.
+
+## Media and files
+
+1. **Media server: Jellyfin or Plex.** Stream your own films, shows and music to every device. Jellyfin is free with nothing paywalled. See [Jellyfin vs Plex](/mini-pc/jellyfin-vs-plex/) and the [mini PC for Jellyfin](/mini-pc/mini-pc-for-jellyfin/) guide.
+2. **Photo backup: Immich.** Back up photos and videos from your phones to your own server, with a timeline and search, instead of a paid cloud plan.
+3. **Files and calendars: Nextcloud.** Your own file sync and sharing, with calendars and contacts.
+4. **Network storage: TrueNAS.** Turn a machine with several drives into a NAS. See the [TrueNAS hardware guide](/mini-pc/truenas-hardware/) and plan capacity with the [RAID calculator](/tools/raid-calculator/).
+
+## Home and network
+
+5. **Home automation: Home Assistant.** Link smart lights, sensors and heating from different brands, with automations that run locally. See the [best mini PC for Home Assistant](/mini-pc/mini-pc-for-home-assistant/).
+6. **Network-wide ad blocking: Pi-hole.** Block ads and trackers for every device on your network at the DNS level, including phones and smart TVs.
+7. **Remote access: WireGuard.** A fast, modern VPN to reach your home services securely while you are away, instead of opening them to the internet.
+
+## Security and monitoring
+
+8. **Password manager: Vaultwarden.** A lightweight server compatible with the Bitwarden apps, so your passwords stay on your own hardware. Back it up carefully.
+9. **Uptime monitoring: Uptime Kuma.** Watch your services and websites and get notified when something goes down.
+10. **Backups.** Schedule backups of your server's data to another drive and somewhere off-site. Every other idea here depends on this one.
+
+## Learning and AI
+
+11. **Virtualization: Proxmox.** Practise running virtual machines and containers, the core skill behind many IT jobs. See the [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/).
+12. **Local AI: Ollama.** Run language models on your own hardware and connect other apps to them. Check what fits with the [LLM VRAM calculator](/tools/llm-vram-calculator/) and see [Ollama vs LM Studio](/local-ai/ollama-vs-lm-studio/).
+
+## A sensible order
+
+1. Set up the host (Proxmox, Unraid or plain Linux).
+2. Add **backups** straight away.
+3. Add one everyday service: a media server or Pi-hole.
+4. Add **remote access** with WireGuard before exposing anything to the internet.
+5. Grow from there, one service at a time.
+
+Running all day costs money: estimate it with the [electricity cost calculator](/tools/power-cost-calculator/).

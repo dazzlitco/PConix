@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-027)
-**Phase:** 2 · Pillars, **complete**. 48 of 55 pages live. Phase 1: 15 of 17 (bottleneck calculator and Roblox page held). Phase 2: all pages live. Next: Phase 3.
+**Last updated:** 2026-12-01 (session R-028)
+**Phase:** 3 · Scale. **52 of 55 pages live.** Phases 1–3 content done except 3 held pages: bottleneck calculator (D-020), Roblox to Valorant (no source), Aimlabs pair (D-017, answered in FAQ). Ready for launch on Anjam's go-ahead.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -61,14 +61,22 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Data hub and all 5 data pages (R-016, R-021, R-023, R-026)
 - [x] Guides: how much VRAM, install on Windows (R-022); best GPU and budget GPU for AI (R-024, D-021); 3 LLM guides (R-025); N150, Home Assistant, Plex, Jellyfin, home server, emulation, Proxmox requirements (R-026)
 
-## Next up (Phase 3, from the plan)
+## Phase 3
 
-- [ ] Ryzen AI Max+ 395 for local AI (guide)
-- [ ] Minisforum MS-01 review: needs Anjam's hands-on testing, or must be reframed as a spec-based overview (D-021)
-- [ ] Homelab ideas; TrueNAS hardware guide
-- [ ] Refresh top pages; more sens pairs; datasets on GitHub; outreach
-- [ ] Grow datasets: more games in Can my PC run it (age-gated store pages need another official source), more PSUs, SFX units
-- Launch prep (Anjam's go-ahead): delete `src/pages/demo/`, set `SITE.noindex = false`, point pconix.com to Cloudflare, submit the sitemap, apply to AdSense (about 25+ pages needed: now 48)
+- [x] Ryzen AI Max+ 395 for local AI; Minisforum MS-01 overview (D-023); TrueNAS hardware guide; Homelab ideas (R-028)
+- [ ] Ongoing: refresh top pages; more sensitivity pairs (keyword data needed, Semrush down); outreach (Anjam)
+- [ ] Grow datasets: more games in Can my PC run it (age-gated games need another official source), more PSUs and SFX units, more mini PCs with measured idle power
+- [ ] Bottleneck calculator: waiting for a per-CPU FPS source (permission email to TechPowerUp or Gamers Nexus, draft available)
+
+## Launch checklist (needs Anjam's go-ahead)
+
+- [ ] Check Search Console manual actions and security issues; Semrush backlink check when it is back
+- [ ] Delete `src/pages/demo/`
+- [ ] Set `SITE.noindex = false` in `src/lib/site.ts`
+- [ ] Point pconix.com DNS to Cloudflare Pages (custom domain)
+- [ ] Submit `sitemap-index.xml` in Search Console and Bing
+- [ ] Apply to AdSense (plan: about 25 pages; now 52)
+- [ ] Privacy page review
 
 ## Brand
 
@@ -94,10 +102,10 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Data pages (incl. PSU tier list) | 5 | 5 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
-| Guides | 9 | 6 |
+| Guides | 9 | 9 |
 | Buying guides | 8 | 8 |
-| Reviews | 1 | 0 |
+| Reviews (MS-01, as overview) | 1 | 1 |
 | Hubs | 4 | 4 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **48** |
+| **Total** | **55** | **52** |

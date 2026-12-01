@@ -1,0 +1,81 @@
+---
+title: "Ryzen AI Max+ 395 for Local AI: What 128 GB of Shared Memory Runs"
+description: "AMD Ryzen AI Max+ 395 for local AI: specs, up to 96 GB of graphics memory, 256 GB/s bandwidth, which models fit, and mini PCs that use it."
+h1: "Ryzen AI Max+ 395 for local AI"
+lede: "The Ryzen AI Max+ 395 pairs a 16-core CPU and a 40-core Radeon 8060S GPU with up to 128 GB of shared LPDDR5X memory. AMD says up to 96 GB of it can be set aside for graphics, enough for a 70B model at 4-bit, which no single consumer graphics card in our data can hold."
+keyword: ryzen ai max 395
+hub: local-ai
+type: guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/local-ai/best-gpu-for-ai/", "/tools/llm-vram-calculator/", "/local-ai/how-much-vram/", "/data/gpu-ai-specs/"]
+faq:
+  - q: "How much VRAM does the Ryzen AI Max+ 395 have?"
+    a: "It has no separate VRAM: the CPU and GPU share up to 128 GB of LPDDR5X. AMD says a 128 GB system can dedicate 96 GB to graphics through Variable Graphics Memory, and a 64 GB system up to 48 GB."
+  - q: "Can the Ryzen AI Max+ 395 run Llama 3.3 70B?"
+    a: "By our estimate, Llama 3.3 70B needs about 45.5 GB at Q4_K_M with an 8,192-token context, which fits in 96 GB of graphics memory. Framework says its Ryzen AI Max+ desktop runs Llama 3.3 70B at Q6 at real-time conversational speed."
+  - q: "Is it faster than a graphics card?"
+    a: "For models that fit on a graphics card, usually not: its 256 GB/s memory bandwidth is well below cards like the RX 7900 XTX (up to 960 GB/s) or RTX 5090 (1,792 GB/s). Its advantage is capacity: it holds models far larger than a single consumer card can."
+  - q: "Have you tested it?"
+    a: "No. This guide uses AMD's specifications, AMD's and Framework's published statements, and our memory estimates."
+sources:
+  - title: "AMD: Ryzen AI Max+ 395 specifications"
+    url: "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-max-plus-395.html"
+  - title: "AMD: FAQs on Variable Graphics Memory, VRAM and AI model sizes"
+    url: "https://www.amd.com/en/blogs/2025/faqs-amd-variable-graphics-memory-vram-ai-model-sizes-quantization-mcp-more.html"
+  - title: "Framework: Introducing the Framework Desktop"
+    url: "https://community.frame.work/t/introducing-the-framework-desktop/65008"
+  - title: "ServeTheHome: GMKtec EVO-X2 review"
+    url: "https://www.servethehome.com/gmktec-evo-x2-review-an-amd-ryzen-ai-max-395-powerhouse/"
+  - title: "llama.cpp: quantize README (bits per weight)"
+    url: "https://docs.rs/crate/llama-cpp-sys-4/0.4.4/source/llama.cpp/tools/quantize/README.md"
+---
+
+## The chip at a glance
+
+From AMD's specification page:
+
+| | Ryzen AI Max+ 395 |
+| --- | --- |
+| CPU | 16 cores, 32 threads, Zen 5, up to 5.1 GHz |
+| Graphics | Radeon 8060S, 40 graphics cores |
+| NPU | Up to 50 TOPS |
+| Memory | 256-bit LPDDR5X-8000, up to 128 GB |
+| Power | 55 W default TDP, configurable 45–120 W |
+
+A 256-bit bus at 8,000 MT/s gives 256 GB/s of memory bandwidth (256 ÷ 8 × 8,000 MB/s), the figure Framework also quotes for its Ryzen AI Max desktop.
+
+## Why it matters for local AI
+
+On a normal PC, a model must fit in the graphics card's own memory to run fast, and consumer cards top out at 32 GB in our [GPU data](/data/gpu-ai-specs/). The Ryzen AI Max+ shares one pool of memory between the CPU and GPU. AMD says:
+
+- A **128 GB** system offers **96 GB** of Variable Graphics Memory, and AMD gets the best performance by keeping workloads within it.
+- A **64 GB** system can dedicate up to **48 GB** to graphics.
+- The platform can run 4-bit models of up to **128B parameters**, or 16-bit models of up to **32B**.
+
+## What fits in 96 GB
+
+Our estimates, using the same method as the [LLM VRAM calculator](/tools/llm-vram-calculator/) with an 8,192-token context:
+
+| Model | Q4_K_M | Q8_0 | 16-bit |
+| --- | --- | --- | --- |
+| Qwen3 32B | 22.2 GB | 37.0 GB | 67.7 GB |
+| Llama 3.3 70B | 45.5 GB | 77.1 GB | 142.7 GB (does not fit) |
+
+So a 128 GB system can hold a 70B model at 4-bit or 8-bit, or a 32B model at full 16-bit, all beyond any single card in our data. Framework says its Ryzen AI Max+ desktop runs Llama 3.3 70B at Q6 "at real-time conversational speed".
+
+## The trade-off: speed
+
+When a model writes text, it reads its weights from memory for every token, so memory bandwidth largely sets the speed. At 256 GB/s, the Ryzen AI Max+ has far less bandwidth than high-end graphics cards (up to 960 GB/s for the RX 7900 XTX, 1,792 GB/s for the RTX 5090). For a model that fits on a graphics card, the card will usually be faster. The Ryzen AI Max+ wins when the model is too big for any single card.
+
+## Systems that use it
+
+- **Framework Desktop:** up to 128 GB of soldered LPDDR5X, two M.2 2280 slots, 5Gbit Ethernet, a PCIe x4 slot and a 400 W power supply. Framework listed the 128 GB Ryzen AI Max+ 395 configuration from $1,999 at launch.
+- **GMKtec EVO-X2:** a mini PC with the Ryzen AI Max+ 395 and 128 GB of LPDDR5X. ServeTheHome's review notes a 2.5GbE network port.
+
+The memory is soldered in these systems, so buy the amount you need: 128 GB for 70B-class models.
+
+## Who should consider it
+
+- **Yes:** you want to run 70B-class models, or many models at once, on one quiet machine.
+- **Probably not:** your models fit in 16 to 24 GB. A graphics card in that range will usually be faster for less money. See the [best GPU for AI](/local-ai/best-gpu-for-ai/).
