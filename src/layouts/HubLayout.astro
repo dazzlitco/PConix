@@ -34,8 +34,8 @@ const schema = {
       <p class="lede">{lede}</p>
       <p class="small muted">
         By <a href={SITE.author.url} style="color:var(--color-text);font-weight:500">{SITE.author.name}</a>
-        {updated && <> · Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>}
-        · <a href={methodLink.href}>{methodLink.label}</a>
+        {updated && <>{' · '}Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>}
+        {' · '}<a href={methodLink.href}>{methodLink.label}</a>
       </p>
     </div>
   </section>

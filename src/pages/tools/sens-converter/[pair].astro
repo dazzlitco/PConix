@@ -1,0 +1,66 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import SensConverter from '@/tools/sens-converter/SensConverter.astro';
+import { getGames, sourceLabel } from '@/lib/data';
+import { formatDate } from '@/lib/site';
+import { liveLinks } from '@/lib/catalog';
+import { convertSens, cm360 } from '@/tools/sens-converter/logic';
+import { SENS_PAIRS, pairSlug, type SensPair } from '@/tools/sens-converter/pairs';
+
+export async function getStaticPaths() {
+  const games = await getGames();
+  const ids = new Set(games.map((g) => g.id));
+  // Only publish pairs whose two games are in the sourced dataset.
+  return SENS_PAIRS.filter((p) => ids.has(p.from) && ids.has(p.to)).map((pair) => ({ params: { pair: pairSlug(pair) }, props: { pair } }));
+}
+
+const { pair } = Astro.props as { pair: SensPair };
+const games = await getGames();
+const from = games.find((g) => g.id === pair.from)!;
+const to = games.find((g) => g.id === pair.to)!;
+const factor = from.yaw / to.yaw;
+const dpi = 800;
+const rows = pair.commonValues.map((s) => ({ s, r: convertSens(s, from.yaw, to.yaw)!, cm: cm360(dpi, s, from.yaw)! }));
+const mid = rows[Math.floor(rows.length / 2)]!;
+const reverse = SENS_PAIRS.find((p) => p.from === pair.to && p.to === pair.from);
+---
+<ToolLayout
+  title={pair.title}
+  description={pair.description}
+  h1={`${from.name} to ${to.name} sensitivity converter`}
+  intro={pair.intro}
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Sensitivity converter', href: '/tools/sens-converter/' }, { label: `${from.name} to ${to.name}` }]}
+  relatedTools={[{ label: 'Sensitivity converter (all games)', href: '/tools/sens-converter/' }, ...liveLinks(['/tools/edpi-calculator/'])]}
+  relatedGuides={reverse ? [{ label: `${to.name} to ${from.name}`, href: `/tools/sens-converter/${pairSlug(reverse)}/` }] : []}
+  faq={[
+    { q: `What is the ${from.name} to ${to.name} sensitivity multiplier?`, a: `Multiply your ${from.name} sensitivity by ${factor.toFixed(4)}. That is ${from.name}'s yaw (${from.yaw}) divided by ${to.name}'s yaw (${to.yaw}).` },
+    { q: `What is ${mid.s} ${from.name} sensitivity in ${to.name}?`, a: `${mid.s} in ${from.name} equals ${mid.r.toFixed(3)} in ${to.name}. At ${dpi} DPI, both take ${mid.cm.toFixed(1)} cm of mouse movement for a full 360° turn.` },
+    { q: 'Do I need to change my DPI?', a: `No. Keep the same DPI in both games and change only the in-game sensitivity. The multiplier works the same at any DPI.` },
+    { q: 'Does this convert scoped or ADS sensitivity?', a: 'No. It converts hip-fire sensitivity, the turn speed when you are not scoped in or aiming down sights. Scoped and ADS settings use separate multipliers in each game.' },
+  ]}
+>
+  <SensConverter slot="tool" games={games.map(({ id, name, yaw }) => ({ id, name, yaw }))} from={from.id} to={to.id} sens={mid.s} />
+
+  <h2 style="margin-top:0">{from.name} to {to.name} conversion table</h2>
+  <p>Common {from.name} sensitivities converted to {to.name}. The cm/360 column is the mouse distance for a full turn at {dpi} DPI, the same in both games.</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:420px">
+      <caption class="sr-only">{from.name} to {to.name} sensitivity table</caption>
+      <thead><tr><th scope="col">{from.name}</th><th scope="col">{to.name}</th><th scope="col">cm/360 at {dpi} DPI</th></tr></thead>
+      <tbody>
+        {rows.map((r) => <tr><th scope="row" class="num">{r.s}</th><td class="num">{r.r.toFixed(3)}</td><td class="num">{r.cm.toFixed(1)} cm</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The formula</h2>
+  <div class="formula">{to.name} sens = {from.name} sens × {from.yaw} ÷ {to.yaw} = {from.name} sens × {factor.toFixed(4)}</div>
+  <p>{pair.note}</p>
+
+  <h2>Where the numbers come from</h2>
+  <ul>
+    <li>{from.name} yaw {from.yaw}: <a href={from.source} rel="nofollow">{sourceLabel(from.source)}</a>, checked {formatDate(from.checked)}</li>
+    <li>{to.name} yaw {to.yaw}: <a href={to.source} rel="nofollow">{sourceLabel(to.source)}</a>, checked {formatDate(to.checked)}</li>
+  </ul>
+  <p class="small muted">See the <a href="/tools/sens-converter/">full sensitivity converter</a> for other games, or our <a href="/methodology/">methodology</a> for how we source values.</p>
+</ToolLayout>

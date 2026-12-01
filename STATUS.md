@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-009)
-**Phase:** 0 · Setup complete (except owner items below). Phase 1 · Tools starting.
+**Last updated:** 2026-12-01 (session R-010)
+**Phase:** 1 · Tools, in progress. Batch 1A done (first tools + Tools hub); 1B (comparisons + 2 hubs) next.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -20,7 +20,10 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Home page | Built |
 | Trust pages | Built (2 placeholders: contact email, author bio) |
 | Search and 404 | Built |
+| Tools live | Sens converter, 2 pair pages, eDPI, dead pixel, refresh rate, double click |
+| Hubs live | Tools |
 | Data | `games.json` sourced (4 games); other 5 files empty |
+| Link check | `npm run check:links`: 0 broken |
 | Cloudflare Pages | Not connected |
 | Indexing | Blocked site-wide until launch (`SITE.noindex = true`) |
 | Live site | Old WordPress theme still on pconix.com |
@@ -42,14 +45,11 @@ This file shows where the project stands right now. It is rewritten at the end o
 | /author/anjam-javed/ | [AUTHOR BIO] |
 | / (home) | "Updated [DATE]" in Latest guides, until guides exist |
 
-## Next up (Phase 1, building now)
+## Next up (Phase 1)
 
-- [ ] Live sensitivity converter at /tools/sens-converter/ + Valorant↔CS2 pair pages
-- [ ] eDPI calculator; dead pixel, refresh rate and double click tests
-- [ ] Tools hub at /tools/
-- [ ] Four comparisons: Jellyfin vs Plex, Ollama vs LM Studio, N100 vs N150, Proxmox vs Unraid
-- [ ] Mini PC & Homelab and Local AI hubs
-- [ ] Research: Fortnite, Roblox and Aim Lab conversion methods; benchmark dataset for FPS/bottleneck; PSU reviews for our own tier list
+- [x] Batch 1A: sens converter + 2 pair pages, eDPI, dead pixel, refresh rate and double click tests, Tools hub
+- [ ] Batch 1B: Jellyfin vs Plex, Ollama vs LM Studio, N100 vs N150, Proxmox vs Unraid; Mini PC & Homelab and Local AI hubs
+- [ ] Batch 1C: Fortnite, Roblox and Aim Lab conversion research (3 pair pages); benchmark dataset for FPS and bottleneck calculators; PSU tier list from cited reviews
 
 ## Brand
 
@@ -71,14 +71,14 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 | Group | Planned | Built |
 | --- | --- | --- |
-| Tools | 12 | 0 |
+| Tools | 12 | 5 |
 | Data pages (incl. PSU tier list) | 5 | 0 |
-| Programmatic sens pairs | 5 | 0 |
+| Programmatic sens pairs | 5 | 2 |
 | Comparisons | 4 | 0 |
 | Guides | 9 | 0 |
 | Buying guides | 8 | 0 |
 | Reviews | 1 | 0 |
-| Hubs | 4 | 0 |
+| Hubs | 4 | 1 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **7** |
+| **Total** | **55** | **15** |

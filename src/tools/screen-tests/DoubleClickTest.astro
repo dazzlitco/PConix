@@ -1,0 +1,76 @@
+---
+/** Counts clicks per mouse button and flags very short gaps that suggest unintended double clicks. */
+---
+<div class="tool-shell dct">
+  <div class="tool-inputs">
+    <button type="button" class="pad" data-pad aria-describedby="dct-help">
+      <span class="pad-title">Click here</span>
+      <span class="small muted" id="dct-help">Click at a normal pace with the button you want to test. Right and middle clicks count too.</span>
+    </button>
+    <div class="fields">
+      <div class="field">
+        <label for="dct-threshold">Flag gaps shorter than (ms)</label>
+        <input id="dct-threshold" class="input" type="text" inputmode="numeric" value="80" data-threshold />
+      </div>
+      <div class="field" style="justify-content:flex-end">
+        <button type="button" class="btn btn-secondary" data-reset>Reset</button>
+      </div>
+    </div>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Possible double clicks</span>
+    <span class="result" data-out="suspect">0</span>
+    <span class="label" data-out="verdict">Start clicking</span>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="stack" style="gap:4px"><span class="label">Left</span><span class="stat" data-out="left">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Right</span><span class="stat" data-out="right">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Middle</span><span class="stat" data-out="middle">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Shortest gap</span><span class="stat" data-out="shortest">—</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { clickStats } from './logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.dct')) {
+    const pad = root.querySelector<HTMLElement>('[data-pad]')!;
+    const thEl = root.querySelector<HTMLInputElement>('[data-threshold]')!;
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const names = ['left', 'middle', 'right'] as const;
+    let times: Record<string, number[]> = { left: [], middle: [], right: [] };
+    const render = () => {
+      const th = Math.max(1, Number(thEl.value) || 80);
+      let suspect = 0; let shortest: number | null = null;
+      for (const k of names) {
+        const s = clickStats(times[k]!, th);
+        out(k, String(s.clicks));
+        suspect += s.suspect;
+        if (s.shortestGap !== null && (shortest === null || s.shortestGap < shortest)) shortest = s.shortestGap;
+      }
+      const total = names.reduce((n, k) => n + times[k]!.length, 0);
+      out('suspect', String(suspect));
+      out('shortest', shortest === null ? '—' : `${Math.round(shortest)} ms`);
+      out('verdict', total === 0 ? 'Start clicking' : suspect === 0 ? 'No unintended double clicks so far' : 'Very short gaps found: see what this means below');
+    };
+    pad.addEventListener('mousedown', (e) => {
+      const k = names[e.button];
+      if (k) { times[k]!.push(e.timeStamp); render(); }
+    });
+    pad.addEventListener('contextmenu', (e) => e.preventDefault());
+    pad.addEventListener('auxclick', (e) => e.preventDefault());
+    thEl.addEventListener('input', render);
+    root.querySelector('[data-reset]')!.addEventListener('click', () => { times = { left: [], middle: [], right: [] }; render(); });
+    render();
+  }
+</script>
+
+<style>
+  .pad { min-height: 220px; width: 100%; border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font: inherit; padding: 24px; text-align: center; user-select: none; }
+  .pad:active { border-color: var(--color-primary); background: var(--color-primary-tint); }
+  .pad-title { font-family: var(--font-heading); font-size: 24px; font-weight: 600; color: var(--color-text); }
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stat { font-size: 22px; font-weight: 600; }
+</style>

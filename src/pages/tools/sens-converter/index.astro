@@ -1,0 +1,74 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import SensConverter from '@/tools/sens-converter/SensConverter.astro';
+import { getGames, sourceLabel, latestChecked } from '@/lib/data';
+import { formatDate } from '@/lib/site';
+import { liveLinks } from '@/lib/catalog';
+import { convertSens, cm360 } from '@/tools/sens-converter/logic';
+import { SENS_PAIRS, pairSlug } from '@/tools/sens-converter/pairs';
+
+const games = await getGames();
+const g = Object.fromEntries(games.map((x) => [x.id, x]));
+const checked = latestChecked(games);
+const fmt = (n: number | null, d = 3) => (n === null ? '—' : n.toFixed(d));
+
+// Worked examples, computed from the sourced data.
+const ex1 = { s: 0.35, dpi: 800, r: convertSens(0.35, g.valorant!.yaw, g.cs2!.yaw), cm: cm360(800, 0.35, g.valorant!.yaw) };
+const ex2 = { s: 1.2, r: convertSens(1.2, g.cs2!.yaw, g.ow2!.yaw) };
+
+const pairLinks = SENS_PAIRS.map((p) => ({ label: `${g[p.from]?.name ?? p.from} to ${g[p.to]?.name ?? p.to}`, href: `/tools/sens-converter/${pairSlug(p)}/` }));
+---
+<ToolLayout
+  title="Sensitivity Converter: Valorant, CS2, Apex and Overwatch 2"
+  description="Convert mouse sensitivity between Valorant, CS2, Apex Legends and Overwatch 2. Free, runs in your browser, with cm/360, eDPI and cited yaw values."
+  h1="Sensitivity converter"
+  intro="Convert your in-game sensitivity between games so your aim feels the same. Keep your mouse DPI; change only the game setting."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Sensitivity converter' }]}
+  relatedTools={liveLinks(['/tools/edpi-calculator/', '/tools/double-click-test/', '/tools/refresh-rate-test/'])}
+  faq={[
+    { q: 'Does this match scoped or ADS sensitivity?', a: 'No. It matches hip-fire turn speed, the sensitivity used when you are not aiming down sights or scoped in. Each game handles scoped and ADS sensitivity with its own separate multipliers.' },
+    { q: 'Should I change my mouse DPI?', a: 'No. Keep your DPI the same and change only the in-game value. DPI only matters for the cm/360 and eDPI figures, which describe your setup as a whole.' },
+    { q: 'What is cm/360?', a: 'How far you move the mouse, in centimeters, to turn a full circle. It is the same in every game for the same physical movement, which makes it a fair way to compare settings.' },
+    { q: 'Why will the result not match exactly in game?', a: 'Some games round the value you type to a set number of decimal places. The difference is usually too small to feel.' },
+    { q: 'Why are Fortnite and Roblox not listed?', a: 'Their sensitivity settings do not use a simple fixed angle per mouse count, so one multiplier does not convert them correctly. We add a game only when we can cite a correct method for it.' },
+  ]}
+>
+  <SensConverter slot="tool" games={games.map(({ id, name, yaw }) => ({ id, name, yaw }))} from="valorant" to="cs2" />
+
+  <Fragment slot="popular">
+    <span class="small muted">Popular conversions:</span>
+    {pairLinks.map((l) => <a href={l.href} class="pill">{l.label}</a>)}
+  </Fragment>
+
+  <h2 style="margin-top:0">How the conversion works</h2>
+  <p>Every game turns one mouse count into a fixed angle at sensitivity 1. That angle is called the game's <strong>yaw</strong>. Your mouse sends a set number of counts per inch you move it (its DPI), the game multiplies each count by your sensitivity and its yaw, and the result is how far your view turns.</p>
+  <p>To get the same turn in another game, keep the product of sensitivity and yaw the same. Multiply your sensitivity by the first game's yaw, then divide by the second game's yaw:</p>
+  <div class="formula">new sens = old sens × yaw(from) ÷ yaw(to)</div>
+  <p>The converter also shows your <strong>cm/360</strong>, the distance you move the mouse for one full turn, which stays the same after a correct conversion. And it shows your <strong>eDPI</strong> in the new game: DPI multiplied by the new sensitivity.</p>
+
+  <h2>Worked examples</h2>
+  <p><strong>Valorant to CS2.</strong> At 800 DPI and a Valorant sensitivity of {ex1.s}: {ex1.s} × {g.valorant!.yaw} ÷ {g.cs2!.yaw} = <strong>{fmt(ex1.r)}</strong> in CS2. Both settings take {fmt(ex1.cm, 1)} cm of mouse movement for a full turn.</p>
+  <p><strong>CS2 to Overwatch 2.</strong> A CS2 sensitivity of {ex2.s}: {ex2.s} × {g.cs2!.yaw} ÷ {g.ow2!.yaw} = <strong>{fmt(ex2.r, 2)}</strong> in Overwatch 2.</p>
+
+  <h2>Where the numbers come from</h2>
+  <p>Each game's yaw value is stored with the page it came from and the date we last checked it.</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:520px">
+      <caption class="sr-only">Yaw values per game</caption>
+      <thead><tr><th scope="col">Game</th><th scope="col">Yaw (degrees per count)</th><th scope="col">Source</th><th scope="col">Checked</th></tr></thead>
+      <tbody>
+        {games.map((x) => (
+          <tr><th scope="row">{x.name}</th><td class="num">{x.yaw}</td><td><a href={x.source} rel="nofollow">{sourceLabel(x.source)}</a></td><td>{formatDate(x.checked)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Counter-Strike 2's value is the game's own default for its <code>m_yaw</code> setting. If you have changed <code>m_yaw</code> in CS2, these results will not match. Data last checked {checked && formatDate(checked)}. <a href="/contact/">Report a wrong value</a>.</p>
+
+  <h2>Tips after you switch</h2>
+  <ul>
+    <li>Turn off mouse acceleration in your operating system and in the game, so the same movement always gives the same turn.</li>
+    <li>Use the same DPI in both games. Change only the in-game value.</li>
+    <li>If your monitor or field of view differs between games, targets can look a different size even when the turn speed matches. That is normal.</li>
+  </ul>
+</ToolLayout>

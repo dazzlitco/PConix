@@ -1,0 +1,70 @@
+---
+/** Measures the browser's animation frame rate, which follows the display's refresh rate. */
+---
+<div class="tool-shell rrt">
+  <div class="tool-inputs">
+    <p style="font-size:16px;line-height:1.6;color:var(--color-text-body)">The test starts on its own and measures for a few seconds. Keep this tab in front and do not scroll while it runs.</p>
+    <div class="bar" aria-hidden="true"><span class="dot" data-dot></span></div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button type="button" class="btn btn-primary" data-restart>Measure again</button>
+    </div>
+    <p class="small muted" data-note></p>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Measured refresh rate</span>
+    <span class="result" data-out="hz">…</span>
+    <span class="label" data-out="nearest"></span>
+    <div class="divider"></div>
+    <div class="stack" style="gap:4px"><span class="label">Frame time</span><span class="stat" data-out="ms">—</span></div>
+    <div class="stack" style="gap:4px"><span class="label">Frames sampled</span><span class="stat" data-out="n">0</span></div>
+  </div>
+</div>
+
+<script>
+  import { estimateRefreshRate } from './logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.rrt')) {
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const dot = root.querySelector<HTMLElement>('[data-dot]')!;
+    const note = root.querySelector<HTMLElement>('[data-note]')!;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let run = 0;
+    const measure = () => {
+      const id = ++run;
+      const intervals: number[] = [];
+      let last = 0; let start = 0;
+      out('hz', '…'); out('nearest', 'Measuring…'); note.textContent = '';
+      const step = (t: number) => {
+        if (id !== run) return;
+        if (!start) start = t;
+        if (last) intervals.push(t - last);
+        last = t;
+        if (!reduced) dot.style.transform = `translateX(${((t - start) % 1000) / 10}%)`;
+        const est = estimateRefreshRate(intervals.slice(-240));
+        if (est) {
+          out('hz', `${Math.round(est.hz)} Hz`);
+          out('ms', `${(1000 / est.hz).toFixed(2)} ms`);
+          out('n', String(intervals.length));
+        }
+        if (t - start < 4000) requestAnimationFrame(step);
+        else {
+          const final = estimateRefreshRate(intervals);
+          if (final) {
+            out('hz', `${Math.round(final.hz)} Hz`);
+            out('nearest', final.nearest ? `Matches a standard ${final.nearest} Hz display` : 'Not a standard rate: see the notes below');
+          }
+          if (document.hidden) note.textContent = 'The tab was in the background, so the result may be low. Measure again with the tab in front.';
+        }
+      };
+      requestAnimationFrame(step);
+    };
+    root.querySelector('[data-restart]')!.addEventListener('click', measure);
+    measure();
+  }
+</script>
+
+<style>
+  .bar { position: relative; height: 12px; border-radius: 999px; background: var(--color-surface-sunken); overflow: hidden; }
+  .dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-primary); }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .stat { font-size: 22px; font-weight: 600; }
+</style>

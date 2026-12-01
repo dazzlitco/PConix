@@ -1,0 +1,45 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import DoubleClickTest from '@/tools/screen-tests/DoubleClickTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Double Click Test: Is Your Mouse Double Clicking?"
+  description="Test whether your mouse double clicks when you press once. Free, runs in your browser, checks left, right and middle buttons and flags suspiciously short gaps."
+  h1="Double click test"
+  intro="Click at a normal pace. If the test counts two clicks when you pressed once, your mouse switch may be faulty. Every gap shorter than the limit you set is flagged."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Double click test' }]}
+  relatedTools={liveLinks(['/tools/edpi-calculator/', '/tools/sens-converter/'])}
+  faq={[
+    { q: 'Why does my mouse double click on its own?', a: 'The most common cause is a worn mouse switch. Inside the button, metal contacts wear over time, and a worn switch can make and break contact more than once in a single press. The computer reads that as two clicks.' },
+    { q: 'Why does the test flag gaps under 80 ms?', a: 'It is a starting point, not a standard. Very few people can deliberately click twice that fast, so gaps that short usually come from the switch, not your finger. Change the limit if your results look off.' },
+    { q: 'Can software fix a double clicking mouse?', a: 'Sometimes. Some mice let you set a debounce time in their own software or firmware, which tells the mouse to ignore repeat contacts for a short time. If your mouse has no such setting, contact the maker about warranty or replace the switch.' },
+    { q: 'Does the Windows double-click speed setting matter?', a: 'No. That setting only decides how fast two deliberate clicks must be to count as a double click. It does not cause or fix a switch that registers one press as two.' },
+  ]}
+>
+  <DoubleClickTest slot="tool" />
+
+  <h2 style="margin-top:0">How to use it</h2>
+  <ol>
+    <li>Click inside the box with the button you want to test, at your normal pace, 30 to 50 times.</li>
+    <li>Watch <strong>Possible double clicks</strong>. It counts every gap between two presses that is shorter than the limit.</li>
+    <li>Test each button separately. Right and middle clicks are counted too.</li>
+    <li>Press <strong>Reset</strong> between buttons.</li>
+  </ol>
+
+  <h2>Reading the results</h2>
+  <ul>
+    <li><strong>Zero flagged after 50 clicks:</strong> the switch is behaving normally.</li>
+    <li><strong>One flagged:</strong> click again. A real fast double click by your finger can trigger it once.</li>
+    <li><strong>Several flagged at a normal pace:</strong> the switch is likely registering one press as two.</li>
+  </ul>
+  <p>The test measures the time between the moments each button goes down, using your browser's input timestamps. It counts each button separately, so a left click followed by a quick right click is not flagged.</p>
+
+  <h2>What to do about a double clicking mouse</h2>
+  <ol>
+    <li><strong>Check the maker's software</strong> for a debounce or click response setting.</li>
+    <li><strong>Check the warranty.</strong> Switch failures inside the warranty period are often covered.</li>
+    <li><strong>Try another computer or USB port</strong> to rule out a software or driver issue.</li>
+    <li><strong>Replace the switch</strong> if you are comfortable with soldering, or replace the mouse.</li>
+  </ol>
+</ToolLayout>

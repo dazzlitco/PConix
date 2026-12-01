@@ -1,0 +1,63 @@
+---
+import HubLayout from '@/layouts/HubLayout.astro';
+import CatalogCard from '@/components/CatalogCard.astro';
+import { byHub, find } from '@/lib/catalog';
+
+const tools = byHub('tools');
+const groups = [
+  { title: 'Gaming and mouse', tags: ['Gaming', 'Mouse'] },
+  { title: 'Monitor', tags: ['Monitor'] },
+  { title: 'PC building', tags: ['Build'] },
+  { title: 'Homelab and local AI', tags: ['Homelab', 'Local AI'] },
+].map((g) => ({ ...g, items: tools.filter((t) => g.tags.includes(t.tag)).sort((a, b) => Number(b.live) - Number(a.live)) }));
+const start = ['/tools/sens-converter/', '/tools/dead-pixel-test/', '/tools/refresh-rate-test/'].map(find).filter((i) => i?.live);
+const liveCount = tools.filter((t) => t.live).length;
+---
+<HubLayout
+  title="Free PC Tools and Calculators"
+  description="Free PC tools that run in your browser: sensitivity converter, eDPI calculator, dead pixel, refresh rate and double click tests. Every number cited."
+  h1="Free PC tools"
+  lede={`${liveCount} free tools that run in your browser, with more on the way. Each one shows its formula and where its numbers come from.`}
+  label="Tools"
+  methodLink={{ label: 'How we source data', href: '/methodology/' }}
+>
+  <Fragment slot="start">
+    <h2 class="h2" style="font-size:28px">Most used</h2>
+    <div class="grid-auto" style="--min:260px">
+      {start.map((i) => <CatalogCard item={i!} />)}
+    </div>
+  </Fragment>
+
+  <Fragment slot="grid">
+    <h2 class="h2" style="font-size:28px">All tools</h2>
+    {groups.filter((g) => g.items.length).map((g) => (
+      <section class="stack" style="gap:14px">
+        <h3 class="eyebrow eyebrow-muted" style="font-size:13px">{g.title}</h3>
+        <div class="grid-auto" style="--min:260px">{g.items.map((i) => <CatalogCard item={i} />)}</div>
+      </section>
+    ))}
+  </Fragment>
+
+  <h2>What the PConix tools do</h2>
+  <p>Every tool on this page runs entirely in your browser. Nothing you type is sent anywhere, and there is nothing to install. They fall into four groups.</p>
+  <h3>Gaming and mouse</h3>
+  <p>The <a href="/tools/sens-converter/">sensitivity converter</a> carries your aim from one game to another by matching the angle each game turns per mouse count. The <a href="/tools/edpi-calculator/">eDPI calculator</a> combines DPI and sensitivity into one number and shows the real mouse distance for a full turn. The <a href="/tools/double-click-test/">double click test</a> catches a worn mouse switch that registers one press as two.</p>
+  <h3>Monitor</h3>
+  <p>The <a href="/tools/dead-pixel-test/">dead pixel test</a> fills your screen with solid colors so dead and stuck pixels stand out. The <a href="/tools/refresh-rate-test/">refresh rate test</a> shows the rate your screen is actually running at, which catches the common case of a high refresh rate monitor still set to 60 Hz.</p>
+  <h3>PC building</h3>
+  <p>FPS and bottleneck estimates are coming next. They will read published benchmark results for real CPU, GPU and game combinations rather than a made-up formula, so we are building that dataset first.</p>
+  <h3>Homelab and local AI</h3>
+  <p>A RAID capacity calculator, a power cost calculator for always-on machines and an LLM VRAM calculator are planned for home server and local AI builders.</p>
+
+  <h2>How we build each tool</h2>
+  <p>Each tool page explains its formula, shows a worked example and lists the source of every number it uses, with the date we last checked it. Tools that estimate rather than measure say so. Read our <a href="/methodology/">methodology</a> for the full approach, or <a href="/contact/">suggest a tool</a> you would like to see.</p>
+
+  <div slot="related" class="related">
+    <div class="stack" style="gap:6px"><span class="small muted">How it works</span><span class="h3">Where our numbers come from</span></div>
+    <a href="/methodology/" class="btn btn-secondary">Read the methodology →</a>
+  </div>
+</HubLayout>
+
+<style>
+  .related { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+</style>

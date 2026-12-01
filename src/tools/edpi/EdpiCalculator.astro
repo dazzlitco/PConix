@@ -1,0 +1,66 @@
+---
+/** eDPI calculator widget. Optional game choice adds cm/360 using that game's sourced yaw. */
+import type { GameYaw } from '../sens-converter/logic';
+interface Props { games: GameYaw[] }
+const { games } = Astro.props;
+---
+<div class="tool-shell edpi-calc" data-games={JSON.stringify(games)}>
+  <div class="tool-inputs">
+    <div class="fields">
+      <div class="field">
+        <label for="edpi-dpi">Mouse DPI</label>
+        <input id="edpi-dpi" class="input" type="text" inputmode="numeric" autocomplete="off" value="800" data-input="dpi" />
+      </div>
+      <div class="field">
+        <label for="edpi-sens">In-game sensitivity</label>
+        <input id="edpi-sens" class="input" type="text" inputmode="decimal" autocomplete="off" value="0.4" data-input="sens" />
+      </div>
+    </div>
+    <fieldset>
+      <legend>Game (for cm/360)</legend>
+      <div class="chips">
+        {games.map((g, i) => <button type="button" class="chip" data-game={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.name}</button>)}
+      </div>
+    </fieldset>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">eDPI</span>
+    <span class="result" data-out="edpi">—</span>
+    <span class="label" data-out="formula"></span>
+    <div class="divider"></div>
+    <div class="stack" style="gap:4px"><span class="label">cm/360 in <span data-out="game"></span></span><span class="stat" data-out="cm360">—</span></div>
+    <div class="stack" style="gap:4px"><span class="label">inches/360</span><span class="stat" data-out="in360">—</span></div>
+  </div>
+</div>
+
+<script>
+  import { cm360, edpi, parseInput, type GameYaw } from '../sens-converter/logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.edpi-calc')) {
+    const games: GameYaw[] = JSON.parse(root.dataset.games ?? '[]');
+    let game: GameYaw | undefined = games[0];
+    const dpiEl = root.querySelector<HTMLInputElement>('[data-input="dpi"]')!;
+    const sensEl = root.querySelector<HTMLInputElement>('[data-input="sens"]')!;
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const render = () => {
+      root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.game === game?.id)));
+      const d = parseInput(dpiEl.value), s = parseInput(sensEl.value);
+      const e = edpi(d, s);
+      const cm = game ? cm360(d, s, game.yaw) : null;
+      out('edpi', e === null ? '—' : String(Math.round(e * 100) / 100));
+      out('formula', e === null ? 'Enter DPI and sensitivity above 0' : `${d} × ${s}`);
+      out('game', game?.name ?? '');
+      out('cm360', cm === null ? '—' : `${cm.toFixed(1)} cm`);
+      out('in360', cm === null ? '—' : `${(cm / 2.54).toFixed(1)} in`);
+    };
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => { game = games.find((g) => g.id === b.dataset.game); render(); }));
+    dpiEl.addEventListener('input', render); sensEl.addEventListener('input', render);
+    render();
+  }
+</script>
+
+<style>
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .stat { font-size: 22px; font-weight: 600; }
+</style>

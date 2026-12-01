@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-010 | 2026-12-01 | Phase 1A: first tools | Sens converter + 2 pair pages, eDPI, 3 screen tests, Tools hub, link checker |
 | R-009 | 2026-12-01 | Phase 0 complete | Trust pages, search, 404, sourced game data, Amazon disclosure fix |
 | R-008 | 2026-12-01 | Phase 0: project setup + layouts | Astro 7 project in the GitHub repo; 5 layouts, 17 components, home page, sens converter widget |
 | R-007 | 2026-11-28 | Niche scope review | Reviewed a Mini PC & Homelab-only micro-niche; kept the current three-part plan |
@@ -27,6 +28,31 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-010 · 2026-12-01 · Phase 1A: first tools
+
+**Done**
+- Live sensitivity converter at `/tools/sens-converter/`, built on `games.json`: cited yaw table, two worked examples computed from the data, tips, 5-question FAQ.
+- Pair pages generated from `src/tools/sens-converter/pairs.ts`: `/valorant-to-cs2/` and `/cs2-to-valorant/`. Each has its own intro, a 10-row conversion table with cm/360, the multiplier, sources and FAQ.
+- eDPI calculator (`/tools/edpi-calculator/`) with cm/360 and inches/360 per game.
+- Dead pixel test (full screen, 9 colors, keyboard and tap controls), refresh rate test (frame timing, median-based, names the nearest standard rate), double click test (per-button counts, adjustable short-gap limit).
+- Tools hub at `/tools/`: "Most used", all 12 planned tools grouped by use (unbuilt ones shown as "Coming soon", not linked), and an overview.
+- `src/lib/catalog.ts`: every planned page with a `live` flag. Home, hubs, header and footer only link to built pages.
+- `npm run check:links` (`scripts/check-links.mjs`): fails if any internal link points at a missing page.
+- Tests: 21 passing (9 new for the screen tests).
+- Checks: build 0 errors; no broken links in 22 pages. All 9 new or changed pages render at 360px and 1280px with no overflow and no errors. Each tool tested by clicking through it: CS2 1.6 = Valorant 0.503, eDPI 800 × 0.4 = 320 (40.8 cm/360 in Valorant), refresh test reads 60 Hz in the test browser, double click test flags a 0 ms gap, dead pixel test cycles colors and exits on Esc.
+
+**Findings**
+- Pro-player eDPI averages were left out: no cited source yet.
+- Sensitivity pair pages for Fortnite, Roblox and Aim Lab still need a sourced conversion method; they stay unpublished.
+
+**Decisions**
+- D-016: Pages never link to unbuilt pages. Unbuilt items appear as "Coming soon" cards driven by `catalog.ts`.
+
+**Open**
+- Same owner items as R-009.
+
+---
 
 ### R-009 · 2026-12-01 · Phase 0 complete
 
@@ -202,6 +228,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-016 | 2026-12-01 | Never link to unbuilt pages; show them as Coming soon via catalog.ts | R-010 |
 | D-015 | 2026-12-01 | Build Phase 1 automatically after Phase 0; push and record each batch | R-009 |
 | D-014 | 2026-12-01 | Own PSU tier list from cited reviews; do not copy PSU Cultists' list | R-009 |
 | D-013 | 2026-12-01 | Exact Amazon disclosure sentence site-wide | R-009 |

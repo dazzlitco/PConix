@@ -1,0 +1,37 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import RefreshRateTest from '@/tools/screen-tests/RefreshRateTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Refresh Rate Test: Check Your Monitor's Hz"
+  description="Check the refresh rate your monitor is actually running at, in Hz. Free, automatic and runs in your browser. Find out why a 144 Hz monitor might show 60 Hz."
+  h1="Refresh rate test"
+  intro="See the refresh rate your screen is really running at right now. A 144 Hz monitor that shows 60 here is set to 60 Hz somewhere, and this page explains where to fix it."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Refresh rate test' }]}
+  relatedTools={liveLinks(['/tools/dead-pixel-test/', '/tools/sens-converter/'])}
+  faq={[
+    { q: 'Why does my 144 Hz monitor show 60 Hz?', a: 'Most often the display is set to 60 Hz in your operating system, or the cable or port cannot carry the higher rate. Check the refresh rate setting first, then the cable and the port you are plugged into.' },
+    { q: 'Is the result exact?', a: 'It is a close estimate. Browsers draw a new frame in step with the display, so timing those frames shows the refresh rate. Busy computers, background tabs and power saving can make the number lower or jumpy, so run it twice.' },
+    { q: 'What if I use G-Sync, FreeSync or another variable refresh rate?', a: 'Variable refresh only changes the rate while a game is running. In a browser, the screen normally runs at its set maximum, so the test still shows your configured rate.' },
+    { q: 'I have two monitors. Which one is tested?', a: 'The one the browser window is on. Move the window to the other screen and press Measure again.' },
+  ]}
+>
+  <RefreshRateTest slot="tool" />
+
+  <h2 style="margin-top:0">How the test works</h2>
+  <p>Your browser draws the page again each time the screen refreshes. The test times the gap between those redraws for about four seconds, takes the middle value so a few slow frames do not skew it, and turns that gap into hertz:</p>
+  <div class="formula">refresh rate (Hz) = 1000 ÷ frame time (ms)</div>
+  <p>A 60 Hz screen redraws every 16.67 ms, a 144 Hz screen every 6.94 ms and a 240 Hz screen every 4.17 ms. If the result is within 3% of a standard rate, the test names it.</p>
+
+  <h2>If the number is lower than your monitor's rating</h2>
+  <ol>
+    <li><strong>Check the operating system setting.</strong> On Windows 11 go to Settings, System, Display, Advanced display, then choose a refresh rate. On a Mac go to System Settings, Displays, then the refresh rate menu.</li>
+    <li><strong>Check the cable and port.</strong> High refresh rates at high resolutions need a cable and port that support them. Use the cable that came with the monitor, and plug it into the graphics card rather than the motherboard on a desktop PC with a separate graphics card.</li>
+    <li><strong>Check battery saving on laptops.</strong> Some laptops lower the refresh rate on battery power to save energy.</li>
+    <li><strong>Run the test again</strong> with this tab in front and nothing else heavy running.</li>
+  </ol>
+
+  <h2>Why refresh rate matters</h2>
+  <p>A higher refresh rate shows more frames per second, so motion looks smoother and the newest frame reaches your eyes sooner. You only benefit when your PC can render frames that fast in games. Our <a href="/tools/sens-converter/">sensitivity converter</a> and other tools help you set up the rest of your gaming setup.</p>
+</ToolLayout>

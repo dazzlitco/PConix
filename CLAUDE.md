@@ -15,12 +15,13 @@ Static Astro site for pconix.com (free PC tools + Local AI + Mini PC & Homelab g
 - Tool math lives in `src/tools/<tool>/logic.ts` as pure functions with tests in `tests/`.
 - `SITE.noindex` in `src/lib/site.ts` stays `true` until the launch session.
 - `src/pages/demo/` is for layout review only; delete it before launch.
+- Never link to an unbuilt page. Set `live: true` in `src/lib/catalog.ts` when a page ships, and add hubs to `HUBS_LIVE`.
 
 ## Commands
-- `npm run dev` · `npm run build` (type check + build + search index) · `npm test`
+- `npm run dev` · `npm run build` (type check + build + search index) · `npm test` · `npm run check:links` (after build)
 
 ## End of every session
 1. Add a new entry at the top of `RECORD_REGISTER.md` (next R-### ID; never edit past entries) and any new D-### decisions.
 2. Rewrite `STATUS.md`.
-3. `npm run build` and `npm test` must pass.
+3. `npm run build`, `npm test` and `npm run check:links` must pass.
 4. Commit and push to GitHub (`dazzlitco/PConix`).

@@ -1,0 +1,73 @@
+---
+import { DEAD_PIXEL_COLORS } from './logic';
+---
+<div class="tool-shell dpt">
+  <div class="tool-inputs">
+    <p style="font-size:16px;line-height:1.6;color:var(--color-text-body)">Press <strong>Start full screen</strong>, then click, tap or press the arrow keys or space to change color. Press <kbd>Esc</kbd> to stop.</p>
+    <div class="swatches" role="group" aria-label="Preview a color">
+      {DEAD_PIXEL_COLORS.map((c, i) => (
+        <button type="button" class="swatch" data-i={i} style={`background:${c.hex}`} aria-label={`Show ${c.name} full screen`} title={c.name}></button>
+      ))}
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button type="button" class="btn btn-primary" data-start>Start full screen</button>
+    </div>
+  </div>
+  <div class="tool-output">
+    <span class="label">How to read it</span>
+    <span class="tip"><strong>Black dot on bright colors:</strong> likely a dead pixel (stays off).</span>
+    <span class="tip"><strong>Colored dot on black:</strong> likely a stuck pixel (stays on one color).</span>
+    <span class="tip"><strong>Dot that moves:</strong> dust or a smudge on the screen, not a pixel.</span>
+  </div>
+  <div class="stage" data-stage hidden tabindex="-1" aria-label="Full screen color test. Click or press arrow keys to change color, Escape to exit.">
+    <span class="hint" data-hint></span>
+  </div>
+</div>
+
+<script>
+  import { DEAD_PIXEL_COLORS, cycle } from './logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.dpt')) {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const hint = root.querySelector<HTMLElement>('[data-hint]')!;
+    const n = DEAD_PIXEL_COLORS.length;
+    let i = 0;
+    let hideTimer: number | undefined;
+    const paint = () => {
+      const c = DEAD_PIXEL_COLORS[i]!;
+      stage.style.background = c.hex;
+      hint.textContent = `${c.name} · ${i + 1}/${n} · click or → for next, Esc to exit`;
+      hint.style.color = ['White', 'Yellow', 'Cyan', 'Green'].includes(c.name) ? '#000' : '#fff';
+      hint.style.opacity = '1';
+      clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => (hint.style.opacity = '0'), 1500);
+    };
+    const open = async (start = 0) => {
+      i = start; stage.hidden = false; paint(); stage.focus();
+      try { await stage.requestFullscreen?.(); } catch { /* fixed overlay still covers the page */ }
+    };
+    const close = async () => {
+      stage.hidden = true;
+      if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch { /* ignore */ } }
+    };
+    root.querySelector('[data-start]')!.addEventListener('click', () => open(0));
+    root.querySelectorAll<HTMLButtonElement>('.swatch').forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.i))));
+    stage.addEventListener('click', () => { i = cycle(i, 1, n); paint(); });
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { close(); return; }
+      if (['ArrowRight', 'ArrowDown', ' ', 'Enter'].includes(e.key)) { i = cycle(i, 1, n); paint(); e.preventDefault(); }
+      if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { i = cycle(i, -1, n); paint(); e.preventDefault(); }
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !stage.hidden) stage.hidden = true; });
+  }
+</script>
+
+<style>
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+  .swatch { width: 48px; height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-strong); cursor: pointer; }
+  .tip { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--color-text-on-dark-muted); }
+  .tip strong { color: var(--color-text-on-dark); }
+  .stage { position: fixed; inset: 0; z-index: 1000; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+  .stage[hidden] { display: none; }
+  .hint { margin-bottom: 24px; font-family: var(--font-mono); font-size: 14px; transition: opacity 0.4s; }
+  kbd { font-family: var(--font-mono); font-size: 0.9em; padding: 1px 6px; border: 1px solid var(--color-border-strong); border-radius: 4px; }
+</style>

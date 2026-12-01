@@ -1,0 +1,47 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import DeadPixelTest from '@/tools/screen-tests/DeadPixelTest.astro';
+import { liveLinks } from '@/lib/catalog';
+import { DEAD_PIXEL_COLORS } from '@/tools/screen-tests/logic';
+---
+<ToolLayout
+  title="Dead Pixel Test: Free Full-Screen Monitor Check"
+  description="Check your monitor for dead and stuck pixels with full-screen solid colors. Free, runs in your browser, works on desktop, laptop and phone screens."
+  h1="Dead pixel test"
+  intro="Fill your screen with solid colors one at a time to find dead pixels (always dark) and stuck pixels (always one color). It takes about a minute."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Dead pixel test' }]}
+  relatedTools={liveLinks(['/tools/refresh-rate-test/', '/tools/double-click-test/'])}
+  faq={[
+    { q: 'What is the difference between a dead and a stuck pixel?', a: 'A dead pixel stays dark whatever the screen shows, so it is easiest to see on white or bright colors. A stuck pixel stays lit in one color, often red, green or blue, so it shows up best on black.' },
+    { q: 'Can a stuck pixel be fixed?', a: 'Sometimes. Some people run videos or tools that flash colors rapidly over the area for a while, and a stuck pixel occasionally recovers. Results vary and there is no guarantee. Do not press hard on the screen, which can cause more damage.' },
+    { q: 'Can a dead pixel be fixed?', a: 'Usually not at home. A pixel that stays dark on every color typically has a fault in the panel itself. Check your monitor or laptop maker\'s warranty and pixel policy.' },
+    { q: 'Is one dead pixel covered by warranty?', a: 'It depends on the maker. Many publish a pixel policy that says how many faulty pixels a panel can have before it qualifies for repair or replacement. Look up your exact model on the maker\'s support site.' },
+  ]}
+>
+  <DeadPixelTest slot="tool" />
+
+  <h2 style="margin-top:0">How to run the test</h2>
+  <ol>
+    <li>Clean the screen with a dry microfiber cloth first, so dust is not mistaken for a pixel fault.</li>
+    <li>Press <strong>Start full screen</strong>. The page fills your screen with one solid color.</li>
+    <li>Look across the whole screen, edges and corners included. Lean in close for small or high-resolution screens.</li>
+    <li>Click, tap, or press the right arrow or space to move to the next color. The left arrow goes back.</li>
+    <li>Press <strong>Esc</strong> when you are done.</li>
+  </ol>
+  <p>The test cycles through {DEAD_PIXEL_COLORS.length} colors: {DEAD_PIXEL_COLORS.map((c) => c.name.toLowerCase()).join(', ')}. Each one makes a different kind of fault easier to see.</p>
+
+  <h2>What you might see</h2>
+  <ul>
+    <li><strong>A black dot on white, red, green and blue:</strong> a dead pixel. It does not light up at all.</li>
+    <li><strong>A red, green or blue dot on black:</strong> a stuck pixel. One part of the pixel stays on.</li>
+    <li><strong>A dot that looks wrong on only one color:</strong> often a stuck sub-pixel. Each pixel is made of red, green and blue parts, and one part may be faulty.</li>
+    <li><strong>A dot that moves when you wipe the screen:</strong> dust or a mark, not a fault.</li>
+    <li><strong>Brighter patches near the edges on black:</strong> backlight bleed, which is a different issue from pixels.</li>
+  </ul>
+
+  <h2>When to test</h2>
+  <p>Test a new monitor, laptop or phone as soon as it arrives. Return windows are usually shorter than warranty periods, and some sellers handle pixel faults more easily inside the return window. Test a used screen before you pay for it if you can.</p>
+
+  <h2>Does the test work on any screen?</h2>
+  <p>Yes. The colors are plain full-screen fills drawn by your browser, so the test works on desktop monitors, laptops, tablets and phones. If your browser does not allow full screen, the colors still cover the browser window. Turn off night light or blue-light filters first, because they change how the colors look.</p>
+</ToolLayout>

@@ -1,6 +1,12 @@
 ---
 import Logo from './Logo.astro';
 import { FOOTER_NAV, SITE } from '@/lib/site';
+import { CATALOG, HUBS_LIVE } from '@/lib/catalog';
+
+// Only link to pages that are built.
+const isLive = (href: string) => { const item = CATALOG.find((i) => i.href === href); if (item) return item.live; const hub = href.split('/')[1]; return !['tools', 'mini-pc', 'local-ai', 'data'].includes(hub ?? '') || HUBS_LIVE.includes(hub as never); };
+const toolLinks = CATALOG.filter((i) => i.intent === 'tool' && i.live).slice(0, 4).map((i) => ({ label: i.title, href: i.href }));
+const cols = FOOTER_NAV.map((c) => ({ ...c, links: (c.title === 'Tools' ? toolLinks : c.links).filter((l) => isLive(l.href)) })).filter((c) => c.links.length);
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -10,7 +16,7 @@ const year = new Date().getFullYear();
         <Logo dark />
         <p>{SITE.tagline}</p>
       </div>
-      {FOOTER_NAV.map((col) => (
+      {cols.map((col) => (
         <nav aria-label={col.title} class="col">
           <span class="col-title">{col.title}</span>
           {col.links.map((l) => <a href={l.href}>{l.label}</a>)}

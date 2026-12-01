@@ -1,52 +1,18 @@
 ---
 import HomeLayout from '@/layouts/HomeLayout.astro';
+import CatalogCard from '@/components/CatalogCard.astro';
+import { CATALOG, HUBS_LIVE, byHub, find, live } from '@/lib/catalog';
 
-const tools = [
-  { tag: 'Gaming', title: 'Sensitivity converter', text: 'Match your aim across Valorant, CS2, Apex and Overwatch 2.', href: '/tools/sens-converter/' },
-  { tag: 'Build', title: 'Bottleneck calculator', text: 'See which part limits your frame rate, from benchmark data.', href: '/tools/bottleneck-calculator/' },
-  { tag: 'Build', title: 'FPS calculator', text: 'Estimate frame rates for a CPU, GPU, game and resolution.', href: '/tools/fps-calculator/' },
-  { tag: 'Data', title: 'PSU tier list', text: 'Power supplies ranked by tier, with every source cited.', href: '/data/psu-tier-list/' },
-  { tag: 'Homelab', title: 'RAID calculator', text: 'Usable capacity and fault tolerance for RAID and ZFS layouts.', href: '/tools/raid-calculator/' },
-  { tag: 'Local AI', title: 'LLM VRAM calculator', text: 'How much GPU memory a local model needs, and what fits it.', href: '/tools/llm-vram-calculator/' },
-];
+const tools = ['/tools/sens-converter/', '/tools/edpi-calculator/', '/tools/dead-pixel-test/', '/tools/refresh-rate-test/', '/tools/double-click-test/', '/data/psu-tier-list/'].map((h) => find(h)!);
+const popular = live(CATALOG.filter((i) => i.intent === 'tool')).slice(0, 4);
 
 const topics = [
-  {
-    title: 'Mini PC & Homelab', href: '/mini-pc/', cta: 'Open hub',
-    text: 'Small, low-power machines for media servers, home automation and virtualization.',
-    links: [
-      { label: 'Best mini PC for a home server', href: '/mini-pc/best-mini-pc-home-server/' },
-      { label: 'N100 vs N150', href: '/mini-pc/n100-vs-n150/' },
-      { label: 'Proxmox vs Unraid', href: '/mini-pc/proxmox-vs-unraid/' },
-    ],
-  },
-  {
-    title: 'Local AI', href: '/local-ai/', cta: 'Open hub',
-    text: 'Run language models on your own PC, Mac or mini PC, and choose hardware that fits.',
-    links: [
-      { label: 'Ollama vs LM Studio', href: '/local-ai/ollama-vs-lm-studio/' },
-      { label: 'How much VRAM do I need?', href: '/local-ai/how-much-vram/' },
-      { label: 'Best GPU for AI', href: '/local-ai/best-gpu-for-ai/' },
-    ],
-  },
-  {
-    title: 'Open data', href: '/data/', cta: 'Open data hub',
-    text: 'The datasets behind every tool, with sources and update dates, mirrored on GitHub.',
-    links: [
-      { label: 'PSU tier list', href: '/data/psu-tier-list/' },
-      { label: 'GPU AI specs', href: '/data/gpu-ai-specs/' },
-      { label: 'Game sensitivity values', href: '/data/game-sens-values/' },
-    ],
-  },
-];
+  { title: 'Mini PC & Homelab', hub: 'mini-pc' as const, cta: 'Open hub', text: 'Small, low-power machines for media servers, home automation and virtualization.' },
+  { title: 'Local AI', hub: 'local-ai' as const, cta: 'Open hub', text: 'Run language models on your own PC, Mac or mini PC, and choose hardware that fits.' },
+  { title: 'Open data', hub: 'data' as const, cta: 'Open data hub', text: 'The datasets behind every tool, with sources and update dates, mirrored on GitHub.' },
+].map((t) => ({ ...t, href: `/${t.hub}/`, hubLive: HUBS_LIVE.includes(t.hub), links: live(byHub(t.hub)).slice(0, 3) }));
 
-// Replaced by the newest entries from the guides collection once guides exist.
-const latest = [
-  { tag: 'Mini PC', title: 'Jellyfin vs Plex: which media server should you run?', href: '/mini-pc/jellyfin-vs-plex/' },
-  { tag: 'Local AI', title: 'Ollama vs LM Studio: which local AI app to use', href: '/local-ai/ollama-vs-lm-studio/' },
-  { tag: 'Mini PC', title: 'N100 vs N150: is the newer chip worth it?', href: '/mini-pc/n100-vs-n150/' },
-  { tag: 'Homelab', title: 'Proxmox vs Unraid for a first home server', href: '/mini-pc/proxmox-vs-unraid/' },
-];
+const latest = live(CATALOG.filter((i) => ['compare', 'learn', 'buy'].includes(i.intent))).slice(0, 4);
 ---
 <HomeLayout title="PConix: Free PC Tools Built on Cited Data" description="Free PC calculators and testers built on sourced data, plus buying guides for mini PCs, home servers and running AI on your own hardware.">
   <section class="container hero">
@@ -60,10 +26,7 @@ const latest = [
       </div>
       <div class="row" style="gap:8px;align-items:center">
         <span class="small muted">Popular:</span>
-        <a href="/tools/sens-converter/" class="pill">Sens converter</a>
-        <a href="/tools/bottleneck-calculator/" class="pill">Bottleneck calculator</a>
-        <a href="/tools/fps-calculator/" class="pill">FPS calculator</a>
-        <a href="/data/psu-tier-list/" class="pill">PSU tier list</a>
+        {popular.map((p) => <a href={p.href} class="pill">{p.title}</a>)}
       </div>
     </div>
     <div class="preview" aria-hidden="true">
@@ -81,13 +44,7 @@ const latest = [
       <a href="/tools/" style="font-size:15px;font-weight:500">All tools →</a>
     </div>
     <div class="grid-auto" style="--min:300px">
-      {tools.map((t) => (
-        <a href={t.href} class="card card-link">
-          <span class="eyebrow">{t.tag}</span>
-          <span class="card-title">{t.title}</span>
-          <span class="card-text">{t.text}</span>
-        </a>
-      ))}
+      {tools.map((t) => <CatalogCard item={t} />)}
     </div>
   </section>
 
@@ -99,24 +56,25 @@ const latest = [
           <div class="card" style="gap:14px">
             <h3 class="h3">{t.title}</h3>
             <p class="card-text">{t.text}</p>
-            {t.links.map((l) => <a href={l.href} style="font-size:15px">{l.label}</a>)}
-            <a href={t.href} style="margin-top:6px;font-size:15px;font-weight:600;color:var(--color-text)">{t.cta} →</a>
+            {t.links.length ? t.links.map((l) => <a href={l.href} style="font-size:15px">{l.title}</a>) : <span class="small muted">First guides coming soon.</span>}
+            {t.hubLive && <a href={t.href} style="margin-top:6px;font-size:15px;font-weight:600;color:var(--color-text)">{t.cta} →</a>}
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="container stack" style="gap:8px;padding-top:64px;padding-bottom:64px">
-    <h2 class="h2" style="margin-bottom:16px">Latest guides</h2>
-    {latest.map((g) => (
-      <a href={g.href} class="latest">
-        <span class="eyebrow latest-tag">{g.tag}</span>
-        <span class="latest-title">{g.title}</span>
-        <span class="small muted">Updated [DATE]</span>
-      </a>
-    ))}
-  </section>
+  {latest.length > 0 && (
+    <section class="container stack" style="gap:8px;padding-top:64px;padding-bottom:64px">
+      <h2 class="h2" style="margin-bottom:16px">Latest guides</h2>
+      {latest.map((g) => (
+        <a href={g.href} class="latest">
+          <span class="eyebrow latest-tag">{g.tag}</span>
+          <span class="latest-title">{g.title}: {g.blurb}</span>
+        </a>
+      ))}
+    </section>
+  )}
 
   <section class="section-dark">
     <div class="container stack" style="gap:32px;padding-top:64px;padding-bottom:64px">

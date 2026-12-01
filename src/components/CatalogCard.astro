@@ -1,0 +1,24 @@
+---
+/** Card for a catalog item: a link when live, a muted "coming soon" card when not. */
+import type { CatalogItem } from '@/lib/catalog';
+interface Props { item: CatalogItem }
+const { item } = Astro.props;
+---
+{item.live ? (
+  <a href={item.href} class="card card-link">
+    <span class="eyebrow">{item.tag}</span>
+    <span class="card-title">{item.title}</span>
+    <span class="card-text">{item.blurb}</span>
+  </a>
+) : (
+  <div class="card soon" aria-label={`${item.title}, coming soon`}>
+    <span class="eyebrow eyebrow-muted">{item.tag} · Coming soon</span>
+    <span class="card-title">{item.title}</span>
+    <span class="card-text">{item.blurb}</span>
+  </div>
+)}
+
+<style>
+  .soon { background: var(--color-bg); border-style: dashed; }
+  .soon .card-title { color: var(--color-text-muted); }
+</style>

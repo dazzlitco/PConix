@@ -1,6 +1,9 @@
 ---
 import Logo from './Logo.astro';
 import { MAIN_NAV } from '@/lib/site';
+import { HUBS_LIVE } from '@/lib/catalog';
+
+const nav = MAIN_NAV.filter((item) => HUBS_LIVE.some((h) => item.href === `/${h}/`));
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => path.startsWith(href);
@@ -9,7 +12,7 @@ const isActive = (href: string) => path.startsWith(href);
   <div class="container inner">
     <a href="/" class="home-link" aria-label="PConix home"><Logo /></a>
     <nav aria-label="Main" class="nav">
-      {MAIN_NAV.map((item) => (
+      {nav.map((item) => (
         <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
       ))}
     </nav>

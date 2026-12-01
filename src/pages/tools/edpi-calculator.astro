@@ -1,0 +1,47 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import EdpiCalculator from '@/tools/edpi/EdpiCalculator.astro';
+import { getGames, sourceLabel } from '@/lib/data';
+import { formatDate } from '@/lib/site';
+import { liveLinks } from '@/lib/catalog';
+import { cm360, edpi } from '@/tools/sens-converter/logic';
+
+const games = await getGames();
+const val = games.find((g) => g.id === 'valorant')!;
+const cs2 = games.find((g) => g.id === 'cs2')!;
+// Same eDPI in two games gives a different turn speed: show it with real numbers.
+const sameEdpi = 280;
+const cmVal = cm360(sameEdpi, 1, val.yaw)!;
+const cmCs2 = cm360(sameEdpi, 1, cs2.yaw)!;
+---
+<ToolLayout
+  title="eDPI Calculator: Effective Mouse Sensitivity and cm/360"
+  description="Calculate your eDPI (DPI × in-game sensitivity) and cm/360 for Valorant, CS2, Apex Legends and Overwatch 2. Free and runs in your browser."
+  h1="eDPI calculator"
+  intro="Multiply your mouse DPI by your in-game sensitivity to get your eDPI, the single number players use to compare aim settings. Pick a game to see the real mouse distance for a full turn."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'eDPI calculator' }]}
+  relatedTools={liveLinks(['/tools/sens-converter/', '/tools/double-click-test/'])}
+  faq={[
+    { q: 'What is a good eDPI?', a: 'There is no single correct number. It depends on the game, your arm or wrist aiming style and your mouse pad size. Compare eDPI only between players of the same game, and judge by how consistently you hit targets.' },
+    { q: 'Is a lower eDPI better?', a: 'Lower eDPI means more mouse movement per turn, which many players find easier to control for small aim adjustments. Higher eDPI means faster turns with less movement. Neither is better for everyone.' },
+    { q: 'Can I compare eDPI between Valorant and CS2?', a: `No. Each game turns a different amount per mouse count, so the same eDPI feels different. Compare cm/360 instead, or use the sensitivity converter.` },
+    { q: 'Does changing DPI change my eDPI?', a: 'Yes. eDPI is DPI times sensitivity, so doubling your DPI doubles your eDPI unless you halve your in-game sensitivity.' },
+  ]}
+>
+  <EdpiCalculator slot="tool" games={games.map(({ id, name, yaw }) => ({ id, name, yaw }))} />
+
+  <h2 style="margin-top:0">What eDPI means</h2>
+  <p><strong>eDPI</strong> stands for effective dots per inch. It combines the two settings that control how fast you turn: your mouse's DPI and the sensitivity in the game. Two players with different DPI can still have the same eDPI and the same turn speed in the same game.</p>
+  <div class="formula">eDPI = mouse DPI × in-game sensitivity</div>
+  <p>Example: 800 DPI × 0.4 sensitivity = an eDPI of {edpi(800, 0.4)}. So does 400 DPI × 0.8.</p>
+
+  <h2>Why eDPI only compares within one game</h2>
+  <p>Each game turns your view a different angle per mouse count. That angle is its yaw. An eDPI of {sameEdpi} takes {cmVal.toFixed(1)} cm of mouse movement for a full turn in {val.name}, but {cmCs2.toFixed(1)} cm in {cs2.name}. That is why the calculator also shows <strong>cm/360</strong>, which means the same thing in every game.</p>
+  <div class="formula">cm/360 = 360 ÷ (DPI × sensitivity × yaw) × 2.54</div>
+  <p>To carry your aim from one game to another, use the <a href="/tools/sens-converter/">sensitivity converter</a>.</p>
+
+  <h2>Game values used</h2>
+  <ul>
+    {games.map((g) => <li>{g.name}: yaw {g.yaw} (<a href={g.source} rel="nofollow">{sourceLabel(g.source)}</a>, checked {formatDate(g.checked)})</li>)}
+  </ul>
+</ToolLayout>
