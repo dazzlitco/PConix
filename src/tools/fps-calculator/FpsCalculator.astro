@@ -1,0 +1,104 @@
+---
+/** FPS calculator widget: pick a graphics card and resolution, see measured average FPS. */
+import { RESOLUTIONS, RES_LABEL, vendorOf, type GpuFps, type Resolution } from './logic';
+interface Props { list: GpuFps[]; gpu?: string; res?: Resolution }
+const { list, gpu = 'GeForce RTX 4060', res = '1080p' } = Astro.props;
+const vendors = ['NVIDIA', 'AMD', 'Intel'] as const;
+---
+<div class="tool-shell fps-calc" data-list={JSON.stringify(list)}>
+  <div class="tool-inputs">
+    <div class="field" style="flex:none">
+      <label for="fps-gpu">Graphics card</label>
+      <select id="fps-gpu" class="input select" data-input="gpu">
+        {vendors.map((v) => (
+          <optgroup label={v}>
+            {list.filter((g) => vendorOf(g.gpu) === v).sort((a, b) => a.gpu.localeCompare(b.gpu, 'en', { numeric: true })).map((g) => <option value={g.gpu} selected={g.gpu === gpu}>{g.gpu}</option>)}
+          </optgroup>
+        ))}
+      </select>
+    </div>
+    <fieldset>
+      <legend>Resolution</legend>
+      <div class="chips">
+        {RESOLUTIONS.map((r) => <button type="button" class="chip" data-res={r} aria-pressed={r === res ? 'true' : 'false'}>{RES_LABEL[r]}</button>)}
+      </div>
+    </fieldset>
+    <div class="stack" style="gap:8px">
+      <span class="field-label">Similar cards at <span data-out="res"></span></span>
+      <ul class="near" data-out="near"></ul>
+    </div>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Average FPS at <span data-out="res"></span> Ultra</span>
+    <span class="result" data-out="fps">—</span>
+    <span class="label" data-out="target"></span>
+    <div class="divider"></div>
+    <div class="bars" data-out="bars"></div>
+    <span class="label" data-out="pct"></span>
+  </div>
+</div>
+
+<script>
+  import { RESOLUTIONS, RES_LABEL, REFRESH_TARGETS, percentOfTop, refreshTarget, nearestCards, type GpuFps, type Resolution } from './logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.fps-calc')) {
+    const list: GpuFps[] = JSON.parse(root.dataset.list ?? '[]');
+    const sel = root.querySelector<HTMLSelectElement>('[data-input="gpu"]')!;
+    let res = (root.querySelector<HTMLButtonElement>('.chip[aria-pressed="true"]')?.dataset.res ?? '1080p') as Resolution;
+    const out = (k: string) => root.querySelectorAll<HTMLElement>(`[data-out="${k}"]`);
+    const text = (k: string, t: string) => out(k).forEach((el) => (el.textContent = t));
+    const render = () => {
+      const g = list.find((x) => x.gpu === sel.value);
+      root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.res === res)));
+      text('res', RES_LABEL[res]);
+      if (!g) return;
+      const fps = g.fps[res];
+      text('fps', fps.toFixed(0));
+      const t = refreshTarget(fps);
+      const next = REFRESH_TARGETS.find((x) => x > fps);
+      text('target', !t ? 'Below 60 FPS on average: lower settings or resolution' : next ? `Enough for a ${t} Hz monitor on average, short of ${next} Hz` : `Enough for a ${t} Hz monitor on average`);
+      const pct = percentOfTop(list, g.gpu, res);
+      text('pct', pct === null ? '' : `${pct.toFixed(0)}% of the fastest card tested at ${RES_LABEL[res]}`);
+      const max = Math.max(...RESOLUTIONS.map((r) => g.fps[r]));
+      out('bars').forEach((el) => {
+        el.replaceChildren(...RESOLUTIONS.map((r) => {
+          const row = document.createElement('div');
+          row.className = 'bar-row' + (r === res ? ' on' : '');
+          const lab = document.createElement('span'); lab.textContent = RES_LABEL[r];
+          const track = document.createElement('span'); track.className = 'track';
+          const fill = document.createElement('span'); fill.className = 'fill'; fill.style.width = `${(g.fps[r] / max) * 100}%`;
+          track.append(fill);
+          const val = document.createElement('span'); val.textContent = `${g.fps[r].toFixed(0)} fps`;
+          row.append(lab, track, val);
+          return row;
+        }));
+      });
+      out('near').forEach((el) => {
+        el.replaceChildren(...nearestCards(list, g.gpu, res, 4).map((n) => {
+          const li = document.createElement('li');
+          const name = document.createElement('span'); name.textContent = n.gpu;
+          const v = document.createElement('span'); v.className = 'mono'; v.textContent = `${n.fps[res].toFixed(0)} fps`;
+          li.append(name, v);
+          return li;
+        }));
+      });
+    };
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => { res = b.dataset.res as Resolution; render(); }));
+    sel.addEventListener('change', render);
+    render();
+  }
+</script>
+
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .select { font-family: var(--font-body); font-size: 16px; cursor: pointer; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .near { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .near :global(li) { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+  .near :global(.mono) { font-family: var(--font-mono); font-size: 14px; }
+  .bars { display: flex; flex-direction: column; gap: 10px; }
+  .bars :global(.bar-row) { display: grid; grid-template-columns: 48px 1fr 64px; gap: 10px; align-items: center; font-size: 14px; color: var(--color-text-on-dark-faint); }
+  .bars :global(.bar-row.on) { color: var(--color-text-on-dark); }
+  .bars :global(.track) { height: 8px; border-radius: 4px; background: var(--color-border-on-dark); overflow: hidden; }
+  .bars :global(.fill) { display: block; height: 100%; background: var(--color-text-on-dark-faint); }
+  .bars :global(.bar-row.on .fill) { background: var(--color-primary-on-dark); }
+</style>

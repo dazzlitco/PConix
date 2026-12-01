@@ -24,7 +24,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Dead pixel test', href: '/tools/dead-pixel-test/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Full-screen solid colors to spot dead and stuck pixels.', live: true },
   { title: 'Refresh rate test', href: '/tools/refresh-rate-test/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Check the refresh rate your browser is actually getting.', live: true },
   { title: 'Double click test', href: '/tools/double-click-test/', hub: 'tools', intent: 'tool', tag: 'Mouse', blurb: 'Catch a mouse that double clicks when you click once.', live: true },
-  { title: 'FPS calculator', href: '/tools/fps-calculator/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: 'Estimate frame rates for a CPU, GPU, game and resolution.', live: false },
+  { title: 'FPS calculator', href: '/tools/fps-calculator/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: 'Measured average FPS for 48 graphics cards at 1080p, 1440p and 4K.', live: true },
   { title: 'Bottleneck calculator', href: '/tools/bottleneck-calculator/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: 'See which part limits your frame rate, from benchmark data.', live: false },
   { title: 'RAID calculator', href: '/tools/raid-calculator/', hub: 'tools', intent: 'tool', tag: 'Homelab', blurb: 'Usable capacity and fault tolerance for RAID and ZFS layouts.', live: false },
   { title: 'LLM VRAM calculator', href: '/tools/llm-vram-calculator/', hub: 'tools', intent: 'tool', tag: 'Local AI', blurb: 'How much GPU memory a local model needs, and what fits it.', live: false },

@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-016)
-**Phase:** 1 · Tools, in progress. Batches 1A (first tools) and 1B (comparisons + 2 hubs) done; 1C in progress: Fortnite and PSU tier list done; benchmark dataset next.
+**Last updated:** 2026-12-01 (session R-017)
+**Phase:** 1 · Tools, nearly done. 15 of 17 Phase 1 pages live. Held: bottleneck calculator (D-020) and Roblox to Valorant (no source). Phase 2 can start.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -20,10 +20,10 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Home page | Built |
 | Trust pages | Built, no placeholders |
 | Search and 404 | Built |
-| Tools live | Sens converter, 3 pair pages, eDPI, dead pixel, refresh rate, double click |
+| Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
 | Hubs live | Tools, Mini PC & Homelab, Local AI |
-| Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; other 4 files empty |
+| Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 rows (48 GPUs, Tom's Hardware); gpus, minipcs and llm-models empty |
 | Link check | `npm run check:links`: 0 broken |
 | Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
 | Indexing | Blocked site-wide until launch (`SITE.noindex = true`) |
@@ -45,11 +45,20 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Page | Placeholder |
 | --- | --- |
 
-## Next up (Phase 1)
+## Phase 1
 
 - [x] Batch 1A: sens converter + 2 pair pages, eDPI, dead pixel, refresh rate and double click tests, Tools hub
 - [x] Batch 1B: Jellyfin vs Plex, Ollama vs LM Studio, N100 vs N150, Proxmox vs Unraid; Mini PC & Homelab and Local AI hubs
-- [ ] Batch 1C: Fortnite done (Fortnite to Valorant live); Roblox held (no source); Aimlabs answered in FAQ (D-017); benchmark dataset for FPS and bottleneck calculators; PSU tier list done (D-019)
+- [x] Batch 1C: Fortnite to Valorant; Aimlabs answered in FAQ (D-017); PSU tier list (D-019); FPS calculator and benchmark dataset (R-017)
+- [ ] Held: Roblox to Valorant (no cited yaw source)
+- [ ] Held: bottleneck calculator (D-020). Options for Anjam:
+  1. Wait for a source with per-CPU FPS limits that matches the GPU data
+  2. Ship it as a guide instead: how to check whether your CPU or GPU limits FPS (the GPU usage method), plus the cited CPU and GPU rankings, with no fake percentage
+
+## Next up (Phase 2)
+
+- RAID, LLM VRAM, PPI and power cost calculators (formulas in the brief, section 9); Can my PC run it
+- Pillar guides and the remaining data pages
 
 ## Brand
 
@@ -71,7 +80,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 | Group | Planned | Built |
 | --- | --- | --- |
-| Tools | 12 | 5 |
+| Tools | 12 | 6 |
 | Data pages (incl. PSU tier list) | 5 | 1 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
@@ -81,4 +90,4 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs | 4 | 3 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **23** |
+| **Total** | **55** | **24** |

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-017 | 2026-12-01 | FPS calculator + benchmark dataset | 48 GPUs × 3 resolutions from Tom's Hardware; bottleneck calculator held (no CPU FPS source) |
 | R-016 | 2026-12-01 | PSU tier list live | 20 PSUs from Cybenetics reports, tiers from measured results against Intel's ATX limits; CSV download |
 | R-015 | 2026-12-01 | Author bio live | Bio from Anjam's answers on the Author page and author box |
 | R-014 | 2026-12-01 | Cloudflare live + author LinkedIn | pconix.pages.dev deployed; preview kept noindex; LinkedIn on author page |
@@ -34,6 +35,35 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-017 · 2026-12-01 · FPS calculator and benchmark dataset
+
+**Done**
+- **Dataset:** `src/data/benchmarks.json`, 144 records: 48 GPUs × 1080p, 1440p and 4K.
+  - Source: Tom's Hardware GPU benchmarks hierarchy, rasterization table.
+  - Test conditions: geometric-mean FPS across 11 games at Ultra (High in some), no upscaling or frame generation, tested with a Ryzen 7 9800X3D.
+  - Five rows were re-read from the UK copy of the page and all matched.
+- **Logic:** `src/tools/fps-calculator/logic.ts` (pure functions). 7 new tests, including data-integrity checks; 37 tests in total.
+- **Page:** `/tools/fps-calculator/` (keyword "fps calculator", 12,100 / KD 19).
+  - Calculator: pick a card from a dropdown grouped by NVIDIA, AMD and Intel, pick a resolution, and see the average FPS.
+  - Results: whether that reaches a 60, 144 or 240 Hz monitor, bars for all three resolutions, the share of the fastest card, and the 4 nearest cards.
+  - Below the tool: a sources and method section, a limits section, the full results table and an FAQ.
+- Catalog: FPS calculator live.
+- Checks: build 0 errors; 37 tests pass; no broken links in 31 pages. Renders at 360px and 1280px with no overflow and no placeholders; no script errors; the dropdown and resolution buttons work.
+
+**Findings**
+- TechPowerUp blocks automated fetching (robots), so its data can't be collected this way.
+- The Tom's Hardware CPU hierarchy gives only relative percentages at 1080p, from a different 17-game suite. It has no FPS values and no CPUs older than Intel 12th gen.
+- The two Tom's Hardware pages show different "last updated" dates (US: 24 June 2026; UK: 18 November 2026). The values match, so the dataset records only our checked date.
+
+**Decisions**
+- D-020: Hold the bottleneck calculator. There is no cited source of per-CPU FPS limits that matches the GPU data, and combining the CPU percentages with GPU FPS from a different game suite would be invented data (brief section 9). Options are in STATUS.
+
+**Open**
+- Bottleneck calculator: needs a CPU FPS source, or a different page format (see STATUS).
+- Phase 1 is otherwise complete apart from the held Roblox page.
+
+---
 
 ### R-016 · 2026-12-01 · PSU tier list
 
@@ -392,6 +422,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-020 | 2026-12-01 | Hold the bottleneck calculator until a CPU FPS source matches the GPU data; no combining mismatched suites | R-017 |
 | D-019 | 2026-12-01 | PSU tier derived from Cybenetics hold-up, PWR_OK and 12V ripple vs Intel ATX v3 limits; never stored | R-016 |
 | D-018 | 2026-12-01 | Old URLs: 301 only real equivalents (4); off-niche posts return 404, no 410 function | R-013 |
 | D-017 | 2026-12-01 | No numeric Aimlabs pair page; Aimlabs converts natively, answered with a cited FAQ | R-012 |

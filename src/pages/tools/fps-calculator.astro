@@ -1,0 +1,56 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import FpsCalculator from '@/tools/fps-calculator/FpsCalculator.astro';
+import { groupByGpu, RES_LABEL, RESOLUTIONS, type BenchRow } from '@/tools/fps-calculator/logic';
+import { getCollection } from 'astro:content';
+import { liveLinks } from '@/lib/catalog';
+import { formatDate } from '@/lib/site';
+
+const entries = (await getCollection('benchmarks', ({ data }) => !data.example)).map((e) => e.data);
+const list = groupByGpu(entries as BenchRow[]);
+const meta = entries[0]!;
+const checked = new Date(Math.max(...entries.map((e) => e.checked.getTime())));
+const fps = (gpu: string, r: (typeof RESOLUTIONS)[number]) => list.find((g) => g.gpu === gpu)!.fps[r].toFixed(0);
+const at60 = (r: (typeof RESOLUTIONS)[number]) => list.filter((g) => g.fps[r] >= 60).length;
+---
+<ToolLayout
+  title="FPS Calculator: Average FPS by Graphics Card and Resolution"
+  description={`FPS calculator for ${list.length} graphics cards at 1080p, 1440p and 4K, using measured benchmark averages. See which cards hit 60, 144 or 240 FPS.`}
+  h1="FPS calculator"
+  intro="Pick a graphics card and a resolution to see its measured average FPS across a suite of modern games at Ultra settings. The numbers come from real benchmarks, not a formula."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'FPS calculator' }]}
+  relatedTools={liveLinks(['/tools/refresh-rate-test/', '/data/psu-tier-list/'])}
+  faq={[
+    { q: 'How accurate is this FPS calculator?', a: `It shows measured averages, so it is accurate for the games, settings and test PC used. Your own FPS in a given game can be well above or below the average: lighter games such as Counter-Strike 2 run much faster, demanding ones slower.` },
+    { q: 'Does my CPU change these numbers?', a: `Yes, especially at 1080p. These results were measured with an ${meta.cpu}, one of the fastest gaming processors, so the graphics card is the limit. A slower CPU can lower your FPS, most of all at 1080p and with the fastest cards.` },
+    { q: 'Why is 4K so much slower than 1080p?', a: '4K has four times as many pixels as 1080p, so the graphics card has far more work per frame. Cards with 8 GB of video memory also tend to drop further at 4K than cards with more memory.' },
+    { q: 'Does this include DLSS, FSR or frame generation?', a: 'No. All results are native resolution with no upscaling or frame generation. Turning those on will raise FPS above these numbers.' },
+  ]}
+>
+  <FpsCalculator slot="tool" list={list} />
+
+  <h2 style="margin-top:0">Where the numbers come from</h2>
+  <p>Every figure is a measured result from <a href={meta.source} rel="nofollow">Tom's Hardware's GPU benchmarks hierarchy</a>. Tom's Hardware tests each card on the same PC, with an {meta.cpu}, across 11 games at Ultra settings (High in some games), with no upscaling or frame generation. Each number is the geometric mean FPS across those games, a kind of average that stops one very fast game from skewing the result.</p>
+  <p>This calculator covers {list.length} graphics cards from NVIDIA, AMD and Intel. Data checked {formatDate(checked)}.</p>
+
+  <h2>What the results mean</h2>
+  <ul>
+    <li><strong>60 FPS</strong> is the usual target for smooth play. {at60('1080p')} of the {list.length} cards average 60 FPS or more at 1080p Ultra, {at60('1440p')} at 1440p and {at60('4k')} at 4K.</li>
+    <li><strong>144 FPS or more</strong> matters for fast shooters on a high-refresh monitor. Competitive games are usually far lighter than this suite, so they run much faster than the average shown.</li>
+    <li><strong>Below 60 FPS</strong> does not mean a game is unplayable. Lowering settings from Ultra to High or Medium, or turning on upscaling, usually adds a lot of FPS.</li>
+  </ul>
+  <p>For example, a GeForce RTX 4060 averages {fps('GeForce RTX 4060', '1080p')} FPS at 1080p but {fps('GeForce RTX 4060', '4k')} FPS at 4K. The GeForce RTX 5090 averages {fps('GeForce RTX 5090', '1080p')} FPS at 1080p and {fps('GeForce RTX 5090', '4k')} FPS at 4K.</p>
+
+  <h2>Limits of this calculator</h2>
+  <p>The results assume a fast CPU, Ultra settings and native resolution. They are averages across 11 games, not a prediction for one particular game. Your FPS will be lower with a slower processor, background apps or a graphics card running hotter than a test bench. To check whether your monitor is actually showing those frames, run the <a href="/tools/refresh-rate-test/">refresh rate test</a>.</p>
+
+  <h2>Full results table</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:520px">
+      <caption class="sr-only">Average FPS by graphics card and resolution</caption>
+      <thead><tr><th scope="col">Graphics card</th>{RESOLUTIONS.map((r) => <th scope="col" class="num">{RES_LABEL[r]}</th>)}</tr></thead>
+      <tbody>{list.map((g) => <tr><th scope="row">{g.gpu}</th>{RESOLUTIONS.map((r) => <td class="num">{g.fps[r].toFixed(1)}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  <p class="small muted">Source: <a href={meta.source} rel="nofollow">Tom's Hardware GPU benchmarks hierarchy</a>, rasterization table. Checked {formatDate(checked)}.</p>
+</ToolLayout>
