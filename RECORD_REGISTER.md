@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-018 | 2026-12-01 | Phase 2 start: RAID calculator | RAID 0/1/5/6/10 + RAIDZ1-3, cited (Dell, OpenZFS); bottleneck data-source options sent |
 | R-017 | 2026-12-01 | FPS calculator + benchmark dataset | 48 GPUs × 3 resolutions from Tom's Hardware; bottleneck calculator held (no CPU FPS source) |
 | R-016 | 2026-12-01 | PSU tier list live | 20 PSUs from Cybenetics reports, tiers from measured results against Intel's ATX limits; CSV download |
 | R-015 | 2026-12-01 | Author bio live | Bio from Anjam's answers on the Author page and author box |
@@ -35,6 +36,27 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-018 · 2026-12-01 · Phase 2 start: RAID calculator
+
+**Done**
+- Anjam: "start Phase 2".
+- `/tools/raid-calculator/` (keyword "raid calculator", 9,900 / KD 41). Covers RAID 0, 1, 5, 6 and 10, and ZFS RAIDZ1, RAIDZ2 and RAIDZ3.
+  - Input is a drive count and size, or a comma-separated list for mixed sizes.
+  - Results: usable TB and TiB, drives that can fail, efficiency, space spent on parity and space unused on larger drives, plus a table comparing every level for the same drives.
+  - Below the tool: a formula table, plain-English level notes, FAQ and sources.
+- Logic: `src/tools/raid-calculator/logic.ts` uses the brief's formulas. Minimum drives and fault tolerance come from Dell's RAID table (RAID 0/1/5/6/10) and the OpenZFS zpoolconcepts(7) manual (RAIDZ: minimum devices = parity + 1, survives P failures, holds about (N−P)×X). 7 new tests; 44 in total.
+- Checks: build 0 errors; 44 tests pass; no broken links in 32 pages. Renders at 360px and 1280px with no overflow and no placeholders, no script errors. Interaction checked: 6 × 8 TB in RAIDZ2 gives 32 TB (29.1 TiB), survives 2; 4, 4 and 8 TB in RAID 5 gives 8 TB with 4 TB unused.
+
+**Findings**
+- Wording corrected before shipping: macOS shows decimal TB, so "TiB as Windows shows it", not "most operating systems". Removed an unsourced claim that RAID 10 rebuilds quickly.
+- Bottleneck data, other leads checked: the Gamers Nexus mega charts are images only (no text FPS) and state no reuse terms.
+
+**Open**
+- Bottleneck: Anjam asked how to find a per-CPU FPS source. Options sent: ask TechPowerUp or Gamers Nexus for permission to use their data with credit (draft email offered), or Anjam copies figures by hand from one publisher's CPU and GPU reviews so both come from the same test suite.
+- Phase 2 next: power cost and PPI calculators, then the LLM VRAM calculator.
+
+---
 
 ### R-017 · 2026-12-01 · FPS calculator and benchmark dataset
 

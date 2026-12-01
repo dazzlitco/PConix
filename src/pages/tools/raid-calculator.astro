@@ -1,0 +1,62 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import RaidCalculator from '@/tools/raid-calculator/RaidCalculator.astro';
+import { calcRaid, fmtTB, fmtTiB } from '@/tools/raid-calculator/logic';
+import { liveLinks } from '@/lib/catalog';
+
+const r5 = calcRaid('raid5', [4, 4, 4, 4]);
+const mixed = calcRaid('raid5', [4, 4, 8]);
+---
+<ToolLayout
+  title="RAID Calculator: Usable Capacity for RAID and ZFS RAIDZ"
+  description="RAID calculator for RAID 0, 1, 5, 6, 10 and ZFS RAIDZ1, RAIDZ2 and RAIDZ3. See usable capacity in TB and TiB, efficiency and how many drives can fail."
+  h1="RAID calculator"
+  intro="Enter your drives and pick a RAID level to see how much space you can actually use and how many drives can fail without losing data. Covers standard RAID and ZFS RAIDZ, with every level compared side by side."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'RAID calculator' }]}
+  relatedTools={liveLinks(['/tools/power-cost-calculator/'])}
+  relatedGuides={liveLinks(['/mini-pc/proxmox-vs-unraid/', '/mini-pc/truenas-hardware/', '/mini-pc/'])}
+  faq={[
+    { q: 'Which RAID level is best for a home NAS?', a: 'For four or more drives, RAID 6 or RAIDZ2 is the safer choice because it survives two failed drives. RAID 5 or RAIDZ1 gives more space but survives only one. For two drives, a mirror (RAID 1) is the usual choice.' },
+    { q: 'Why does my array show less space than this calculator?', a: 'Two reasons. Drive makers count 1 TB as 1,000,000,000,000 bytes, while Windows counts in TiB, which is about 9% smaller: that is why the calculator shows both. File systems also reserve some space for their own use. ZFS RAIDZ in particular holds approximately, not exactly, the amount shown.' },
+    { q: 'Can I mix drive sizes?', a: `Yes, but standard RAID and RAIDZ use only as much of each drive as the smallest one. Three drives of 4, 4 and 8 TB in RAID 5 give ${fmtTB(mixed.usableTB)} of usable space, and ${fmtTB(mixed.unusedTB)} of the 8 TB drive goes unused. Unraid's array works differently and can use mixed sizes fully.` },
+    { q: 'Is RAID a backup?', a: 'No. RAID protects against a drive failing. It does not protect against deleting a file by mistake, ransomware, fire or theft, because those affect every drive at once. Keep a separate backup of anything important.' },
+  ]}
+>
+  <RaidCalculator slot="tool" />
+
+  <h2 style="margin-top:0">How RAID capacity is calculated</h2>
+  <p>Every level below treats each drive as the size of the <strong>smallest drive</strong> in the array (s), with n drives in total.</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:560px">
+      <thead><tr><th scope="col">Level</th><th scope="col">Usable space</th><th scope="col">Minimum drives</th><th scope="col">Drives that can fail</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">RAID 0</th><td>n × s</td><td class="num">2</td><td>0</td></tr>
+        <tr><th scope="row">RAID 1</th><td>s</td><td class="num">2</td><td>All but one</td></tr>
+        <tr><th scope="row">RAID 5</th><td>(n − 1) × s</td><td class="num">3</td><td>1</td></tr>
+        <tr><th scope="row">RAID 6</th><td>(n − 2) × s</td><td class="num">4</td><td>2</td></tr>
+        <tr><th scope="row">RAID 10</th><td>n × s ÷ 2</td><td class="num">4 (even)</td><td>1 per mirror pair</td></tr>
+        <tr><th scope="row">RAIDZ1</th><td>≈ (n − 1) × s</td><td class="num">2</td><td>1</td></tr>
+        <tr><th scope="row">RAIDZ2</th><td>≈ (n − 2) × s</td><td class="num">3</td><td>2</td></tr>
+        <tr><th scope="row">RAIDZ3</th><td>≈ (n − 3) × s</td><td class="num">4</td><td>3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Example: four 4 TB drives in RAID 5 give {fmtTB(r5.usableTB)} of usable space, shown as about {fmtTiB(r5.usableTB)} by Windows. One drive's worth of space holds parity, so any one drive can fail and the array rebuilds onto a replacement.</p>
+
+  <h2>The RAID levels in plain English</h2>
+  <ul>
+    <li><strong>RAID 0</strong> joins drives into one fast, large volume with no protection. One failed drive loses everything.</li>
+    <li><strong>RAID 1 (mirror)</strong> keeps a full copy on every drive. Safe and simple, but you get only one drive's worth of space.</li>
+    <li><strong>RAID 5 and RAIDZ1</strong> spend one drive's worth of space on parity and survive one failure. If a second drive fails before the rebuild finishes, the data is lost.</li>
+    <li><strong>RAID 6 and RAIDZ2</strong> spend two drives' worth and survive any two failures, which is why they are the common choice for arrays of large drives.</li>
+    <li><strong>RAIDZ3</strong> spends three drives' worth and survives three failures.</li>
+    <li><strong>RAID 10</strong> mirrors pairs of drives and joins the pairs. Only half the raw space is usable.</li>
+  </ul>
+  <p>RAIDZ is ZFS's own version of parity RAID, used by TrueNAS and available in Proxmox. The OpenZFS manual describes its capacity as approximate, because ZFS also stores its own metadata. For choosing between storage-first and virtual-machine-first systems, see <a href="/mini-pc/proxmox-vs-unraid/">Proxmox vs Unraid</a>.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.dell.com/support/kbdoc/en-us/000128635" rel="nofollow">Dell: What are the different RAID levels and their specifications</a> (minimum drives and fault tolerance for RAID 0, 1, 5, 6 and 10)</li>
+    <li><a href="https://manpages.ubuntu.com/manpages/noble/man7/zpoolconcepts.7.html" rel="nofollow">OpenZFS zpoolconcepts(7) manual</a> (RAIDZ parity, minimum devices and approximate capacity)</li>
+  </ul>
+</ToolLayout>

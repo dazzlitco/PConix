@@ -26,7 +26,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Double click test', href: '/tools/double-click-test/', hub: 'tools', intent: 'tool', tag: 'Mouse', blurb: 'Catch a mouse that double clicks when you click once.', live: true },
   { title: 'FPS calculator', href: '/tools/fps-calculator/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: 'Measured average FPS for 48 graphics cards at 1080p, 1440p and 4K.', live: true },
   { title: 'Bottleneck calculator', href: '/tools/bottleneck-calculator/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: 'See which part limits your frame rate, from benchmark data.', live: false },
-  { title: 'RAID calculator', href: '/tools/raid-calculator/', hub: 'tools', intent: 'tool', tag: 'Homelab', blurb: 'Usable capacity and fault tolerance for RAID and ZFS layouts.', live: false },
+  { title: 'RAID calculator', href: '/tools/raid-calculator/', hub: 'tools', intent: 'tool', tag: 'Homelab', blurb: 'Usable capacity and fault tolerance for RAID and ZFS layouts.', live: true },
   { title: 'LLM VRAM calculator', href: '/tools/llm-vram-calculator/', hub: 'tools', intent: 'tool', tag: 'Local AI', blurb: 'How much GPU memory a local model needs, and what fits it.', live: false },
   { title: 'Can my PC run it', href: '/tools/can-my-pc-run-it/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: "Check your PC against a game's minimum and recommended specs.", live: false },
   { title: 'PPI calculator', href: '/tools/ppi-calculator/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Pixel density for any screen size and resolution.', live: false },

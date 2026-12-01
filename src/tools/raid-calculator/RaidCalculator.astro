@@ -1,0 +1,113 @@
+---
+/** RAID / ZFS capacity calculator widget. */
+import { LEVELS } from './logic';
+---
+<div class="raid-calc stack" style="gap:20px">
+  <div class="tool-shell">
+    <div class="tool-inputs">
+      <div class="fields">
+        <div class="field">
+          <label for="raid-n">Number of drives</label>
+          <input id="raid-n" class="input" type="text" inputmode="numeric" autocomplete="off" value="4" data-input="n" />
+        </div>
+        <div class="field">
+          <label for="raid-size">Size of each drive (TB)</label>
+          <input id="raid-size" class="input" type="text" inputmode="decimal" autocomplete="off" value="4" data-input="size" />
+        </div>
+      </div>
+      <details class="mixed">
+        <summary>Drives of different sizes?</summary>
+        <div class="field" style="margin-top:12px">
+          <label for="raid-list">Drive sizes in TB, separated by commas</label>
+          <input id="raid-list" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="4, 4, 8, 8" data-input="list" />
+          <span class="small muted">When filled in, this replaces the two fields above.</span>
+        </div>
+      </details>
+      <fieldset>
+        <legend>RAID level</legend>
+        <div class="chips">
+          {LEVELS.map((l) => <button type="button" class="chip" data-level={l.id} aria-pressed={l.id === 'raid5' ? 'true' : 'false'}>{l.name}</button>)}
+        </div>
+      </fieldset>
+    </div>
+    <div class="tool-output" aria-live="polite">
+      <span class="label">Usable capacity, <span data-out="level"></span></span>
+      <span class="result" data-out="usable">—</span>
+      <span class="label" data-out="tib"></span>
+      <div class="divider"></div>
+      <div class="stack" style="gap:4px"><span class="label">Survives</span><span class="stat" data-out="tolerance">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Space efficiency</span><span class="stat" data-out="eff">—</span></div>
+      <span class="label" data-out="detail"></span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table" style="min-width:560px">
+      <caption class="sr-only">Every RAID level for these drives</caption>
+      <thead><tr><th scope="col">Level</th><th scope="col" class="num">Usable</th><th scope="col" class="num">Efficiency</th><th scope="col">Drives that can fail</th></tr></thead>
+      <tbody data-out="table"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { LEVELS, calcRaid, parseSizes, fmtTB, fmtTiB, type Level } from './logic';
+  for (const root of document.querySelectorAll<HTMLElement>('.raid-calc')) {
+    const nEl = root.querySelector<HTMLInputElement>('[data-input="n"]')!;
+    const sizeEl = root.querySelector<HTMLInputElement>('[data-input="size"]')!;
+    const listEl = root.querySelector<HTMLInputElement>('[data-input="list"]')!;
+    let level: Level = 'raid5';
+    const text = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const drives = (): number[] | null => {
+      if (listEl.value.trim()) return parseSizes(listEl.value);
+      const n = Number(nEl.value.trim()), s = Number(sizeEl.value.trim().replace(',', '.'));
+      if (!Number.isInteger(n) || n < 1 || n > 60 || !(s > 0)) return null;
+      return Array(n).fill(s);
+    };
+    const render = () => {
+      root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.level === level)));
+      const info = LEVELS.find((l) => l.id === level)!;
+      text('level', info.name);
+      const d = drives();
+      const tbody = root.querySelector('[data-out="table"]')!;
+      if (!d) {
+        text('usable', '—'); text('tib', 'Enter a whole number of drives and a size above 0'); text('tolerance', '—'); text('eff', '—'); text('detail', '');
+        tbody.replaceChildren();
+        return;
+      }
+      const r = calcRaid(level, d);
+      if (!r.ok) {
+        text('usable', '—'); text('tib', r.error ?? ''); text('tolerance', '—'); text('eff', '—'); text('detail', '');
+      } else {
+        text('usable', fmtTB(r.usableTB));
+        text('tib', `${fmtTiB(r.usableTB)}, as Windows shows it`);
+        text('tolerance', r.tolerance);
+        text('eff', `${r.efficiencyPct.toFixed(0)}% of ${fmtTB(r.rawTB)}`);
+        const parts = [];
+        if (r.redundancyTB > 0) parts.push(`${fmtTB(r.redundancyTB)} for parity or mirroring`);
+        if (r.unusedTB > 0) parts.push(`${fmtTB(r.unusedTB)} unused on larger drives`);
+        text('detail', parts.join(' · '));
+      }
+      tbody.replaceChildren(...LEVELS.map((l) => {
+        const x = calcRaid(l.id, d);
+        const tr = document.createElement('tr');
+        if (l.id === level) tr.className = 'on';
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = l.name;
+        const cells = x.ok ? [fmtTB(x.usableTB), `${x.efficiencyPct.toFixed(0)}%`, String(x.survives)] : ['—', '—', `Needs ${l.minDrives}+${l.evenOnly ? ', even' : ''}`];
+        tr.append(th, ...cells.map((c, i) => { const td = document.createElement('td'); if (i < 2) td.className = 'num'; td.textContent = c; return td; }));
+        return tr;
+      }));
+    };
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => b.addEventListener('click', () => { level = b.dataset.level as Level; render(); }));
+    [nEl, sizeEl, listEl].forEach((el) => el.addEventListener('input', render));
+    render();
+  }
+</script>
+
+<style>
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .stat { font-size: 18px; font-weight: 600; line-height: 1.4; }
+  .mixed summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--color-primary); }
+  .raid-calc :global(tr.on th), .raid-calc :global(tr.on td) { background: var(--color-primary-tint); }
+</style>

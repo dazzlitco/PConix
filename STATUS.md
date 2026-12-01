@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-017)
-**Phase:** 1 · Tools, nearly done. 15 of 17 Phase 1 pages live. Held: bottleneck calculator (D-020) and Roblox to Valorant (no source). Phase 2 can start.
+**Last updated:** 2026-12-01 (session R-018)
+**Phase:** 2 · Pillars, started. Phase 1: 15 of 17 pages live (bottleneck calculator and Roblox page held). Phase 2: RAID calculator live.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -20,7 +20,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Home page | Built |
 | Trust pages | Built, no placeholders |
 | Search and 404 | Built |
-| Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, dead pixel, refresh rate, double click |
+| Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, RAID calculator, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
 | Hubs live | Tools, Mini PC & Homelab, Local AI |
 | Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 rows (48 GPUs, Tom's Hardware); gpus, minipcs and llm-models empty |
@@ -57,7 +57,8 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 ## Next up (Phase 2)
 
-- RAID, LLM VRAM, PPI and power cost calculators (formulas in the brief, section 9); Can my PC run it
+- [x] RAID calculator (R-018)
+- [ ] Power cost, PPI and LLM VRAM calculators (formulas in the brief, section 9); Can my PC run it
 - Pillar guides and the remaining data pages
 
 ## Brand
@@ -80,7 +81,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 | Group | Planned | Built |
 | --- | --- | --- |
-| Tools | 12 | 6 |
+| Tools | 12 | 7 |
 | Data pages (incl. PSU tier list) | 5 | 1 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
@@ -90,4 +91,4 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs | 4 | 3 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **24** |
+| **Total** | **55** | **25** |
