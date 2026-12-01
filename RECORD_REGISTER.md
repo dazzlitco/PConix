@@ -1,0 +1,210 @@
+# PConix Record Register
+
+A permanent, append-only log of every working session and update on the PConix relaunch.
+Add a new entry at the top of the log after every session. Never edit or delete past entries; if something changes, add a new entry that says what changed and why.
+
+- **Project:** PConix (pconix.com) relaunch
+- **Owner:** Anjam Javed
+- **Companion file:** [STATUS.md](STATUS.md) (current state; overwritten each session)
+- **Entry IDs:** `R-###` for sessions, `D-###` for decisions
+
+---
+
+## Index
+
+| ID | Date | Session | Summary |
+| --- | --- | --- | --- |
+| R-008 | 2026-12-01 | Phase 0: project setup + layouts | Astro 7 project in the GitHub repo; 5 layouts, 17 components, home page, sens converter widget |
+| R-007 | 2026-11-28 | Niche scope review | Reviewed a Mini PC & Homelab-only micro-niche; kept the current three-part plan |
+| R-006 | 2026-11-17 | Handoff pack | Packaged the plan, templates, brief and prompts for another AI to build the site |
+| R-005 | 2026-11-04 | Project records | Created this register and STATUS.md |
+| R-004 | 2026-11-04 | Brand alignment | Restyled the 5 templates to the existing PConix brand |
+| R-003 | 2026-11-04 | Page inventory + templates | Plan extended to 55 pages; 5 page templates designed |
+| R-002 | 2026-11-04 | Demand validation + plan | Keyword clusters validated; development plan written |
+| R-001 | 2026-10-28 | Niche selection | Chose PC tools + Local AI + Mini PC/Homelab |
+
+---
+
+## Log
+
+### R-008 · 2026-12-01 · Phase 0: project setup + layouts
+
+**Done**
+- Connected the GitHub repo `dazzlitco/PConix` (was empty) and set up the project from scratch: Astro 7.4, TypeScript (strict), MDX, sitemap, Pagefind search, Vitest. Fonts self-hosted through `@fontsource` packages.
+- Added `src/styles/tokens.css` (brand tokens) and `global.css`, plus the content and data schemas in `src/content.config.ts`. Data records fail the build without a `source` URL and `checked` date. The 6 data files are empty for now.
+- Built 6 layouts (Base, Home, Hub, Tool, Guide, Data) and 17 components: Header, Footer, Logo, Breadcrumbs, JsonLd, AdSlot, AffiliateButton, DisclosureNote, AuthorBox, ProductCard, QuickPicks, CompareTable, FaqList, Toc, RelatedLinks, ToolCallout, TierBadge.
+- Built the sensitivity converter widget and the PSU tier table with filter and search. Converter math is in `src/tools/sens-converter/logic.ts` with 12 passing unit tests.
+- Home page built from the template, without the Mini PC hub title block (per the brief). Demo pages for the other 4 layouts at `/demo/`.
+- Structured data per layout: WebSite, CollectionPage, WebApplication, Article, Dataset, BreadcrumbList, FAQPage.
+- Copied the brief, plan and templates into `docs/`. Added `CLAUDE.md` (working rules), `README.md`, `.nvmrc`, `robots.txt`, `_redirects` (empty), favicon.
+- Checks: `npm run build` passes with 0 errors and 0 warnings; 6 pages built and indexed for search. All 5 page types render at 360px and 1280px with no sideways scrolling and no console errors. Converter checked: 0.35 Valorant = 1.114 CS2, 46.7 cm/360, accepts "0,5" as a decimal. Tier filter and search checked.
+
+**Findings**
+- Astro is now on version 7 and needs Node 22.23.4 or newer; pinned in `.nvmrc` and `package.json`.
+- The official Astro starter templates download from a site this workspace cannot reach, so the project was set up by hand from npm.
+
+**Decisions**
+- D-011: Whole site carries `noindex` until launch (`SITE.noindex` in `src/lib/site.ts`), so a half-built site on a preview URL cannot be indexed.
+- D-012: The GitHub repo is now the source of truth for all project files, including these records.
+
+**Open**
+- Cloudflare Pages not connected yet.
+- Demo yaw values (Valorant 0.07, CS2 0.022, Apex 0.022, OW2 0.0066) still need cited sources before the live converter ships.
+- Contact email, author bio, logo, old URL list.
+
+---
+
+### R-007 · 2026-11-28 · Niche scope review
+
+**Done**
+- Reviewed whether to narrow PConix to a single micro-niche.
+- Option considered: Mini PCs & Homelab only, with homelab tools (RAID, power cost, mini PC database) and Local AI as a sub-section. Strongest supporting data: "homelab" 6,600 / KD 26, "jellyfin vs plex" 5,400 / KD 27, many mini PC long-tails at KD 7–17.
+- Trade-off noted: dropping the gaming tools gives up the largest search volume (sens converter 33,100, bottleneck calculator 27,100, PSU tier list 12,100).
+
+**Decisions**
+- D-010: Keep the plan as it is: PC tools + Local AI + Mini PC & Homelab, 55 pages. No changes to the plan, brief, templates or prompts.
+
+**Open**
+- Same as R-006.
+
+---
+
+### R-006 · 2026-11-17 · Handoff pack
+
+**Done**
+- Confirmed the plan doc and the 5 templates were unchanged since Nov 4.
+- Exported the plan as `DEVELOPMENT_PLAN.md`, with the site map and roadmap rewritten as text.
+- Converted the 5 canvas templates to standalone HTML (`templates/home.html`, `hub.html`, `tool.html`, `guide.html`, `data.html`). The sensitivity converter and PSU tier filter now run on plain JavaScript.
+- Tested all 5 in a browser at 1280px and 390px: no errors, no sideways scrolling. Converter results checked by hand (0.35 Valorant = 1.114 CS2; 46.7 cm/360 at 800 DPI).
+- Wrote `BUILD_BRIEF.md` (technical spec), `PROMPTS.md` (kickoff, session start/end, 9 build prompts, recovery prompt) and `00_START_HERE.md` (upload list and order).
+
+**Findings**
+- Fortnite and Roblox sensitivity scales are not a simple linear yaw; their pair pages need a sourced conversion method before publishing.
+
+**Decisions**
+- D-008: The site may be built by another AI from the handoff pack. `BUILD_BRIEF.md` overrides other files where they disagree.
+- D-009: Every number in data files carries a source URL and a checked date; unsourced records are left out.
+
+**Open**
+- Hub title block in the home hero: the brief assumes it moves back to the Mini PC hub unless Anjam says otherwise.
+- GitHub repo URL, old URL list from Search Console, contact email, author bio, logo file.
+
+---
+
+### R-005 · 2026-11-04 · Project records
+
+**Done**
+- Created `RECORD_REGISTER.md` (this file) and `STATUS.md`.
+- Back-filled sessions R-001 to R-004.
+
+**Agreed process**
+- Both files are updated at the end of every session.
+- Both files go into the repository root once the GitHub repo is provided.
+
+**Waiting on**
+- GitHub repository URL from Anjam.
+
+---
+
+### R-004 · 2026-11-04 · Brand alignment
+
+**Done**
+- Reviewed the live pconix.com (still the old WordPress theme).
+- Took the brand from it: crimson `#B81B47`, black and white, Poppins headings, Source Sans Pro body, "PConix" wordmark, black footer.
+- Restyled all 5 templates to that brand. Numbers in tools and tables stay in IBM Plex Mono.
+- Kept Anjam's own canvas edit: the Hub title block now sits inside the Home hero; the Hub starts at "Start here".
+
+**Decisions**
+- D-007: Keep the new menu (Tools, Mini PC & Homelab, Local AI, Data). The old menu (gaming laptops, chairs, cooling pads) does not fit the new plan.
+
+**Open**
+- Was the Hub title block move into the Home hero intended? If not, move it back.
+- Real logo file needed to replace the text wordmark.
+
+---
+
+### R-003 · 2026-11-04 · Page inventory + templates
+
+**Done**
+- Counted planned pages: 40 keyword pages + 4 hubs + 4 data pages + home + 6 trust pages = **55**.
+- Added "Hubs, data and core pages (41–55)" to the development plan, with fresh Semrush data.
+- Designed 5 page templates on a design canvas: Home, Hub, Tool (working sensitivity converter), Buying guide, Data table (PSU tier list with working filter).
+
+**Findings**
+- "homelab" has 6,600 US searches at KD 26: target for the Mini PC hub.
+- "mini pc" (49,500, KD 74) is a long-term target only.
+- The 4 data pages have almost no search demand; they exist for links and to power tools.
+
+**Decisions**
+- D-005: Mini PC hub targets "homelab" first.
+- D-006: All 55 pages share 5 layouts.
+
+---
+
+### R-002 · 2026-11-04 · Demand validation + plan
+
+**Done**
+- Validated every cluster with Semrush US data (keyword volumes, difficulty, top-10 results).
+- Researched affiliate programs (Amazon, Minisforum, Beelink, GEEKOM, GMKtec, Newegg, RunPod).
+- Wrote the development plan doc: verdict, demand validation, site architecture, first 40 pages, tool specs, monetization, tech stack, roadmap, KPIs, sources.
+
+**Findings**
+- "psu calculator" is owned by manufacturers; "psu tier list" (12,100, KD 26) has a weak top 10.
+- "sens converter" has 33,100 searches; game-pair pages are easy programmatic wins.
+- Local AI demand is in software terms ("ollama vs lm studio" 1,900, KD 30), not hardware terms.
+- Hardware affiliate rates are 2–2.5%, so ads and affiliate income are both needed.
+
+**Decisions**
+- D-002: Drop the PSU calculator as a lead tool; build the PSU tier list.
+- D-003: Local AI pillar is software-led.
+- D-004: Stack is Astro + Cloudflare Pages, deployed from GitHub.
+
+---
+
+### R-001 · 2026-10-28 · Niche selection
+
+**Done**
+- Reviewed why the old site failed: thin "best gaming PC/laptop" content against retailers and major publishers.
+- Pulled Semrush data on about 80 candidate keywords.
+
+**Decisions**
+- D-001: Relaunch as a PC tools site (calculators, testers) with two money pillars: Local AI and Mini PC/Homelab. Move from WordPress to a static site.
+
+---
+
+## Decision log
+
+| ID | Date | Decision | Session |
+| --- | --- | --- | --- |
+| D-012 | 2026-12-01 | GitHub repo is the source of truth for all project files | R-008 |
+| D-011 | 2026-12-01 | Site-wide noindex until launch | R-008 |
+| D-010 | 2026-11-28 | Keep the three-part plan; no single micro-niche | R-007 |
+| D-009 | 2026-11-17 | Every data value has a source URL and checked date | R-006 |
+| D-008 | 2026-11-17 | Build may be handed to another AI; BUILD_BRIEF.md overrides | R-006 |
+| D-007 | 2026-11-04 | Keep the new menu; drop the old gaming-product menu | R-004 |
+| D-006 | 2026-11-04 | All pages share 5 layouts | R-003 |
+| D-005 | 2026-11-04 | Mini PC hub targets "homelab" first | R-003 |
+| D-004 | 2026-11-04 | Astro + Cloudflare Pages from GitHub | R-002 |
+| D-003 | 2026-11-04 | Local AI pillar is software-led | R-002 |
+| D-002 | 2026-11-04 | PSU tier list replaces PSU calculator | R-002 |
+| D-001 | 2026-10-28 | Tools site + Local AI + Mini PC/Homelab, static site | R-001 |
+
+---
+
+## Entry template
+
+```markdown
+### R-### · YYYY-MM-DD · Session title
+
+**Done**
+- 
+
+**Findings**
+- 
+
+**Decisions**
+- D-###: 
+
+**Open**
+- 
+```

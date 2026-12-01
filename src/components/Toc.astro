@@ -1,0 +1,9 @@
+---
+export interface TocItem { label: string; href: string }
+interface Props { items: TocItem[] }
+const { items } = Astro.props;
+---
+<nav aria-labelledby="toc-title" class="card" style="padding:22px;gap:12px">
+  <h2 id="toc-title" class="eyebrow eyebrow-muted" style="font-size:13px">On this page</h2>
+  {items.map((i) => <a href={i.href} style="font-size:15px">{i.label}</a>)}
+</nav>

@@ -1,0 +1,21 @@
+---
+/** Dark banner inside guides that sends readers to a related tool. */
+interface Props { href: string; title: string; text: string; cta: string }
+const { href, title, text, cta } = Astro.props;
+---
+<a href={href} class="callout">
+  <span class="stack" style="gap:4px">
+    <span class="eyebrow">Tool</span>
+    <span class="t">{title}</span>
+    <span class="small" style="color:var(--color-text-on-dark-muted)">{text}</span>
+  </span>
+  <span class="cta">{cta} →</span>
+</a>
+
+<style>
+  .callout { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 22px 24px; border-radius: 14px; background: var(--color-dark); color: var(--color-text-on-dark); text-decoration: none; }
+  .callout:hover { color: #fff; }
+  .callout .eyebrow { color: var(--color-primary-on-dark); }
+  .t { font-family: var(--font-heading); font-size: 18px; font-weight: 600; }
+  .cta { font-weight: 600; }
+</style>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensitivity converter</title>
+<!-- PConix layout template. Text in [BRACKETS] is placeholder content. Source: PConix Page Templates design canvas. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Poppins:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F5F6F8}
+h1,h2,h3{font-family:'Poppins',sans-serif}
+a{color:#B81B47}a:hover{color:#921539}
+</style>
+<style>
+.chip{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #DDE1E6;background:#FFFFFF;color:#111418;font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{border:2px solid #B81B47;background:#FBE8EE;font-weight:600}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 2700px; background: #F5F6F8; color: #111418; font-family: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #DDE1E6;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px;">
+<a href="home.html" style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 24px; color: #111418; text-decoration: none; display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="width: 12px; height: 28px; background: #B81B47; border-radius: 3px;"></span>PConix</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 24px; flex: 1 1 auto;">
+<a href="tool.html" aria-current="page" style="color: #B81B47; text-decoration: none; font-size: 15px; font-weight: 600;">Tools</a>
+<a href="hub.html" style="color: #111418; text-decoration: none; font-size: 15px; font-weight: 500;">Mini PC &amp; Homelab</a>
+<a href="#" style="color: #111418; text-decoration: none; font-size: 15px; font-weight: 500;">Local AI</a>
+<a href="data.html" style="color: #111418; text-decoration: none; font-size: 15px; font-weight: 500;">Data</a>
+</nav>
+<button type="button" style="min-height: 44px; padding: 0 16px; border: 1px solid #DDE1E6; border-radius: 8px; background: #FFFFFF; color: #111418; font: inherit; font-size: 14px; display: flex; align-items: center; gap: 8px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>Search</button>
+</div>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 36px 24px 24px; display: flex; flex-direction: column; gap: 14px;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #535A64; display: flex; gap: 8px;"><a href="home.html" style="color: #535A64;">Home</a><span aria-hidden="true">/</span><a href="#" style="color: #535A64;">Tools</a><span aria-hidden="true">/</span><span>Sensitivity converter</span></nav>
+<h1 style="margin: 0; font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em;">Sensitivity converter</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #535A64; max-width: 720px;">Convert your in-game sensitivity between games so your aim feels the same. Keep your mouse DPI; change only the game setting.</p>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 32px;">
+<div style="background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 16px; display: flex; flex-wrap: wrap; overflow: hidden;">
+<div style="flex: 999 1 520px; min-width: 0; padding: 32px; display: flex; flex-direction: column; gap: 24px;">
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px;">
+<legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Convert from</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" class="chip" data-role="from" data-game="valorant" aria-pressed="true">Valorant</button>
+<button type="button" class="chip" data-role="from" data-game="cs2" aria-pressed="false">Counter-Strike 2</button>
+<button type="button" class="chip" data-role="from" data-game="apex" aria-pressed="false">Apex Legends</button>
+<button type="button" class="chip" data-role="from" data-game="ow2" aria-pressed="false">Overwatch 2</button>
+</div>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px;">
+<legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Convert to</legend>
+<div style="display: flex; flex-wrap: wrap; gap: 8px;">
+<button type="button" class="chip" data-role="to" data-game="valorant" aria-pressed="false">Valorant</button>
+<button type="button" class="chip" data-role="to" data-game="cs2" aria-pressed="true">Counter-Strike 2</button>
+<button type="button" class="chip" data-role="to" data-game="apex" aria-pressed="false">Apex Legends</button>
+<button type="button" class="chip" data-role="to" data-game="ow2" aria-pressed="false">Overwatch 2</button>
+</div>
+</fieldset>
+<div style="display: flex; flex-wrap: wrap; gap: 16px;">
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px;"><label for="sens" style="font-size: 14px; font-weight: 600;">Your sensitivity</label><input id="sens" type="number" step="0.001" min="0" value="0.35" style="min-height: 48px; padding: 0 14px; border: 1px solid #B8BFC8; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: #111418; background: #FFFFFF;"></div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px;"><label for="dpi" style="font-size: 14px; font-weight: 600;">Mouse DPI</label><input id="dpi" type="number" step="50" min="0" value="800" style="min-height: 48px; padding: 0 14px; border: 1px solid #B8BFC8; border-radius: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: #111418; background: #FFFFFF;"></div>
+</div>
+</div>
+<div aria-live="polite" style="flex: 1 1 360px; min-width: 0; background: #111418; color: #F5F6F8; padding: 32px; display: flex; flex-direction: column; gap: 20px; font-family: 'IBM Plex Mono', monospace;">
+<span style="font-size: 13px; color: #9AA3AE;"><span data-out="toName">Counter-Strike 2</span> sensitivity</span>
+<span style="font-size: 56px; line-height: 1; font-weight: 600; color: #F27499;" data-out="result">1.114</span>
+<span style="font-size: 13px; color: #9AA3AE;" data-out="formula">0.350 × 0.07 ÷ 0.022</span>
+<div style="height: 1px; background: #2A3038;"></div>
+<div style="display: flex; gap: 24px; flex-wrap: wrap;">
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #9AA3AE;">cm/360</span><span style="font-size: 22px; font-weight: 600;" data-out="cm360">—</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px;"><span style="font-size: 12px; color: #9AA3AE;">eDPI in <span data-out="toName">Counter-Strike 2</span></span><span style="font-size: 22px; font-weight: 600;" data-out="edpi">—</span></div>
+</div>
+<button type="button" style="align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #535A64; background: transparent; color: #F5F6F8; font: inherit; font-size: 14px;">Copy result</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px;">
+<span style="font-size: 14px; color: #535A64;">Popular conversions:</span>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE1E6; color: #111418; text-decoration: none; font-size: 14px;">Valorant to CS2</a>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE1E6; color: #111418; text-decoration: none; font-size: 14px;">CS2 to Valorant</a>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE1E6; color: #111418; text-decoration: none; font-size: 14px;">Fortnite to Valorant</a>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE1E6; color: #111418; text-decoration: none; font-size: 14px;">Roblox to Valorant</a>
+<a href="#" style="padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DDE1E6; color: #111418; text-decoration: none; font-size: 14px;">Aim Lab converter</a>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 32px;">
+<div style="border: 1px dashed #B8BFC8; border-radius: 10px; height: 120px; display: flex; align-items: center; justify-content: center; color: #535A64; font-family: 'IBM Plex Mono', monospace; font-size: 13px;">Ad slot · below the tool, never inside it</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 16px 24px 64px; display: flex; flex-wrap: wrap; gap: 48px;">
+<article style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 18px;">
+<h2 style="margin: 0; font-size: 28px; font-weight: 700;">How the conversion works</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #2B3038;">Every game turns one mouse count into a fixed angle, called its yaw. Multiply your sensitivity by the first game's yaw, then divide by the second game's yaw. The result turns your view by the same amount for the same hand movement.</p>
+<div style="background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 10px; padding: 18px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 15px;">new sens = old sens × yaw(from) ÷ yaw(to)</div>
+<h2 style="margin: 16px 0 0; font-size: 24px; font-weight: 600;">Where the numbers come from</h2>
+<div style="overflow-x: auto; background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 12px;">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 15px;">
+<thead><tr style="text-align: left; background: #F5F6F8;"><th scope="col" style="padding: 12px 18px; font-weight: 600;">Game</th><th scope="col" style="padding: 12px 18px; font-weight: 600;">Yaw (degrees per count)</th><th scope="col" style="padding: 12px 18px; font-weight: 600;">Source</th><th scope="col" style="padding: 12px 18px; font-weight: 600;">Checked</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #DDE1E6;"><td style="padding: 14px 18px;">Valorant</td><td style="padding: 14px 18px; font-family: 'IBM Plex Mono', monospace;">0.07</td><td style="padding: 14px 18px;"><a href="#">[SOURCE]</a></td><td style="padding: 14px 18px; color: #535A64;">[DATE]</td></tr>
+<tr style="border-top: 1px solid #DDE1E6;"><td style="padding: 14px 18px;">Counter-Strike 2</td><td style="padding: 14px 18px; font-family: 'IBM Plex Mono', monospace;">0.022</td><td style="padding: 14px 18px;"><a href="#">[SOURCE]</a></td><td style="padding: 14px 18px; color: #535A64;">[DATE]</td></tr>
+<tr style="border-top: 1px solid #DDE1E6;"><td style="padding: 14px 18px;">Apex Legends</td><td style="padding: 14px 18px; font-family: 'IBM Plex Mono', monospace;">0.022</td><td style="padding: 14px 18px;"><a href="#">[SOURCE]</a></td><td style="padding: 14px 18px; color: #535A64;">[DATE]</td></tr>
+<tr style="border-top: 1px solid #DDE1E6;"><td style="padding: 14px 18px;">Overwatch 2</td><td style="padding: 14px 18px; font-family: 'IBM Plex Mono', monospace;">0.0066</td><td style="padding: 14px 18px;"><a href="#">[SOURCE]</a></td><td style="padding: 14px 18px; color: #535A64;">[DATE]</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 14px; color: #535A64;">Full dataset: <a href="#">Game sensitivity values</a> · <a href="#">GitHub</a> · <a href="#">Report a wrong value</a></p>
+<h2 style="margin: 16px 0 0; font-size: 24px; font-weight: 600;">Frequently asked questions</h2>
+<details style="background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 10px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">Does this match scoped or ADS sensitivity?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #2B3038;">No. It matches hip-fire turn speed. Scoped and ADS settings use separate multipliers in each game.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 10px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">Should I change my mouse DPI?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #2B3038;">No. Keep your DPI and change only the in-game value. DPI only matters for the cm/360 and eDPI figures.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 10px; padding: 16px 20px;"><summary style="font-size: 16px; font-weight: 600; cursor: pointer;">What is cm/360?</summary><p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #2B3038;">How far you move the mouse, in centimeters, to turn a full circle. It is the same in every game, which makes it a fair way to compare settings.</p></details>
+</article>
+<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px;">
+<div style="background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px;"><h2 style="margin: 0; font-size: 13px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em; color: #535A64;">RELATED TOOLS</h2><a href="#" style="font-size: 15px;">eDPI calculator</a><a href="#" style="font-size: 15px;">Double click test</a><a href="#" style="font-size: 15px;">Refresh rate test</a></div>
+<div style="background: #FFFFFF; border: 1px solid #DDE1E6; border-radius: 12px; padding: 22px; display: flex; flex-direction: column; gap: 12px;"><h2 style="margin: 0; font-size: 13px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em; color: #535A64;">RELATED GUIDES</h2><a href="#" style="font-size: 15px;">[Mouse or monitor buying guide]</a><a href="#" style="font-size: 15px;">[Pro settings guide]</a></div>
+<div style="border: 1px dashed #B8BFC8; border-radius: 10px; height: 250px; display: flex; align-items: center; justify-content: center; color: #535A64; font-family: 'IBM Plex Mono', monospace; font-size: 13px;">Ad slot · 300×250</div>
+</aside>
+</section>
+
+<footer style="background: #000000; color: #C9CED6;">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 32px; display: flex; flex-direction: column; gap: 40px;">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px;">
+<div style="display: flex; flex-direction: column; gap: 10px;"><span style="font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: #FFFFFF;">PConix</span><span style="font-size: 14px; line-height: 1.5;">Free PC tools built on cited data.</span></div>
+<nav aria-label="Tools" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><span style="font-weight: 600; color: #F5F6F8;">Tools</span><a href="tool.html" style="color: #C9CED6; text-decoration: none;">Sensitivity converter</a><a href="#" style="color: #C9CED6; text-decoration: none;">Bottleneck calculator</a><a href="#" style="color: #C9CED6; text-decoration: none;">FPS calculator</a><a href="data.html" style="color: #C9CED6; text-decoration: none;">PSU tier list</a></nav>
+<nav aria-label="Guides" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><span style="font-weight: 600; color: #F5F6F8;">Guides</span><a href="hub.html" style="color: #C9CED6; text-decoration: none;">Mini PC &amp; Homelab</a><a href="#" style="color: #C9CED6; text-decoration: none;">Local AI</a><a href="#" style="color: #C9CED6; text-decoration: none;">Open data</a></nav>
+<nav aria-label="Site" style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;"><span style="font-weight: 600; color: #F5F6F8;">Site</span><a href="#" style="color: #C9CED6; text-decoration: none;">About</a><a href="#" style="color: #C9CED6; text-decoration: none;">Methodology</a><a href="#" style="color: #C9CED6; text-decoration: none;">Author</a><a href="#" style="color: #C9CED6; text-decoration: none;">Affiliate disclosure</a><a href="#" style="color: #C9CED6; text-decoration: none;">Privacy</a><a href="#" style="color: #C9CED6; text-decoration: none;">Contact</a></nav>
+</div>
+<p style="margin: 0; padding-top: 24px; border-top: 1px solid #2A3038; font-size: 13px; line-height: 1.5; color: #9AA3AE;">© [YEAR] PConix · As an Amazon Associate, PConix earns from qualifying purchases.</p>
+</div>
+</footer>
+
+</div>
+<script>
+// Sensitivity converter (template logic). In production, load yaw values from src/data/games.json.
+(function () {
+  var games = {valorant:{name:'Valorant',yaw:0.07}, cs2:{name:'Counter-Strike 2',yaw:0.022}, apex:{name:'Apex Legends',yaw:0.022}, ow2:{name:'Overwatch 2',yaw:0.0066}};
+  var state = {from:'valorant', to:'cs2'};
+  var sens = document.getElementById('sens'), dpi = document.getElementById('dpi');
+  function out(k, v) { document.querySelectorAll('[data-out="' + k + '"]').forEach(function (el) { el.textContent = v; }); }
+  function render() {
+    document.querySelectorAll('.chip[data-role]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.game === state[b.dataset.role])); });
+    var f = games[state.from], t = games[state.to], s = parseFloat(sens.value), d = parseFloat(dpi.value);
+    var ok = s > 0, okD = ok && d > 0, r = ok ? s * f.yaw / t.yaw : 0;
+    out('toName', t.name);
+    out('result', ok ? r.toFixed(3) : '—');
+    out('formula', ok ? s.toFixed(3) + ' × ' + f.yaw + ' ÷ ' + t.yaw : 'Enter a sensitivity above 0');
+    out('cm360', okD ? (360 / (d * s * f.yaw) * 2.54).toFixed(1) + ' cm' : '—');
+    out('edpi', okD ? String(Math.round(d * r)) : '—');
+  }
+  document.querySelectorAll('.chip[data-role]').forEach(function (b) { b.addEventListener('click', function () { state[b.dataset.role] = b.dataset.game; render(); }); });
+  sens.addEventListener('input', render); dpi.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

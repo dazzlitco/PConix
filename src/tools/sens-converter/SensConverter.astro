@@ -1,0 +1,119 @@
+---
+/**
+ * Sensitivity converter widget. Games come from src/data/games.json (linear games only).
+ * Runs in the browser with no framework; logic lives in ./logic.ts.
+ */
+import type { GameYaw } from './logic';
+
+interface Props {
+  games: GameYaw[];
+  from?: string;
+  to?: string;
+  sens?: number;
+  dpi?: number;
+}
+const { games, sens = 0.35, dpi = 800 } = Astro.props;
+const from = Astro.props.from ?? games[0]?.id;
+const to = Astro.props.to ?? games[1]?.id ?? games[0]?.id;
+---
+<div class="tool-shell sens-converter" data-games={JSON.stringify(games)} data-from={from} data-to={to}>
+  <div class="tool-inputs">
+    <fieldset>
+      <legend>Convert from</legend>
+      <div class="chips">
+        {games.map((g) => <button type="button" class="chip" data-role="from" data-game={g.id} aria-pressed={g.id === from ? 'true' : 'false'}>{g.name}</button>)}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Convert to</legend>
+      <div class="chips">
+        {games.map((g) => <button type="button" class="chip" data-role="to" data-game={g.id} aria-pressed={g.id === to ? 'true' : 'false'}>{g.name}</button>)}
+      </div>
+    </fieldset>
+    <div class="fields">
+      <div class="field">
+        <label for="sens-input">Your sensitivity</label>
+        <input id="sens-input" class="input" type="text" inputmode="decimal" autocomplete="off" value={String(sens)} data-input="sens" />
+      </div>
+      <div class="field">
+        <label for="dpi-input">Mouse DPI</label>
+        <input id="dpi-input" class="input" type="text" inputmode="numeric" autocomplete="off" value={String(dpi)} data-input="dpi" />
+      </div>
+    </div>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label"><span data-out="toName"></span> sensitivity</span>
+    <span class="result" data-out="result">—</span>
+    <span class="label" data-out="formula"></span>
+    <div class="divider"></div>
+    <div class="stats">
+      <div class="stack" style="gap:4px"><span class="label">cm/360</span><span class="stat" data-out="cm360">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">eDPI in <span data-out="toName"></span></span><span class="stat" data-out="edpi">—</span></div>
+    </div>
+    <button type="button" class="btn btn-ghost-dark btn-sm copy" data-copy>Copy result</button>
+  </div>
+</div>
+
+<script>
+  import { cm360, convertSens, edpi, parseInput, type GameYaw } from './logic';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.sens-converter')) {
+    const games: GameYaw[] = JSON.parse(root.dataset.games ?? '[]');
+    const byId = new Map(games.map((g) => [g.id, g]));
+    const state = { from: root.dataset.from ?? '', to: root.dataset.to ?? '' };
+    const sensEl = root.querySelector<HTMLInputElement>('[data-input="sens"]')!;
+    const dpiEl = root.querySelector<HTMLInputElement>('[data-input="dpi"]')!;
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+
+    const out = (key: string, text: string) =>
+      root.querySelectorAll(`[data-out="${key}"]`).forEach((el) => (el.textContent = text));
+
+    const render = () => {
+      root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.game === state[b.dataset.role as 'from' | 'to']));
+      });
+      const f = byId.get(state.from);
+      const t = byId.get(state.to);
+      if (!f || !t) return;
+      const s = parseInput(sensEl.value);
+      const d = parseInput(dpiEl.value);
+      const r = convertSens(s, f.yaw, t.yaw);
+      const cm = cm360(d, s, f.yaw);
+      const e = r === null ? null : edpi(d, r);
+      out('toName', t.name);
+      out('result', r === null ? '—' : r.toFixed(3));
+      out('formula', r === null ? 'Enter a sensitivity above 0' : `${s} × ${f.yaw} ÷ ${t.yaw}`);
+      out('cm360', cm === null ? '—' : `${cm.toFixed(1)} cm`);
+      out('edpi', e === null ? '—' : String(Math.round(e)));
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) =>
+      b.addEventListener('click', () => {
+        state[b.dataset.role as 'from' | 'to'] = b.dataset.game ?? '';
+        render();
+      }),
+    );
+    sensEl.addEventListener('input', render);
+    dpiEl.addEventListener('input', render);
+    copyBtn.addEventListener('click', async () => {
+      const value = root.querySelector('[data-out="result"]')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(value);
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => (copyBtn.textContent = 'Copy result'), 1500);
+      } catch {
+        copyBtn.textContent = 'Select and copy the number';
+      }
+    });
+    render();
+  }
+</script>
+
+<style>
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .stats { display: flex; gap: 24px; flex-wrap: wrap; }
+  .stat { font-size: 22px; font-weight: 600; }
+  .copy { align-self: flex-start; }
+</style>

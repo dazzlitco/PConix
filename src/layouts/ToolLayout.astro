@@ -1,0 +1,67 @@
+---
+/**
+ * Tool page layout (docs/templates/tool.html).
+ * Slots: "tool" = the interactive widget; "popular" = pill links under the tool;
+ * default = the 600–1,000 word explanation; "aside" = extra sidebar boxes.
+ */
+import BaseLayout, { type SeoProps } from './BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import FaqList, { type FaqItem } from '@/components/FaqList.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { SITE, type Crumb, type NavItem } from '@/lib/site';
+
+interface Props extends SeoProps {
+  h1: string;
+  intro: string;
+  crumbs: Crumb[];
+  relatedTools?: NavItem[];
+  relatedGuides?: NavItem[];
+  faq?: FaqItem[];
+}
+const { h1, intro, crumbs, relatedTools = [], relatedGuides = [], faq = [], ...seo } = Astro.props;
+const appSchema = {
+  '@type': 'WebApplication',
+  name: h1,
+  description: seo.description,
+  url: new URL(Astro.url.pathname, SITE.url).href,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Any (runs in the browser)',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+---
+<BaseLayout {...seo}>
+  <JsonLd slot="head" data={appSchema} />
+  <section class="container" style="padding-top:36px;padding-bottom:24px">
+    <div class="stack" style="gap:14px">
+      <Breadcrumbs items={crumbs} />
+      <h1 class="h1">{h1}</h1>
+      <p class="lede" style="font-size:18px;max-width:720px">{intro}</p>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:32px">
+    <slot name="tool" />
+    {Astro.slots.has('popular') && <div class="popular"><slot name="popular" /></div>}
+  </section>
+
+  <section class="container" style="padding-bottom:32px"><AdSlot label="Ad slot · below the tool, never inside it" /></section>
+
+  <section class="container with-sidebar" style="padding-top:16px;padding-bottom:64px">
+    <article class="main prose">
+      <slot />
+      <FaqList items={faq} />
+    </article>
+    <aside class="aside">
+      {relatedTools.length > 0 && <RelatedLinks title="Related tools" links={relatedTools} />}
+      {relatedGuides.length > 0 && <RelatedLinks title="Related guides" links={relatedGuides} />}
+      <slot name="aside" />
+      <AdSlot size="rectangle" />
+    </aside>
+  </section>
+</BaseLayout>
+
+<style>
+  .popular { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 18px; }
+</style>

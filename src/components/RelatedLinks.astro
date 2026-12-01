@@ -1,0 +1,9 @@
+---
+import type { NavItem } from '@/lib/site';
+interface Props { title: string; links: NavItem[]; dark?: boolean }
+const { title, links, dark = false } = Astro.props;
+---
+<div class:list={['card', { 'card-dark': dark }]} style="padding:22px;gap:12px">
+  <h2 class:list={['eyebrow', { 'eyebrow-muted': !dark }]} style="font-size:13px">{title}</h2>
+  {links.map((l) => <a href={l.href} style="font-size:15px">{l.label}</a>)}
+</div>

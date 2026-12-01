@@ -1,0 +1,19 @@
+---
+/** Home page layout (docs/templates/home.html). Sections are written in src/pages/index.astro. */
+import BaseLayout, { type SeoProps } from './BaseLayout.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { SITE } from '@/lib/site';
+
+type Props = SeoProps;
+const schema = {
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: Astro.props.description,
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+};
+---
+<BaseLayout {...Astro.props}>
+  <JsonLd slot="head" data={schema} />
+  <slot />
+</BaseLayout>

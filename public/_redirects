@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects. Format: /from /to status
+# Old WordPress URLs (301 to closest new page, or 410 Gone) are added before launch from the Search Console export.
+# Affiliate links: /go/<product>/ -> retailer URL with tracking, status 302. Added as products are sourced.

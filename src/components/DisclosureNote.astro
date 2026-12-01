@@ -1,0 +1,14 @@
+---
+/** Goes above the first affiliate link on any page that has one. */
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+{compact ? (
+  <span class="xsmall muted">We may earn a commission from links. <a href="/affiliate-disclosure/">Disclosure</a></span>
+) : (
+  <p class="note">PConix earns a commission when you buy through links on this page, at no extra cost to you. <a href="/affiliate-disclosure/">Affiliate disclosure</a></p>
+)}
+
+<style>
+  .note { padding: 12px 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); font-size: 13px; color: var(--color-text-muted); }
+</style>

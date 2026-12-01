@@ -1,0 +1,71 @@
+---
+/** PSU tier table with a tier filter. Rows come from src/data/psus.json (never example rows on the live site). */
+import TierBadge from '@/components/TierBadge.astro';
+
+export interface TierRow { tier: 'A' | 'B' | 'C' | 'D'; model: string; wattage: string; efficiency: string; formFactor: string; sourceLabel: string; sourceHref: string }
+interface Props { rows: TierRow[] }
+const { rows } = Astro.props;
+const tiers = ['A', 'B', 'C', 'D'] as const;
+const count = (t: string) => rows.filter((r) => r.tier === t).length;
+---
+<div class="tier-table stack" style="gap:14px">
+  <div class="controls">
+    <div role="group" aria-label="Filter by tier" class="filters">
+      <button type="button" class="chip" data-tier="all" aria-pressed="true">All ({rows.length})</button>
+      {tiers.map((t) => <button type="button" class="chip" data-tier={t} aria-pressed="false">Tier {t} ({count(t)})</button>)}
+    </div>
+    <div class="search">
+      <label for="psu-search" class="sr-only">Search models</label>
+      <input id="psu-search" type="search" class="input" placeholder="Search models" data-search style="font-family:var(--font-body);font-size:15px;min-height:44px" />
+    </div>
+  </div>
+  <p aria-live="polite" class="small muted">Showing <span data-shown>{rows.length}</span> of {rows.length} models</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:820px">
+      <caption class="sr-only">Power supplies by tier</caption>
+      <thead><tr><th scope="col">Tier</th><th scope="col">Model</th><th scope="col">Wattage</th><th scope="col">Efficiency</th><th scope="col">Form factor</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-row-tier={r.tier} data-row-text={`${r.model} ${r.formFactor}`.toLowerCase()}>
+            <td><TierBadge tier={r.tier} /></td>
+            <td style="font-weight:500">{r.model}</td>
+            <td class="num">{r.wattage}</td>
+            <td>{r.efficiency}</td>
+            <td class="num">{r.formFactor}</td>
+            <td><a href={r.sourceHref} rel="nofollow">{r.sourceLabel}</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('.tier-table')) {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-tier]');
+    const rows = root.querySelectorAll<HTMLTableRowElement>('tr[data-row-tier]');
+    const search = root.querySelector<HTMLInputElement>('[data-search]')!;
+    const shown = root.querySelector('[data-shown]')!;
+    let tier = 'all';
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      let n = 0;
+      rows.forEach((r) => {
+        const ok = (tier === 'all' || r.dataset.rowTier === tier) && (!q || (r.dataset.rowText ?? '').includes(q));
+        r.hidden = !ok;
+        if (ok) n++;
+      });
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tier === tier)));
+      shown.textContent = String(n);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => { tier = b.dataset.tier ?? 'all'; apply(); }));
+    search.addEventListener('input', apply);
+  }
+</script>
+
+<style>
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filters .chip { font-size: 14px; }
+  .search { flex: 1 1 220px; }
+</style>

@@ -1,0 +1,158 @@
+---
+import HomeLayout from '@/layouts/HomeLayout.astro';
+
+const tools = [
+  { tag: 'Gaming', title: 'Sensitivity converter', text: 'Match your aim across Valorant, CS2, Apex and Overwatch 2.', href: '/tools/sens-converter/' },
+  { tag: 'Build', title: 'Bottleneck calculator', text: 'See which part limits your frame rate, from benchmark data.', href: '/tools/bottleneck-calculator/' },
+  { tag: 'Build', title: 'FPS calculator', text: 'Estimate frame rates for a CPU, GPU, game and resolution.', href: '/tools/fps-calculator/' },
+  { tag: 'Data', title: 'PSU tier list', text: 'Power supplies ranked by tier, with every source cited.', href: '/data/psu-tier-list/' },
+  { tag: 'Homelab', title: 'RAID calculator', text: 'Usable capacity and fault tolerance for RAID and ZFS layouts.', href: '/tools/raid-calculator/' },
+  { tag: 'Local AI', title: 'LLM VRAM calculator', text: 'How much GPU memory a local model needs, and what fits it.', href: '/tools/llm-vram-calculator/' },
+];
+
+const topics = [
+  {
+    title: 'Mini PC & Homelab', href: '/mini-pc/', cta: 'Open hub',
+    text: 'Small, low-power machines for media servers, home automation and virtualization.',
+    links: [
+      { label: 'Best mini PC for a home server', href: '/mini-pc/best-mini-pc-home-server/' },
+      { label: 'N100 vs N150', href: '/mini-pc/n100-vs-n150/' },
+      { label: 'Proxmox vs Unraid', href: '/mini-pc/proxmox-vs-unraid/' },
+    ],
+  },
+  {
+    title: 'Local AI', href: '/local-ai/', cta: 'Open hub',
+    text: 'Run language models on your own PC, Mac or mini PC, and choose hardware that fits.',
+    links: [
+      { label: 'Ollama vs LM Studio', href: '/local-ai/ollama-vs-lm-studio/' },
+      { label: 'How much VRAM do I need?', href: '/local-ai/how-much-vram/' },
+      { label: 'Best GPU for AI', href: '/local-ai/best-gpu-for-ai/' },
+    ],
+  },
+  {
+    title: 'Open data', href: '/data/', cta: 'Open data hub',
+    text: 'The datasets behind every tool, with sources and update dates, mirrored on GitHub.',
+    links: [
+      { label: 'PSU tier list', href: '/data/psu-tier-list/' },
+      { label: 'GPU AI specs', href: '/data/gpu-ai-specs/' },
+      { label: 'Game sensitivity values', href: '/data/game-sens-values/' },
+    ],
+  },
+];
+
+// Replaced by the newest entries from the guides collection once guides exist.
+const latest = [
+  { tag: 'Mini PC', title: 'Jellyfin vs Plex: which media server should you run?', href: '/mini-pc/jellyfin-vs-plex/' },
+  { tag: 'Local AI', title: 'Ollama vs LM Studio: which local AI app to use', href: '/local-ai/ollama-vs-lm-studio/' },
+  { tag: 'Mini PC', title: 'N100 vs N150: is the newer chip worth it?', href: '/mini-pc/n100-vs-n150/' },
+  { tag: 'Homelab', title: 'Proxmox vs Unraid for a first home server', href: '/mini-pc/proxmox-vs-unraid/' },
+];
+---
+<HomeLayout title="PConix: Free PC Tools Built on Cited Data" description="Free PC calculators and testers built on sourced data, plus buying guides for mini PCs, home servers and running AI on your own hardware.">
+  <section class="container hero">
+    <div class="hero-copy stack" style="gap:24px">
+      <p class="eyebrow" style="font-size:13px;letter-spacing:0.08em">Free PC tools · cited data</p>
+      <h1 class="h1-xl">PC tools that show their working.</h1>
+      <p class="lede" style="max-width:560px">Calculators and testers built on sourced data, plus buying guides for mini PCs, home servers and running AI on your own hardware.</p>
+      <div class="row">
+        <a href="/tools/" class="btn btn-primary">Browse all tools</a>
+        <a href="/methodology/" class="btn btn-secondary">How we source data</a>
+      </div>
+      <div class="row" style="gap:8px;align-items:center">
+        <span class="small muted">Popular:</span>
+        <a href="/tools/sens-converter/" class="pill">Sens converter</a>
+        <a href="/tools/bottleneck-calculator/" class="pill">Bottleneck calculator</a>
+        <a href="/tools/fps-calculator/" class="pill">FPS calculator</a>
+        <a href="/data/psu-tier-list/" class="pill">PSU tier list</a>
+      </div>
+    </div>
+    <div class="preview" aria-hidden="true">
+      <div class="pv-top"><span>sens-converter</span><span>live preview</span></div>
+      <div class="stack" style="gap:6px"><span class="pv-label">Valorant</span><span class="pv-from">0.350</span></div>
+      <div class="pv-rule"></div>
+      <div class="stack" style="gap:6px"><span class="pv-label">Counter-Strike 2</span><span class="pv-to">1.114</span></div>
+      <div class="pv-label">0.350 × 0.07 ÷ 0.022 = 1.114</div>
+    </div>
+  </section>
+
+  <section class="container stack" style="gap:24px;padding-top:24px;padding-bottom:64px">
+    <div class="head-row">
+      <h2 class="h2">Popular tools</h2>
+      <a href="/tools/" style="font-size:15px;font-weight:500">All tools →</a>
+    </div>
+    <div class="grid-auto" style="--min:300px">
+      {tools.map((t) => (
+        <a href={t.href} class="card card-link">
+          <span class="eyebrow">{t.tag}</span>
+          <span class="card-title">{t.title}</span>
+          <span class="card-text">{t.text}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-white">
+    <div class="container stack" style="gap:24px;padding-top:64px;padding-bottom:64px">
+      <h2 class="h2">Guides by topic</h2>
+      <div class="grid-auto" style="--min:300px">
+        {topics.map((t) => (
+          <div class="card" style="gap:14px">
+            <h3 class="h3">{t.title}</h3>
+            <p class="card-text">{t.text}</p>
+            {t.links.map((l) => <a href={l.href} style="font-size:15px">{l.label}</a>)}
+            <a href={t.href} style="margin-top:6px;font-size:15px;font-weight:600;color:var(--color-text)">{t.cta} →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container stack" style="gap:8px;padding-top:64px;padding-bottom:64px">
+    <h2 class="h2" style="margin-bottom:16px">Latest guides</h2>
+    {latest.map((g) => (
+      <a href={g.href} class="latest">
+        <span class="eyebrow latest-tag">{g.tag}</span>
+        <span class="latest-title">{g.title}</span>
+        <span class="small muted">Updated [DATE]</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="section-dark">
+    <div class="container stack" style="gap:32px;padding-top:64px;padding-bottom:64px">
+      <h2 class="h2">Every number has a source</h2>
+      <div class="grid-auto" style="--min:260px;gap:32px">
+        {[
+          ['01', 'Cited datasets', 'Each tool names where its data comes from, with a link you can check.'],
+          ['02', 'Dated updates', 'Data pages show when they were last checked and what changed.'],
+          ['03', 'Open data', 'Our datasets are published on GitHub for anyone to check or reuse.'],
+        ].map(([n, t, d]) => (
+          <div class="stack" style="gap:8px">
+            <span class="mono" style="font-size:13px;color:var(--color-primary-on-dark)">{n}</span>
+            <span style="font-size:19px;font-weight:600;font-family:var(--font-heading)">{t}</span>
+            <span style="font-size:15px;line-height:1.55;color:var(--color-text-on-dark-muted)">{d}</span>
+          </div>
+        ))}
+      </div>
+      <a href="/methodology/" class="btn btn-ghost-dark" style="align-self:flex-start">Read our methodology</a>
+    </div>
+  </section>
+</HomeLayout>
+
+<style>
+  .hero { padding-top: 72px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .hero-copy { flex: 999 1 520px; min-width: 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .preview { flex: 1 1 340px; min-width: 0; background: var(--color-dark); color: var(--color-text-on-dark); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px; font-family: var(--font-mono); }
+  .pv-top { display: flex; justify-content: space-between; font-size: 13px; color: var(--color-text-on-dark-faint); }
+  .pv-label { font-size: 13px; color: var(--color-text-on-dark-faint); }
+  .pv-from { font-size: 32px; font-weight: 600; }
+  .pv-to { font-size: 44px; font-weight: 600; color: var(--color-primary-on-dark); }
+  .pv-rule { height: 1px; background: var(--color-border-on-dark); }
+  .head-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .latest { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--color-border); color: var(--color-text); text-decoration: none; }
+  .latest:hover .latest-title { color: var(--color-primary); }
+  .latest-tag { width: 140px; }
+  .latest-title { flex: 1 1 300px; font-size: 18px; font-weight: 500; }
+  @media (max-width: 600px) { .hero { padding-top: 40px; } }
+</style>

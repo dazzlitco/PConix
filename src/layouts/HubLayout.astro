@@ -1,0 +1,53 @@
+---
+/**
+ * Hub (pillar) layout (docs/templates/hub.html).
+ * Slots, in page order: "start" (Start here path), "picks" (Top picks table),
+ * "grid" (everything in the hub), default (the 800–1,500 word overview), "related" (link to another hub).
+ */
+import BaseLayout, { type SeoProps } from './BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { SITE, formatDate } from '@/lib/site';
+
+interface Props extends SeoProps {
+  h1: string;
+  lede: string;
+  label: string;
+  updated?: Date;
+  methodLink?: { label: string; href: string };
+}
+const { h1, lede, label, updated, methodLink = { label: 'How we pick hardware', href: '/methodology/' }, ...seo } = Astro.props;
+const schema = {
+  '@type': 'CollectionPage',
+  name: h1,
+  description: seo.description,
+  url: new URL(Astro.url.pathname, SITE.url).href,
+};
+---
+<BaseLayout {...seo}>
+  <JsonLd slot="head" data={schema} />
+  <section class="section-white" style="border-top:0">
+    <div class="container stack" style="gap:18px;padding-top:40px;padding-bottom:48px">
+      <Breadcrumbs items={[{ label }]} />
+      <h1 class="h1" style="max-width:820px">{h1}</h1>
+      <p class="lede">{lede}</p>
+      <p class="small muted">
+        By <a href={SITE.author.url} style="color:var(--color-text);font-weight:500">{SITE.author.name}</a>
+        {updated && <> · Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></>}
+        · <a href={methodLink.href}>{methodLink.label}</a>
+      </p>
+    </div>
+  </section>
+
+  {Astro.slots.has('start') && <section class="container stack" style="gap:20px;padding-top:48px;padding-bottom:24px"><slot name="start" /></section>}
+  {Astro.slots.has('picks') && <section class="container stack" style="gap:16px;padding-top:32px;padding-bottom:32px"><slot name="picks" /></section>}
+  <section class="container" style="padding-top:8px;padding-bottom:32px"><AdSlot label="Ad slot · responsive · between sections" /></section>
+  {Astro.slots.has('grid') && <section class="container stack" style="gap:20px;padding-top:16px;padding-bottom:48px"><slot name="grid" /></section>}
+
+  <section class="section-white">
+    <div class="container-narrow prose" style="padding-top:56px;padding-bottom:56px"><slot /></div>
+  </section>
+
+  {Astro.slots.has('related') && <section class="container" style="padding-top:48px;padding-bottom:64px"><slot name="related" /></section>}
+</BaseLayout>

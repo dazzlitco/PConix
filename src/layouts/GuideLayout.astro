@@ -1,0 +1,86 @@
+---
+/**
+ * Guide, comparison, buying guide and review layout (docs/templates/guide.html).
+ * Also used for trust pages with showAuthorMeta=false and no picks.
+ * Slots: "picks" = QuickPicks block; default = article body; "aside" = extra sidebar boxes.
+ */
+import BaseLayout, { type SeoProps } from './BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import AuthorBox from '@/components/AuthorBox.astro';
+import DisclosureNote from '@/components/DisclosureNote.astro';
+import Toc, { type TocItem } from '@/components/Toc.astro';
+import RelatedLinks from '@/components/RelatedLinks.astro';
+import FaqList, { type FaqItem } from '@/components/FaqList.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { SITE, formatDate, type Crumb, type NavItem } from '@/lib/site';
+
+interface Props extends SeoProps {
+  h1: string;
+  lede: string;
+  crumbs: Crumb[];
+  published?: Date;
+  updated?: Date;
+  hasAffiliateLinks?: boolean;
+  showAuthorMeta?: boolean;
+  toc?: TocItem[];
+  related?: NavItem[];
+  faq?: FaqItem[];
+}
+const {
+  h1, lede, crumbs, published, updated, hasAffiliateLinks = false, showAuthorMeta = true,
+  toc = [], related = [], faq = [], ...seo
+} = Astro.props;
+
+const articleSchema = showAuthorMeta ? {
+  '@type': 'Article',
+  headline: h1,
+  description: seo.description,
+  author: { '@type': 'Person', name: SITE.author.name, url: new URL(SITE.author.url, SITE.url).href },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  ...(published ? { datePublished: published.toISOString() } : {}),
+  ...(updated ? { dateModified: updated.toISOString() } : {}),
+  mainEntityOfPage: new URL(Astro.url.pathname, SITE.url).href,
+} : null;
+---
+<BaseLayout {...seo} ogType={showAuthorMeta ? 'article' : 'website'}>
+  {articleSchema && <JsonLd slot="head" data={articleSchema} />}
+  <section class="container" style="padding-top:36px;padding-bottom:8px">
+    <div class="stack" style="gap:16px">
+      <Breadcrumbs items={crumbs} />
+      <h1 class="h1" style="max-width:860px">{h1}</h1>
+      <p class="lede" style="font-size:18px">{lede}</p>
+      {showAuthorMeta && (
+        <div class="meta small muted">
+          <span class="by"><span class="dot" aria-hidden="true"></span>By <a href={SITE.author.url} class="author-link">{SITE.author.name}</a></span>
+          {updated && <span>Updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time></span>}
+          <a href="/methodology/">How we choose</a>
+        </div>
+      )}
+      {hasAffiliateLinks && <DisclosureNote />}
+    </div>
+  </section>
+
+  {Astro.slots.has('picks') && <section class="container" style="padding-top:24px"><slot name="picks" /></section>}
+
+  <div class="container with-sidebar" style="padding-top:40px;padding-bottom:64px">
+    <article class="main prose">
+      <slot />
+      <FaqList items={faq} id="faq" title="Questions" />
+      {showAuthorMeta && <AuthorBox />}
+    </article>
+    <aside class="aside">
+      {toc.length > 0 && <Toc items={toc} />}
+      {related.length > 0 && <RelatedLinks title="Related" links={related} />}
+      <slot name="aside" />
+      <AdSlot size="rectangle" />
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .by { display: flex; align-items: center; gap: 10px; }
+  .dot { width: 32px; height: 32px; border-radius: 50%; background: var(--color-border); }
+  .author-link { color: var(--color-text); font-weight: 500; }
+</style>

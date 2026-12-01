@@ -1,0 +1,19 @@
+---
+import { SITE } from '@/lib/site';
+interface Props { bio?: string }
+const { bio = '[Short author bio: experience with PCs and home servers.]' } = Astro.props;
+---
+<section class="author card" aria-label="About the author">
+  <span class="avatar" aria-hidden="true"></span>
+  <div class="stack" style="gap:6px;flex:1 1 300px">
+    <span class="name">{SITE.author.name}</span>
+    <span class="card-text">{bio}</span>
+    <a href={SITE.author.url} class="small">More from the author</a>
+  </div>
+</section>
+
+<style>
+  .author { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; }
+  .avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--color-border); flex: none; }
+  .name { font-family: var(--font-heading); font-size: 17px; font-weight: 600; }
+</style>

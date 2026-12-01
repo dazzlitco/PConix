@@ -1,0 +1,87 @@
+---
+import HubLayout from '@/layouts/HubLayout.astro';
+import CompareTable from '@/components/CompareTable.astro';
+import DisclosureNote from '@/components/DisclosureNote.astro';
+
+const start = [
+  { step: 1, title: 'Homelab ideas for beginners', text: 'Decide what the server will do first.', href: '/mini-pc/homelab-ideas/' },
+  { step: 2, title: 'Proxmox vs Unraid', text: 'Pick the software that runs everything.', href: '/mini-pc/proxmox-vs-unraid/' },
+  { step: 3, title: 'N100 vs N150', text: 'Choose a low-power chip.', href: '/mini-pc/n100-vs-n150/' },
+  { step: 4, title: 'Best mini PC for a home server', text: 'Buy the machine.', href: '/demo/guide/' },
+];
+const groups = [
+  { title: 'Learn', links: ['Homelab ideas', 'Proxmox hardware requirements', 'TrueNAS hardware guide'] },
+  { title: 'Compare', links: ['N100 vs N150', 'Jellyfin vs Plex', 'Proxmox vs Unraid'] },
+  { title: 'Buy', links: ['Best mini PC for a home server', 'Mini PC for Plex', 'Best mini PC for Home Assistant', 'Mini PC for emulation', 'Minisforum MS-01 review'] },
+];
+const picks = ['Plex or Jellyfin', 'Home Assistant', 'Proxmox, several VMs', 'Lowest budget'].map((use) => [use, '[MODEL]', '[CPU]', '[PRICE]']);
+---
+<HubLayout
+  title="Mini PCs and Homelab Hardware (Layout Demo)"
+  description="Layout demo for the hub template."
+  noindex
+  h1="Mini PCs and homelab hardware"
+  lede="A homelab is a small server you run at home for media, backups, home automation or learning. This hub covers the hardware to run one quietly and cheaply."
+  label="Mini PC & Homelab"
+>
+  <Fragment slot="start">
+    <h2 class="h2" style="font-size:28px">Start here</h2>
+    <ol class="grid-auto" style="--min:250px;list-style:none;margin:0;padding:0">
+      {start.map((s) => (
+        <li class="card" style="padding:22px;gap:8px">
+          <span class="eyebrow" style="font-size:13px">Step {s.step}</span>
+          <a href={s.href} style="font-size:17px;font-weight:600;color:var(--color-text);text-decoration:none">{s.title}</a>
+          <span class="small muted">{s.text}</span>
+        </li>
+      ))}
+    </ol>
+  </Fragment>
+
+  <Fragment slot="picks">
+    <div class="stack" style="gap:6px">
+      <h2 class="h2" style="font-size:28px">Top picks by use</h2>
+      <DisclosureNote compact />
+    </div>
+    <CompareTable
+      caption="Top mini PC picks by use"
+      columns={[{ label: 'Use' }, { label: 'Pick' }, { label: 'CPU', numeric: true }, { label: 'Price', numeric: true }]}
+      rows={picks}
+      note="Prices checked [DATE]. Picks are reviewed monthly."
+      minWidth={560}
+    />
+  </Fragment>
+
+  <Fragment slot="grid">
+    <h2 class="h2" style="font-size:28px">Everything in this hub</h2>
+    <div class="grid-auto" style="--min:250px">
+      {groups.map((g) => (
+        <div class="card" style="padding:22px;gap:12px">
+          <h3 class="eyebrow eyebrow-muted" style="font-size:13px">{g.title}</h3>
+          {g.links.map((l) => <a href="#" style="font-size:15px">{l}</a>)}
+        </div>
+      ))}
+      <div class="card card-dark" style="padding:22px;gap:12px">
+        <h3 class="eyebrow" style="font-size:13px">Tools</h3>
+        <a href="/tools/raid-calculator/" style="font-size:15px">RAID calculator</a>
+        <a href="/tools/power-cost-calculator/" style="font-size:15px">Power cost calculator</a>
+        <a href="/data/mini-pc-database/" style="font-size:15px">Mini PC database</a>
+      </div>
+    </div>
+  </Fragment>
+
+  <h2>What is a homelab?</h2>
+  <p>[Overview, 800–1,500 words. Answers the hub keyword "homelab": what people run on one, what it costs to run each year, and how to pick hardware. Each section links to the guide that goes deeper.]</p>
+  <h3>Why mini PCs suit a first homelab</h3>
+  <p>[Section text. Ends with a link to the power cost calculator.]</p>
+  <h3>How much power does a home server use?</h3>
+  <p>[Section text with cited idle-power figures and a link to the mini PC database.]</p>
+
+  <div slot="related" class="related">
+    <div class="stack" style="gap:6px"><span class="small muted">Related hub</span><span class="h3">Run AI models on a mini PC</span></div>
+    <a href="/local-ai/" class="btn btn-secondary">Open Local AI hub →</a>
+  </div>
+</HubLayout>
+
+<style>
+  .related { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+</style>

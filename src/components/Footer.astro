@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { FOOTER_NAV, SITE } from '@/lib/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <div class="cols">
+      <div class="brand">
+        <Logo dark />
+        <p>{SITE.tagline}</p>
+      </div>
+      {FOOTER_NAV.map((col) => (
+        <nav aria-label={col.title} class="col">
+          <span class="col-title">{col.title}</span>
+          {col.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      ))}
+    </div>
+    <p class="legal">© {year} PConix · {SITE.amazonDisclosure}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-footer); color: var(--color-text-on-dark-muted); }
+  .inner { padding-top: 56px; padding-bottom: 32px; display: flex; flex-direction: column; gap: 40px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 32px; }
+  .brand { display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; }
+  .col { display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+  .col-title { font-weight: 600; color: var(--color-text-on-dark); }
+  .col a { color: var(--color-text-on-dark-muted); text-decoration: none; padding: 2px 0; }
+  .col a:hover { color: #fff; text-decoration: underline; }
+  .legal { padding-top: 24px; border-top: 1px solid var(--color-border-on-dark); font-size: 13px; line-height: 1.5; color: var(--color-text-on-dark-faint); }
+</style>

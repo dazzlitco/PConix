@@ -1,0 +1,24 @@
+---
+import JsonLd from './JsonLd.astro';
+import { SITE, type Crumb } from '@/lib/site';
+
+interface Props { items: Crumb[] }
+const items: Crumb[] = [{ label: 'Home', href: '/' }, ...Astro.props.items];
+const schema = {
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, SITE.url).href } : {}),
+  })),
+};
+---
+<nav aria-label="Breadcrumb" class="breadcrumbs">
+  <ol>
+    {items.map((c, i) => (
+      <li>{c.href && i < items.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<JsonLd data={schema} />

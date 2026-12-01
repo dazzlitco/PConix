@@ -1,0 +1,70 @@
+---
+/**
+ * Data table layout (docs/templates/data.html).
+ * Slots: "legend" (tier/key explanation), "table" (filters + table), default (method article).
+ */
+import BaseLayout, { type SeoProps } from './BaseLayout.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import AdSlot from '@/components/AdSlot.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { SITE, formatDate } from '@/lib/site';
+
+interface Props extends SeoProps {
+  h1: string;
+  intro: string;
+  datasetName: string;
+  recordCount: number;
+  sourceCount: number;
+  checked?: Date;
+  csvHref?: string;
+  githubHref?: string;
+}
+const { h1, intro, datasetName, recordCount, sourceCount, checked, csvHref, githubHref, ...seo } = Astro.props;
+const schema = {
+  '@type': 'Dataset',
+  name: datasetName,
+  description: seo.description,
+  url: new URL(Astro.url.pathname, SITE.url).href,
+  creator: { '@type': 'Organization', name: SITE.name },
+  ...(checked ? { dateModified: checked.toISOString() } : {}),
+  ...(csvHref ? { distribution: [{ '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: new URL(csvHref, SITE.url).href }] } : {}),
+};
+---
+<BaseLayout {...seo}>
+  <JsonLd slot="head" data={schema} />
+  <section class="container head" style="padding-top:36px;padding-bottom:24px">
+    <div class="stack" style="gap:14px;flex:999 1 560px;min-width:0">
+      <Breadcrumbs items={[{ label: 'Data', href: '/data/' }, { label: h1 }]} />
+      <h1 class="h1">{h1}</h1>
+      <p class="lede" style="font-size:18px;max-width:680px">{intro}</p>
+      <p class="mono xsmall muted">
+        {recordCount} models · {sourceCount} sources{checked && <> · last checked <time datetime={checked.toISOString()}>{formatDate(checked)}</time></>} · <a href="#changelog">changelog</a>
+      </p>
+    </div>
+    <div class="downloads">
+      {csvHref && <a href={csvHref} class="btn btn-secondary btn-sm">Download CSV</a>}
+      {githubHref && <a href={githubHref} class="btn btn-secondary btn-sm">View on GitHub</a>}
+    </div>
+  </section>
+
+  {Astro.slots.has('legend') && <section class="container" style="padding-bottom:16px"><slot name="legend" /></section>}
+  <section class="container stack" style="gap:14px;padding-top:16px;padding-bottom:24px"><slot name="table" /></section>
+  <section class="container" style="padding-top:8px;padding-bottom:32px"><AdSlot label="Ad slot · below the table" /></section>
+
+  <section class="container with-sidebar" style="padding-top:16px;padding-bottom:64px">
+    <article class="main prose"><slot /></article>
+    <aside class="aside">
+      <div class="card card-dark" style="padding:24px;gap:12px">
+        <h2 class="eyebrow" style="font-size:13px">Use this data</h2>
+        <p class="small" style="color:var(--color-text-on-dark-muted)">Free to reuse with a link back to this page.</p>
+        {csvHref && <a href={csvHref}>CSV download</a>}
+        {githubHref && <a href={githubHref}>GitHub repository</a>}
+      </div>
+    </aside>
+  </section>
+</BaseLayout>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

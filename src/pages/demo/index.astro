@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+const demos = [
+  { href: '/', label: 'Home', template: 'home.html' },
+  { href: '/demo/hub/', label: 'Hub (Mini PC & Homelab)', template: 'hub.html' },
+  { href: '/demo/tool/', label: 'Tool (Sensitivity converter)', template: 'tool.html' },
+  { href: '/demo/guide/', label: 'Buying guide', template: 'guide.html' },
+  { href: '/demo/data/', label: 'Data table (PSU tier list)', template: 'data.html' },
+];
+---
+<BaseLayout title="Layout demos" description="Review pages for the five PConix layouts." noindex>
+  <section class="container stack" style="gap:16px;padding-top:40px;padding-bottom:64px">
+    <h1 class="h1">Layout demos</h1>
+    <p class="lede">Review pages for the five layouts, filled with placeholder content from docs/templates/. Not linked from the site and not in the sitemap. Delete this folder before launch.</p>
+    <ul class="stack" style="gap:8px;padding-left:20px;font-size:17px">
+      {demos.map((d) => <li><a href={d.href}>{d.label}</a> <span class="muted small">· matches docs/templates/{d.template}</span></li>)}
+    </ul>
+  </section>
+</BaseLayout>

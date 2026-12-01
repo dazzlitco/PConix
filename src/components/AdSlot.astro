@@ -1,0 +1,12 @@
+---
+/**
+ * Reserved ad space. Height is fixed so the page never shifts when an ad loads.
+ * Empty until AdSense is approved (docs/BUILD_BRIEF.md section 11). Never place inside a tool.
+ */
+interface Props { size?: 'banner' | 'rectangle'; label?: string }
+const { size = 'banner', label } = Astro.props;
+const height = size === 'rectangle' ? 250 : 120;
+---
+<div class="ad-slot" style={`min-height:${height}px`} data-ad-size={size} data-pagefind-ignore>
+  <span>{label ?? (size === 'rectangle' ? 'Ad slot · 300×250' : 'Ad slot · responsive')}</span>
+</div>

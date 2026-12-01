@@ -1,0 +1,14 @@
+---
+/** Text wordmark until the owner supplies a logo file. */
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+---
+<span class:list={['logo', { 'logo-dark': dark }]}>
+  <span class="bar" aria-hidden="true"></span>PConix
+</span>
+
+<style>
+  .logo { font-family: var(--font-heading); font-weight: 700; font-size: 24px; color: var(--color-text); display: inline-flex; align-items: center; gap: 10px; }
+  .bar { width: 12px; height: 28px; background: var(--color-primary); border-radius: 3px; }
+  .logo-dark { color: #fff; font-size: 22px; }
+</style>

@@ -1,0 +1,30 @@
+---
+import AffiliateButton from './AffiliateButton.astro';
+
+export interface Pick { label: string; name: string; specs: string; price: string; product: string }
+interface Props { picks: Pick[]; title?: string }
+const { picks, title = 'Quick picks' } = Astro.props;
+---
+<section class="quick" aria-labelledby="quick-picks">
+  <h2 id="quick-picks" class="head">{title.toUpperCase()}</h2>
+  <div class="grid">
+    {picks.map((p) => (
+      <div class="cell">
+        <span class="eyebrow">{p.label}</span>
+        <span class="name">{p.name}</span>
+        <span class="small muted">{p.specs}</span>
+        <span class="mono price">{p.price}</span>
+        <AffiliateButton product={p.product} />
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .quick { background: var(--color-surface); border: 2px solid var(--color-dark); border-radius: 14px; overflow: hidden; }
+  .head { padding: 16px 24px; background: var(--color-dark); color: var(--color-text-on-dark); font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.06em; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .cell { padding: 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; border-right: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); }
+  .name { font-family: var(--font-heading); font-size: 20px; font-weight: 600; }
+  .price { font-size: 18px; font-weight: 600; }
+</style>

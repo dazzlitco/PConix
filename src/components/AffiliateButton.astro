@@ -1,0 +1,7 @@
+---
+/** Affiliate link. Always points at a /go/<product>/ redirect defined in public/_redirects. */
+interface Props { product: string; variant?: 'primary' | 'secondary'; size?: 'md' | 'sm' }
+const { product, variant = 'primary', size = 'sm' } = Astro.props;
+const href = `/go/${product}/`;
+---
+<a href={href} rel="sponsored nofollow" class:list={['btn', `btn-${variant}`, { 'btn-sm': size === 'sm' }]}><slot>Check price</slot></a>
