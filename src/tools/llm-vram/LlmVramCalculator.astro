@@ -1,0 +1,113 @@
+---
+/** LLM VRAM calculator widget. */
+import { QUANTS, KV_TYPES, VRAM_PRESETS } from './logic';
+export interface ModelOpt { id: string; name: string; paramsB: number; contextK: number; layers: number; kvHeads: number; headDim: number }
+interface Props { models: ModelOpt[]; model?: string }
+const { models, model = 'qwen3-8b' } = Astro.props;
+---
+<div class="vram-calc stack" style="gap:20px" data-models={JSON.stringify(models)}>
+  <div class="tool-shell">
+    <div class="tool-inputs">
+      <div class="fields">
+        <div class="field" style="flex:2 1 240px">
+          <label for="vram-model">Model</label>
+          <select id="vram-model" class="input select" data-input="model">
+            {models.map((m) => <option value={m.id} selected={m.id === model}>{m.name}</option>)}
+          </select>
+        </div>
+        <div class="field" style="flex:1 1 150px">
+          <label for="vram-ctx">Context (tokens)</label>
+          <input id="vram-ctx" class="input" type="text" inputmode="numeric" autocomplete="off" value="8192" data-input="ctx" />
+        </div>
+      </div>
+      <fieldset>
+        <legend>Quantization (GGUF)</legend>
+        <div class="chips" data-group="quant">
+          {QUANTS.map((q) => <button type="button" class="chip" data-v={q.id} aria-pressed={q.id === 'Q4_K_M' ? 'true' : 'false'}>{q.id}</button>)}
+        </div>
+      </fieldset>
+      <div class="fields">
+        <fieldset style="flex:1 1 180px">
+          <legend>KV cache type</legend>
+          <div class="chips" data-group="kv">
+            {KV_TYPES.map((k, i) => <button type="button" class="chip" data-v={k.id} aria-pressed={i === 0 ? 'true' : 'false'}>{k.id}</button>)}
+          </div>
+        </fieldset>
+        <fieldset style="flex:2 1 260px">
+          <legend>Your GPU memory (GB)</legend>
+          <div class="chips" data-group="vram">
+            {VRAM_PRESETS.map((v) => <button type="button" class="chip" data-v={v} aria-pressed={v === 12 ? 'true' : 'false'}>{v}</button>)}
+          </div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="tool-output" aria-live="polite">
+      <span class="label">Estimated memory needed</span>
+      <span class="result" data-out="total">—</span>
+      <span class="label" data-out="fit"></span>
+      <div class="divider"></div>
+      <div class="stack" style="gap:4px"><span class="label">Model weights</span><span class="stat" data-out="weights">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">KV cache for <span data-out="ctxlabel"></span></span><span class="stat" data-out="kv">—</span></div>
+      <span class="label">Plus runtime buffers, not included. Leave some memory free.</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table" style="min-width:520px">
+      <caption class="sr-only">Memory needed by quantization for this model and context</caption>
+      <thead><tr><th scope="col">Quantization</th><th scope="col" class="num">Weights</th><th scope="col" class="num">Total with KV cache</th><th scope="col">Fits <span data-out="vramlabel"></span>?</th></tr></thead>
+      <tbody data-out="table"></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  import { QUANTS, estimateVram, headroomGB, type QuantId, type KvId } from './logic';
+  import type { ModelOpt } from './LlmVramCalculator.astro';
+  for (const root of document.querySelectorAll<HTMLElement>('.vram-calc')) {
+    const models: ModelOpt[] = JSON.parse(root.dataset.models ?? '[]');
+    const sel = root.querySelector<HTMLSelectElement>('[data-input="model"]')!;
+    const ctxEl = root.querySelector<HTMLInputElement>('[data-input="ctx"]')!;
+    const state: Record<string, string> = { quant: 'Q4_K_M', kv: 'F16', vram: '12' };
+    const text = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const gb = (n: number) => `${n.toFixed(1)} GB`;
+    const render = () => {
+      for (const [g, v] of Object.entries(state)) root.querySelectorAll<HTMLButtonElement>(`[data-group="${g}"] .chip`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+      const m = models.find((x) => x.id === sel.value)!;
+      const ctx = Math.round(Number(ctxEl.value.trim().replace(/[,\s]/g, '')));
+      const vram = Number(state.vram);
+      text('vramlabel', `${vram} GB`);
+      const maxCtx = m.contextK * 1024;
+      const tbody = root.querySelector('[data-out="table"]')!;
+      const e = estimateVram(m, state.quant as QuantId, ctx, state.kv as KvId);
+      if (!e || !Number.isFinite(ctx)) { text('total', '—'); text('fit', 'Enter a context length above 0'); text('weights', '—'); text('kv', '—'); tbody.replaceChildren(); return; }
+      text('ctxlabel', `${ctx.toLocaleString('en-US')} tokens`);
+      text('total', gb(e.totalGB));
+      const h = headroomGB(e, vram);
+      const over = ctx > maxCtx ? ` · ${m.name} supports up to ${m.contextK}K tokens` : '';
+      text('fit', (h >= 0 ? `Fits in ${vram} GB with ${gb(h)} to spare` : `Needs ${gb(-h)} more than ${vram} GB`) + over);
+      text('weights', gb(e.weightsGB));
+      text('kv', gb(e.kvGB));
+      tbody.replaceChildren(...QUANTS.map((q) => {
+        const x = estimateVram(m, q.id, ctx, state.kv as KvId)!;
+        const tr = document.createElement('tr');
+        if (q.id === state.quant) tr.className = 'on';
+        const th = document.createElement('th'); th.scope = 'row'; th.textContent = `${q.id} (${q.bpw.toFixed(2)} bits)`;
+        const fits = headroomGB(x, vram) >= 0;
+        tr.append(th, ...[gb(x.weightsGB), gb(x.totalGB), fits ? 'Yes' : 'No'].map((c, i) => { const td = document.createElement('td'); if (i < 2) td.className = 'num'; td.textContent = c; return td; }));
+        return tr;
+      }));
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-group] .chip').forEach((b) => b.addEventListener('click', () => { state[(b.closest('[data-group]') as HTMLElement).dataset.group!] = b.dataset.v!; render(); }));
+    sel.addEventListener('change', render); ctxEl.addEventListener('input', render);
+    render();
+  }
+</script>
+
+<style>
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .select { font-family: var(--font-body); font-size: 16px; cursor: pointer; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .stat { font-size: 18px; font-weight: 600; }
+  .vram-calc :global(tr.on th), .vram-calc :global(tr.on td) { background: var(--color-primary-tint); }
+</style>

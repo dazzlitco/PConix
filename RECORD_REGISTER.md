@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-020 | 2026-12-01 | LLM VRAM calculator | 8 models from Hugging Face configs; weights + KV cache estimate from cited formulas |
 | R-019 | 2026-12-01 | PPI + electricity cost calculators | Two formula tools live; viewing distance cited (AAO EyeWiki) |
 | R-018 | 2026-12-01 | Phase 2 start: RAID calculator | RAID 0/1/5/6/10 + RAIDZ1-3, cited (Dell, OpenZFS); bottleneck data-source options sent |
 | R-017 | 2026-12-01 | FPS calculator + benchmark dataset | 48 GPUs × 3 resolutions from Tom's Hardware; bottleneck calculator held (no CPU FPS source) |
@@ -37,6 +38,39 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-020 · 2026-12-01 · LLM VRAM calculator
+
+**Done**
+- `/tools/llm-vram-calculator/`.
+  - Inputs: model, context length, GGUF quantization (Q3_K_M to F16), KV cache type (F16 or Q8_0) and GPU memory (8 to 48 GB).
+  - Results: estimated total, weights, KV cache, a fits or short-by verdict, and a table of every quantization for the chosen settings.
+  - Below the tool: the method, a "Not included" section, a model table with links to each config.json, FAQ and sources.
+- Data: `src/data/llm-models.json`, 8 models:
+  - Qwen3 4B, 8B, 14B and 32B
+  - Llama 3.1 8B and Llama 3.3 70B
+  - Phi-4
+  - Mistral Small 3.1 24B
+- Each model records:
+  - parameters, context and license from its Hugging Face card
+  - layers, KV heads and head size from its config.json (Phi-4 head size = hidden 5120 ÷ 40 heads)
+- Schema: llmModels gained `layers`, `kvHeads`, `headDim`, `configSource` and an optional `contextNote`.
+- Logic: `src/tools/llm-vram/logic.ts`.
+  - Weights = params × bits per weight ÷ 8. Bits per weight are llama.cpp's measured values on Llama 3.1 8B, from the quantize README.
+  - KV cache = 2 × layers × KV heads × head size × bytes per value × tokens (Raschka, "KV cache calculations").
+  - Runtime buffers are not included; the page says so.
+- Tests: 6 new; 56 in total. They include the cited Qwen3 8B example: 147,456 bytes per token, and about 4.5 GiB at 32,768 tokens.
+- Checks: build 0 errors; 56 tests pass; no broken links in 35 pages. Renders at 360px and 1280px with no overflow and no placeholders, no script errors. Llama 3.3 70B at Q4_K_M with 32K context = 53.6 GB (42.8 weights + 10.7 KV), verified by hand.
+
+**Findings**
+- Gemma 3 and gpt-oss were left out: they use sliding-window attention on some layers, so the simple KV formula would overstate their cache.
+- Meta's own Llama repos are gated, so their config.json values come from the unsloth mirrors. The model card links go to Meta's pages.
+- Llama 3.3 70B: the Hugging Face page shows no parameter count, so "70B" comes from the official model name.
+
+**Open**
+- Phase 2 next: Can my PC run it (needs sourced game requirements), the data pages (game sensitivity values, LLM model sizes, GPU AI specs, mini PC database) and the pillar guides.
+
+---
 
 ### R-019 · 2026-12-01 · PPI and electricity cost calculators
 

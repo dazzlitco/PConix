@@ -149,7 +149,14 @@ const llmModels = defineCollection({
     name: z.string(),
     paramsB: z.number().positive(),
     contextK: z.number().positive(),
+    /** Extra context note from the model card, e.g. a longer window with YaRN. */
+    contextNote: z.string().optional(),
     license: z.string(),
+    /** From config.json: num_hidden_layers, num_key_value_heads, head_dim (or hidden_size ÷ num_attention_heads). */
+    layers: z.number().int().positive(),
+    kvHeads: z.number().int().positive(),
+    headDim: z.number().int().positive(),
+    configSource: z.url(),
     ...sourced,
   }),
 });

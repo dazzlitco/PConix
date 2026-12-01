@@ -1,0 +1,69 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import LlmVramCalculator from '@/tools/llm-vram/LlmVramCalculator.astro';
+import { QUANTS, estimateVram, kvBytesPerToken } from '@/tools/llm-vram/logic';
+import { getCollection } from 'astro:content';
+import { liveLinks } from '@/lib/catalog';
+import { formatDate } from '@/lib/site';
+
+const models = (await getCollection('llmModels', ({ data }) => !data.example)).map((e) => e.data).sort((a, b) => a.paramsB - b.paramsB);
+const checked = new Date(Math.max(...models.map((m) => m.checked.getTime())));
+const q8b = models.find((m) => m.id === 'qwen3-8b')!;
+const ex = estimateVram(q8b, 'Q4_K_M', 8192, 'F16')!;
+const ctxRows = [4096, 8192, 32768];
+---
+<ToolLayout
+  title="LLM VRAM Calculator: How Much GPU Memory a Local Model Needs"
+  description="LLM VRAM calculator for local AI: estimate the GPU memory a model needs for its weights and KV cache at each GGUF quantization and context length."
+  h1="LLM VRAM calculator"
+  intro="Pick an open model, a quantization and a context length to estimate how much GPU memory it needs to run locally, and whether it fits your graphics card. The estimate adds the model's weights and its KV cache, using each model's published architecture."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'LLM VRAM calculator' }]}
+  relatedTools={liveLinks(['/tools/fps-calculator/'])}
+  relatedGuides={liveLinks(['/local-ai/ollama-vs-lm-studio/', '/local-ai/how-much-vram/', '/local-ai/'])}
+  faq={[
+    { q: 'How much VRAM do I need to run a local LLM?', a: `It depends on the model size, the quantization and the context length. For example, ${q8b.name} at Q4_K_M with an 8,192-token context needs about ${ex.totalGB.toFixed(1)} GB for its weights and KV cache, before runtime buffers.` },
+    { q: 'What is quantization?', a: 'Quantization stores a model\'s weights with fewer bits each, so the model takes less memory. Q4_K_M uses about 4.9 bits per weight instead of 16, at some cost to output quality. Q8_0 is close to the original quality at about half the size of 16-bit.' },
+    { q: 'What is the KV cache?', a: 'While a model reads your prompt and writes its answer, it stores keys and values for every token so it does not have to recompute them. That store is the KV cache. It grows with the context length, so a long context can need several gigabytes on its own.' },
+    { q: 'What if the model does not fit in my GPU memory?', a: 'Apps such as Ollama and LM Studio can split a model between GPU memory and system RAM, but the part in system RAM runs much more slowly. Try a smaller quantization, a shorter context, a Q8_0 KV cache, or a smaller model.' },
+    { q: 'Why is the real memory use a bit higher?', a: 'Apps also need working buffers, and your operating system and other programs use some GPU memory. The bits per weight also vary slightly between models. Treat the result as an estimate and leave some memory free.' },
+  ]}
+>
+  <LlmVramCalculator slot="tool" models={models.map(({ id, name, paramsB, contextK, layers, kvHeads, headDim }) => ({ id, name, paramsB, contextK, layers, kvHeads, headDim }))} />
+
+  <h2 style="margin-top:0">How the estimate works</h2>
+  <p>The calculator adds two parts.</p>
+  <div class="formula">weights (GB) = parameters (billions) × bits per weight ÷ 8</div>
+  <div class="formula">KV cache (bytes) = 2 × layers × KV heads × head size × bytes per value × context tokens</div>
+  <p>The bits per weight for each GGUF quantization are the values the llama.cpp project measured on Llama 3.1 8B. The layers, KV heads and head size come from each model's own <code>config.json</code> file. A 16-bit KV cache uses 2 bytes per value. Q8_0 uses about 1.06.</p>
+  <p>Example: {q8b.name} has {q8b.layers} layers, {q8b.kvHeads} KV heads and a head size of {q8b.headDim}, so its 16-bit KV cache takes {kvBytesPerToken(q8b, 2).toLocaleString('en-US')} bytes per token. At Q4_K_M with 8,192 tokens of context, that is {ex.weightsGB.toFixed(1)} GB of weights plus {ex.kvGB.toFixed(1)} GB of KV cache: about {ex.totalGB.toFixed(1)} GB in total.</p>
+
+  <h2>Not included</h2>
+  <p>The estimate leaves out the working buffers that apps such as Ollama, LM Studio and llama.cpp allocate, and any GPU memory already used by your desktop and other programs. Those vary by app, settings and graphics card, so leave some memory free rather than filling your card to the last gigabyte. Models with vision encoders also need extra memory when you send them images.</p>
+
+  <h2>Models in the calculator</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:720px">
+      <thead><tr><th scope="col">Model</th><th scope="col" class="num">Parameters</th><th scope="col" class="num">Max context</th><th scope="col" class="num">Layers / KV heads / head size</th>{ctxRows.map((c) => <th scope="col" class="num">Q4_K_M at {c / 1024}K</th>)}<th scope="col">License</th></tr></thead>
+      <tbody>
+        {models.map((m) => (
+          <tr>
+            <th scope="row"><a href={m.source} rel="nofollow">{m.name}</a></th>
+            <td class="num">{m.paramsB}B</td>
+            <td class="num">{m.contextK}K{m.contextNote && <span class="xsmall muted" style="display:block">{m.contextNote}</span>}</td>
+            <td class="num"><a href={m.configSource} rel="nofollow">{m.layers} / {m.kvHeads} / {m.headDim}</a></td>
+            {ctxRows.map((c) => <td class="num">{estimateVram(m, 'Q4_K_M', c, 'F16')!.totalGB.toFixed(1)} GB</td>)}
+            <td>{m.license}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">Parameters, context and license from each model's Hugging Face page; architecture from its config.json (linked). Checked {formatDate(checked)}. Quantizations available: {QUANTS.map((q) => q.id).join(', ')}.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://docs.rs/crate/llama-cpp-sys-4/0.4.4/source/llama.cpp/tools/quantize/README.md" rel="nofollow">llama.cpp quantize README</a> (bits per weight for each GGUF type, measured on Llama 3.1 8B)</li>
+    <li><a href="https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations/" rel="nofollow">Sebastian Raschka: KV cache calculations</a> (KV cache formula and the Qwen3 8B example)</li>
+    <li>Each model's Hugging Face page and config.json, linked in the table above.</li>
+  </ul>
+</ToolLayout>
