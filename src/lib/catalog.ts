@@ -53,8 +53,8 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Minisforum MS-01 review', href: '/mini-pc/reviews/minisforum-ms-01/', hub: 'mini-pc', intent: 'buy', tag: 'Review', blurb: 'The homelab favorite, examined.', live: false },
   // Local AI
   { title: 'Ollama vs LM Studio', href: '/local-ai/ollama-vs-lm-studio/', hub: 'local-ai', intent: 'compare', tag: 'Local AI', blurb: 'Which local AI app should you use?', live: true },
-  { title: 'Install a local LLM on Windows', href: '/local-ai/install-local-llm-windows/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Run a language model on your own PC.', live: false },
-  { title: 'How much VRAM do I need?', href: '/local-ai/how-much-vram/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'GPU memory for local AI models, explained.', live: false },
+  { title: 'Install a local LLM on Windows', href: '/local-ai/install-local-llm-windows/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Run a language model on your own PC.', live: true },
+  { title: 'How much VRAM do I need?', href: '/local-ai/how-much-vram/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'GPU memory for local AI models, explained.', live: true },
   { title: 'Best local LLMs', href: '/local-ai/best-local-llm/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Open models worth running at home.', live: false },
   { title: 'Best local LLM for coding', href: '/local-ai/best-local-llm-coding/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Coding models you can run yourself.', live: false },
   { title: 'Best open-source LLMs to run locally', href: '/local-ai/best-open-source-llms/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'The open models people actually run.', live: false },

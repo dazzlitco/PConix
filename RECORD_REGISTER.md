@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-022 | 2026-12-01 | 2 Local AI guides | How much VRAM; Install a local LLM on Windows |
 | R-021 | 2026-12-01 | Data hub + 2 data pages | /data/ hub live; game sens values and LLM model sizes pages with CSV |
 | R-020 | 2026-12-01 | LLM VRAM calculator | 8 models from Hugging Face configs; weights + KV cache estimate from cited formulas |
 | R-019 | 2026-12-01 | PPI + electricity cost calculators | Two formula tools live; viewing distance cited (AAO EyeWiki) |
@@ -39,6 +40,24 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-022 · 2026-12-01 · Local AI guides: VRAM and Windows install
+
+**Done**
+- Anjam: "Continue building Phase 2. Do not stop till it is completed."
+- `/local-ai/how-much-vram/` (keyword "how much vram do i need", 390 / KD 20).
+  - Estimates table for 8 models at Q4_K_M, Q8_0 and 16-bit with 8K context, and Q4_K_M with 32K context, computed with the calculator's logic.
+  - A bits-per-weight table, the KV cache formula with the Qwen3 8B example, and guidance by card size.
+- `/local-ai/install-local-llm-windows/` (keyword "install local llm on windows", 1,300 / KD 36).
+  - Requirements from the Ollama and LM Studio docs; LM Studio and Ollama step by step.
+  - The `OLLAMA_MODELS` storage setting, a model-fit table and slowdown fixes.
+- Both are cited. Ollama's library page confirms `qwen3:8b` is the same 5.2 GB file as `qwen3:8b-q4_K_M`.
+- Checks: build 0 errors; no broken links in 40 pages. Both guides and the Local AI hub render at 360px and 1280px with no overflow and no placeholders.
+
+**Findings**
+- Removed an unsourced comparison with consumer GPU memory sizes from the 70B FAQ. That will come back once gpus.json is sourced.
+
+---
 
 ### R-021 · 2026-12-01 · Data hub and two data pages
 

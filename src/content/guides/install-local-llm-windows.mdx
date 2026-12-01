@@ -1,0 +1,76 @@
+---
+title: "How to Install a Local LLM on Windows (Ollama or LM Studio)"
+description: "Install a local LLM on Windows step by step with Ollama or LM Studio: requirements, downloading a model, choosing a size that fits and where models are stored."
+h1: "How to install a local LLM on Windows"
+lede: "The easiest way to run a language model on a Windows PC is a free app: LM Studio if you want a point-and-click window, or Ollama if you want a background service and a command line. Both take a few minutes to set up."
+keyword: install local llm on windows
+hub: local-ai
+type: guide
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/local-ai/ollama-vs-lm-studio/", "/local-ai/how-much-vram/", "/tools/llm-vram-calculator/"]
+faq:
+  - q: "Do I need a graphics card to run a local LLM on Windows?"
+    a: "No, but it helps a lot. Both apps can run small models on the processor alone, just more slowly. With a supported graphics card, the model runs much faster as long as it fits in the card's memory."
+  - q: "Do I need administrator rights to install Ollama?"
+    a: "No. Ollama's documentation says its Windows installer does not require Administrator and installs into your home folder by default."
+  - q: "How much disk space do I need?"
+    a: "Ollama itself needs at least 4 GB. Each model needs its own space on top: about 5 GB for an 8B model at Q4_K_M, and much more for larger models."
+  - q: "Is it private?"
+    a: "The model runs on your computer, so your prompts are processed locally. The apps still connect to the internet to download models and updates."
+sources:
+  - title: "Ollama docs: Windows"
+    url: "https://docs.ollama.com/windows"
+  - title: "Ollama library: qwen3 tags"
+    url: "https://ollama.com/library/qwen3/tags"
+  - title: "LM Studio docs: Get started"
+    url: "https://lmstudio.ai/docs/app/basics"
+  - title: "LM Studio docs: System requirements"
+    url: "https://lmstudio.ai/docs/app/system-requirements"
+---
+
+## Before you start
+
+- **Windows version:** Ollama supports Windows 10 22H2 or newer, Home or Pro.
+- **Graphics drivers:** Ollama asks for NVIDIA driver 551.61 or newer on NVIDIA cards. AMD cards use AMD's ROCm or Vulkan-capable drivers.
+- **LM Studio on Windows** needs a processor with AVX2 on x64 PCs. LM Studio recommends 16 GB of RAM and at least 4 GB of dedicated graphics memory.
+- **Disk space:** at least 4 GB for Ollama itself, plus several gigabytes for each model.
+
+Not sure which app to pick? See [Ollama vs LM Studio](/local-ai/ollama-vs-lm-studio/).
+
+## Option 1: LM Studio (point and click)
+
+1. **Download and install** LM Studio from its website.
+2. **Find a model.** Open the **Discover** tab, then pick one of the suggested models or search by name, for example "Qwen3" or "Llama".
+3. **Download it.** Choose a version that fits your memory. Q4_K_M versions are a good starting point.
+4. **Load it.** Go to the **Chat** tab, open the model loader and select the model you downloaded.
+5. **Chat.** Type a message once the model has loaded.
+
+## Option 2: Ollama (background service and command line)
+
+1. **Download and run** the Ollama installer for Windows. It installs into your home folder and does not need administrator rights.
+2. **Ollama runs in the background**, with an icon in the system tray.
+3. **Open a terminal** (Command Prompt or PowerShell). The `ollama` command is now available.
+4. **Download and run a model** with one command, for example `ollama run qwen3:8b`. The first run downloads the model: 5.2 GB for this one, which is the Q4_K_M version.
+5. **Chat in the terminal**, or use Ollama's desktop app on Windows.
+
+To store models on another drive, set the user environment variable `OLLAMA_MODELS` to the folder you want, then quit Ollama from the tray and start it again. By default, models are stored in the `.ollama` folder in your home directory.
+
+## Pick a model that fits
+
+The model must fit in your graphics card's memory to run quickly. As a rough guide with an 8,192-token context at Q4_K_M:
+
+| Your graphics memory | Model size that fits |
+| --- | --- |
+| 8 GB | Up to about 8B (for example Qwen3 8B, about 6.2 GB) |
+| 12 GB | 8B with room to spare, or 14B at a short context (about 10.4 GB) |
+| 16 GB | 14B with a longer context |
+| 24 GB | Up to about 32B (about 22.2 GB) |
+
+These figures come from our [LLM VRAM calculator](/tools/llm-vram-calculator/), which adds the model weights and the memory for its context. Read [how much VRAM you need](/local-ai/how-much-vram/) for the full explanation.
+
+## If it is slow
+
+- **Check the model fits.** If it does not fit in graphics memory, part of it runs from system RAM, which is much slower. Try a smaller model or a smaller quantization.
+- **Shorten the context.** A long context needs extra memory for the KV cache.
+- **Update your graphics driver** to the version the app asks for.
