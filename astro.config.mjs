@@ -11,7 +11,7 @@ export default defineConfig({
     mdx(),
     sitemap({
       // Layout demo pages are for review only and never go in the sitemap.
-      filter: (page) => !page.includes('/demo/'),
+      filter: (page) => !page.includes('/demo/') && !page.includes('/search/'),
     }),
   ],
 });

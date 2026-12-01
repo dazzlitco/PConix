@@ -1,0 +1,33 @@
+---
+/** Trust pages from src/content/pages/ (About, Methodology, Author, Affiliate disclosure, Privacy, Contact). */
+import { getCollection, render } from 'astro:content';
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import { SITE } from '@/lib/site';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages', ({ data }) => !data.draft);
+  return pages.map((entry) => ({ params: { path: entry.data.path }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const toc = headings.filter((h) => h.depth === 2).map((h) => ({ label: h.text, href: `#${h.slug}` }));
+---
+<GuideLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  lede={d.lede}
+  crumbs={[{ label: d.h1 }]}
+  showAuthorMeta={false}
+  toc={toc.length >= 3 ? toc : []}
+  faq={d.faq}
+>
+  {d.path.startsWith('author/') && (
+    <JsonLd data={{ '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: SITE.author.name, url: new URL(SITE.author.url, SITE.url).href, worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url } } }} />
+  )}
+  <Content />
+  {d.showUpdated && <p class="small muted">Last updated <time datetime={d.updated.toISOString()}>{d.updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p>}
+</GuideLayout>

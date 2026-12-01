@@ -1,0 +1,36 @@
+---
+/** Site search powered by Pagefind (index built after `astro build`; not available in `npm run dev`). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+<BaseLayout title="Search" description="Search PConix tools, guides and data pages." noindex>
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <section class="container stack" style="gap:20px;padding-top:40px;padding-bottom:80px;max-width:860px">
+    <h1 class="h1">Search</h1>
+    <div id="search" class="search-box" data-pagefind-ignore></div>
+    <noscript><p class="muted">Search needs JavaScript. Browse the <a href="/tools/">tools</a> or the <a href="/mini-pc/">guides</a> instead.</p></noscript>
+  </section>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) {
+        new window.PagefindUI({ element: '#search', showSubResults: true, showImages: false, autofocus: true });
+      } else {
+        document.getElementById('search').textContent = 'Search is available on the built site.';
+      }
+    });
+  </script>
+</BaseLayout>
+
+<style is:global>
+  .search-box {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: var(--color-primary);
+    --pagefind-ui-text: var(--color-text);
+    --pagefind-ui-background: var(--color-surface);
+    --pagefind-ui-border: var(--color-border-strong);
+    --pagefind-ui-tag: var(--color-surface-sunken);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: var(--font-body);
+  }
+</style>

@@ -9,7 +9,7 @@ export const SITE = {
    * Set to false in the launch session (Prompt 9) once the site replaces the old WordPress site.
    */
   noindex: true,
-  amazonDisclosure: 'As an Amazon Associate, PConix earns from qualifying purchases.',
+  amazonDisclosure: 'As an Amazon Associate I earn from qualifying purchases.',
 } as const;
 
 export type NavItem = { label: string; href: string };

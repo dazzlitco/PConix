@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-009 | 2026-12-01 | Phase 0 complete | Trust pages, search, 404, sourced game data, Amazon disclosure fix |
 | R-008 | 2026-12-01 | Phase 0: project setup + layouts | Astro 7 project in the GitHub repo; 5 layouts, 17 components, home page, sens converter widget |
 | R-007 | 2026-11-28 | Niche scope review | Reviewed a Mini PC & Homelab-only micro-niche; kept the current three-part plan |
 | R-006 | 2026-11-17 | Handoff pack | Packaged the plan, templates, brief and prompts for another AI to build the site |
@@ -26,6 +27,31 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-009 · 2026-12-01 · Phase 0 complete
+
+**Done**
+- Six trust pages live in the build: About, Methodology, Author (`/author/anjam-javed/`), Affiliate disclosure, Privacy, Contact. Written as MDX in `src/content/pages/`, served by one catch-all route.
+- Privacy page covers the AdSense-required points: third-party vendor cookies, Google's advertising cookies, and opt-out links.
+- Search page at `/search/` (Pagefind UI in brand colors) and a 404 page. Search, 404 and demo pages are kept out of the search index and the sitemap.
+- `src/data/games.json`: Valorant 0.07, Counter-Strike 2 0.022, Apex Legends 0.022, Overwatch 2 0.0066, each with a source URL and checked date.
+- Checks: build 0 errors, 14 pages, 12 tests pass. All 6 trust pages render at 360px and 1280px with no overflow or errors. Search returns results.
+
+**Findings**
+- Amazon's operating agreement requires the exact sentence "As an Amazon Associate I earn from qualifying purchases." The footer used different wording; fixed site-wide.
+- The best-known PSU tier list belongs to the PSU Cultists group (cultists.network). Republishing it as ours would copy their work.
+- Yaw sources: CS2's 0.022 is the game's own `m_yaw` default; the other three come from a third-party converter site (csdb.gg). Good enough to cite, but a second source for each would be stronger.
+
+**Decisions**
+- D-013: Use Amazon's exact required disclosure sentence.
+- D-014: PSU tier list will be our own, built from cited reviews. We will not copy the PSU Cultists list. Anjam can change this if he gets their permission.
+- D-015: Per Anjam, move into Phase 1 automatically after Phase 0, pushing and recording each batch without stopping to ask.
+
+**Open**
+- Contact email and author bio are still `[PLACEHOLDER]`.
+- Cloudflare Pages not connected; old URL list not received.
+
+---
 
 ### R-008 · 2026-12-01 · Phase 0: project setup + layouts
 
@@ -176,6 +202,9 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-015 | 2026-12-01 | Build Phase 1 automatically after Phase 0; push and record each batch | R-009 |
+| D-014 | 2026-12-01 | Own PSU tier list from cited reviews; do not copy PSU Cultists' list | R-009 |
+| D-013 | 2026-12-01 | Exact Amazon disclosure sentence site-wide | R-009 |
 | D-012 | 2026-12-01 | GitHub repo is the source of truth for all project files | R-008 |
 | D-011 | 2026-12-01 | Site-wide noindex until launch | R-008 |
 | D-010 | 2026-11-28 | Keep the three-part plan; no single micro-niche | R-007 |

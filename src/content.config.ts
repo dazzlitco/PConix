@@ -36,7 +36,14 @@ const hubs = defineCollection({
 
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/pages' }),
-  schema: z.object(pageFields),
+  schema: z.object({
+    ...pageFields,
+    /** URL path without slashes, e.g. "about" or "author/anjam-javed". */
+    path: z.string().regex(/^[a-z0-9-]+(\/[a-z0-9-]+)*$/),
+    h1: z.string(),
+    lede: z.string(),
+    showUpdated: z.boolean().default(true),
+  }),
 });
 
 /* ---------- Data files (docs/BUILD_BRIEF.md section 8) ----------
