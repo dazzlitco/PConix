@@ -34,6 +34,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Cloudflare Pages connected: https://pconix.pages.dev/
 - [ ] Answer the bio questions (background); LinkedIn added
 - [ ] Check Search Console Manual actions and Security issues for pconix.com
+- [ ] Backlink profile check for pconix.com in Semrush once its API is back (before launch)
 - [ ] Logo file (optional)
 - [x] Old URL list: taken from the sitemap, 164 URLs in `docs/migration/old-urls.txt`, 4 redirects (D-018)
 - [ ] Optional: Search Console Pages export and a manual-actions check (before launch)
