@@ -8,7 +8,7 @@ export const SITE = {
    * Pre-launch guard: while true, every page gets <meta name="robots" content="noindex">.
    * Set to false in the launch session (Prompt 9) once the site replaces the old WordPress site.
    */
-  noindex: true,
+  noindex: false,
   amazonDisclosure: 'As an Amazon Associate I earn from qualifying purchases.',
 } as const;
 

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-029 | 2026-12-01 | Launch: indexing on | Demo pages removed, SITE.noindex false; AdSense deferred until search traffic (D-024) |
 | R-028 | 2026-12-01 | Phase 3 pages | Ryzen AI Max+ 395, Minisforum MS-01 overview, TrueNAS hardware, homelab ideas |
 | R-027 | 2026-12-01 | Can my PC run it; Phase 2 complete | 7 games from Steam; GPU check via one Tom's legacy table (82 cards); Phase 2 done |
 | R-026 | 2026-12-01 | Mini PC database + 7 mini PC guides | 6 mini PCs sourced; N150, Home Assistant, Plex, Jellyfin, home server, emulation, Proxmox requirements |
@@ -46,6 +47,27 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-029 · 2026-12-01 · Launch: site opened to search engines
+
+**Done**
+- Anjam checked Search Console for pconix.com: no manual actions and no security issues.
+- Deleted `src/pages/demo/` (5 layout demo pages).
+- `SITE.noindex = false`: no page carries a robots meta tag except /search/, which stays noindex by its page prop.
+- Pagefind now indexes 52 pages; the sitemap lists 52 URLs, with no demo or search pages.
+- `*.pages.dev` stays noindex through `public/_headers`.
+- CLAUDE.md rules updated for the post-launch state.
+- Checks: build 0 errors; 64 tests pass; no broken links in 54 pages.
+
+**Owner next steps (Anjam)**
+- Point pconix.com DNS to Cloudflare Pages (custom domain on the PConix project).
+- Submit `https://pconix.com/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools.
+- Set up GA4. This needs the tag added to the site and the Privacy page updated: it currently names only Cloudflare Web Analytics, which is cookieless. GA4 uses cookies, so EU/UK visitors need a consent banner.
+
+**Decisions**
+- D-024: Apply to AdSense only once the site has steady search traffic, not straight after launch, to avoid a rejection (Anjam). This replaces the plan's "about 25 pages" trigger.
+
+---
 
 ### R-028 · 2026-12-01 · Phase 3 content pages
 
@@ -714,6 +736,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-024 | 2026-12-01 | Apply to AdSense after steady search traffic, not at launch | R-029 |
 | D-023 | 2026-12-01 | MS-01 review ships as a spec-based overview at /mini-pc/minisforum-ms-01/ until hands-on testing is possible | R-028 |
 | D-022 | 2026-12-01 | Can my PC run it: GPU compared within one benchmark table; bar = weakest listed card in table; CPU never auto-judged | R-027 |
 | D-021 | 2026-12-01 | Buying guides pick on published specs, cited benchmarks and launch prices only (no testing claims) until we test | R-024 |

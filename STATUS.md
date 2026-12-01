@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-028)
-**Phase:** 3 · Scale. **52 of 55 pages live.** Phases 1–3 content done except 3 held pages: bottleneck calculator (D-020), Roblox to Valorant (no source), Aimlabs pair (D-017, answered in FAQ). Ready for launch on Anjam's go-ahead.
+**Last updated:** 2026-12-01 (session R-029)
+**Phase:** 3 · Scale. **52 of 55 pages live.** Phases 1–3 content done except 3 held pages: bottleneck calculator (D-020), Roblox to Valorant (no source), Aimlabs pair (D-017, answered in FAQ). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -26,7 +26,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 modern rows (48 GPUs) + 82 legacy rows (Tom's Hardware); `game-requirements.json` 7 games (Steam); `llm-models.json` 8 models; `gpus.json` 25 cards; `minipcs.json` 6 mini PCs |
 | Link check | `npm run check:links`: 0 broken |
 | Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
-| Indexing | Blocked site-wide until launch (`SITE.noindex = true`) |
+| Indexing | On since 2026-12-01 (`SITE.noindex = false`); /search/ and *.pages.dev stay noindex |
 | Live site | Old WordPress theme still on pconix.com |
 
 ## Waiting on the owner
@@ -68,14 +68,14 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [ ] Grow datasets: more games in Can my PC run it (age-gated games need another official source), more PSUs and SFX units, more mini PCs with measured idle power
 - [ ] Bottleneck calculator: waiting for a per-CPU FPS source (permission email to TechPowerUp or Gamers Nexus, draft available)
 
-## Launch checklist (needs Anjam's go-ahead)
+## Launch checklist
 
-- [ ] Check Search Console manual actions and security issues; Semrush backlink check when it is back
-- [ ] Delete `src/pages/demo/`
-- [ ] Set `SITE.noindex = false` in `src/lib/site.ts`
-- [ ] Point pconix.com DNS to Cloudflare Pages (custom domain)
-- [ ] Submit `sitemap-index.xml` in Search Console and Bing
-- [ ] Apply to AdSense (plan: about 25 pages; now 52)
+- [x] Search Console: no manual actions, no security issues (Anjam)
+- [x] Demo pages deleted; `SITE.noindex = false` (R-029)
+- [ ] Point pconix.com DNS to Cloudflare Pages (Anjam)
+- [ ] Submit `sitemap-index.xml` in Search Console and Bing (Anjam)
+- [ ] GA4: Anjam to send the Measurement ID (G-XXXXXXX). Then add the tag, update the Privacy page and add a consent banner for EU/UK visitors
+- [ ] AdSense: apply once there is steady search traffic (D-024)
 - [ ] Privacy page review
 
 ## Brand

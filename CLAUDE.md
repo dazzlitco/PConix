@@ -13,8 +13,8 @@ Static Astro site for pconix.com (free PC tools + Local AI + Mini PC & Homelab g
 - Every data record in `src/data/` carries a real `source` URL and a `checked` date (enforced by `src/content.config.ts`).
 - Colors and fonts come only from `src/styles/tokens.css`.
 - Tool math lives in `src/tools/<tool>/logic.ts` as pure functions with tests in `tests/`.
-- `SITE.noindex` in `src/lib/site.ts` stays `true` until the launch session.
-- `src/pages/demo/` is for layout review only; delete it before launch.
+- Launched 2026-12-01 (R-029): `SITE.noindex` is `false`. Keep it that way unless Anjam says otherwise. Use the page-level `noindex` prop only for pages that should stay out of search (for example /search/).
+- `*.pages.dev` stays noindex through `public/_headers`.
 - Never link to an unbuilt page. Set `live: true` in `src/lib/catalog.ts` when a page ships, and add hubs to `HUBS_LIVE`.
 
 ## Commands
