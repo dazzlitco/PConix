@@ -56,7 +56,7 @@ const latest = live(CATALOG.filter((i) => ['compare', 'learn', 'buy'].includes(i
           <div class="card" style="gap:14px">
             <h3 class="h3">{t.title}</h3>
             <p class="card-text">{t.text}</p>
-            {t.links.length ? t.links.map((l) => <a href={l.href} style="font-size:15px">{l.title}</a>) : <span class="small muted">First guides coming soon.</span>}
+            {t.links.length ? t.links.map((l) => <a href={l.href} style="font-size:15px">{l.title}</a>) : <span class="small muted">First pages coming soon.</span>}
             {t.hubLive && <a href={t.href} style="margin-top:6px;font-size:15px;font-weight:600;color:var(--color-text)">{t.cta} →</a>}
           </div>
         ))}

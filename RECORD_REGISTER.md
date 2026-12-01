@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-014 | 2026-12-01 | Cloudflare live + author LinkedIn | pconix.pages.dev deployed; preview kept noindex; LinkedIn on author page |
 | R-013 | 2026-12-01 | Owner inputs + old URL map | Contact email live; 164 old URLs mapped from the sitemap; 4 redirects |
 | R-012 | 2026-12-01 | Phase 1C part 1: Fortnite sens | Fortnite added to the converter with 2 agreeing sources; Fortnite to Valorant pair page; Roblox and Aimlabs findings |
 | R-011 | 2026-12-01 | Phase 1B: comparisons + 2 hubs | 4 cited comparisons; Mini PC & Homelab and Local AI hubs; guide route |
@@ -31,6 +32,28 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-014 · 2026-12-01 · Cloudflare Pages live, author LinkedIn
+
+**Done**
+- Anjam connected Cloudflare Pages: https://pconix.pages.dev/ serves the new site. Checked: the home page loads with nav, tools and footer; noindex is present; canonicals point to pconix.com.
+- `public/_headers`: `X-Robots-Tag: noindex` on `*.pages.dev`, so the preview copy stays out of search results after launch.
+- Author: LinkedIn (https://www.linkedin.com/in/anjamjaved/) added to the Author page and to the ProfilePage schema as `sameAs` (`SITE.author.sameAs`).
+- Home: the empty-card text now says "First pages coming soon" (the Open data card had said "guides").
+- Checks: build 0 errors; 23 tests pass; no broken links in 29 pages.
+
+**Findings**
+- Anjam asked whether to switch to pconyx.com. Advice given: keep pconix.com, unless Search Console shows a manual action or security issue. Semrush backlink check skipped: Anjam says the Semrush API is down for now.
+- Author bio: Anjam uses HP, Dell and Lenovo PCs. Background questions were sent to him; `[AUTHOR BIO]` stays until he answers.
+
+**Decisions**
+- None new.
+
+**Open**
+- Anjam: answer the bio questions; check Search Console Manual actions and Security issues for pconix.com.
+- Batch 1C continues with the PSU tier list.
+
+---
 
 ### R-013 · 2026-12-01 · Owner inputs and old URL map
 

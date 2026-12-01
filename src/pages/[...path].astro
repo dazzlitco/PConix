@@ -26,7 +26,7 @@ const toc = headings.filter((h) => h.depth === 2).map((h) => ({ label: h.text, h
   faq={d.faq}
 >
   {d.path.startsWith('author/') && (
-    <JsonLd data={{ '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: SITE.author.name, url: new URL(SITE.author.url, SITE.url).href, worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url } } }} />
+    <JsonLd data={{ '@type': 'ProfilePage', mainEntity: { '@type': 'Person', name: SITE.author.name, url: new URL(SITE.author.url, SITE.url).href, sameAs: SITE.author.sameAs, worksFor: { '@type': 'Organization', name: SITE.name, url: SITE.url } } }} />
   )}
   <Content />
   {d.showUpdated && <p class="small muted">Last updated <time datetime={d.updated.toISOString()}>{d.updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</time></p>}

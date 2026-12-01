@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-013)
+**Last updated:** 2026-12-01 (session R-014)
 **Phase:** 1 · Tools, in progress. Batches 1A (first tools) and 1B (comparisons + 2 hubs) done; 1C (sens research, benchmark data, PSU tier list) next.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -25,14 +25,15 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs live | Tools, Mini PC & Homelab, Local AI |
 | Data | `games.json` sourced (5 games, incl. Fortnite); other 5 files empty |
 | Link check | `npm run check:links`: 0 broken |
-| Cloudflare Pages | Not connected |
+| Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
 | Indexing | Blocked site-wide until launch (`SITE.noindex = true`) |
 | Live site | Old WordPress theme still on pconix.com |
 
 ## Waiting on the owner
 
-- [ ] Connect Cloudflare Pages to the repo: build command `npm run build`, output `dist`. Use the `*.pages.dev` preview URL; keep pconix.com on WordPress for now
-- [ ] Approve the author bio draft (Author page)
+- [x] Cloudflare Pages connected: https://pconix.pages.dev/
+- [ ] Answer the bio questions (background); LinkedIn added
+- [ ] Check Search Console Manual actions and Security issues for pconix.com
 - [ ] Logo file (optional)
 - [x] Old URL list: taken from the sitemap, 164 URLs in `docs/migration/old-urls.txt`, 4 redirects (D-018)
 - [ ] Optional: Search Console Pages export and a manual-actions check (before launch)

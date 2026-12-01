@@ -3,7 +3,7 @@ export const SITE = {
   name: 'PConix',
   url: 'https://pconix.com',
   tagline: 'Free PC tools built on cited data.',
-  author: { id: 'anjam-javed', name: 'Anjam Javed', url: '/author/anjam-javed/' },
+  author: { id: 'anjam-javed', name: 'Anjam Javed', url: '/author/anjam-javed/', sameAs: ['https://www.linkedin.com/in/anjamjaved/'] },
   /**
    * Pre-launch guard: while true, every page gets <meta name="robots" content="noindex">.
    * Set to false in the launch session (Prompt 9) once the site replaces the old WordPress site.
