@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-011 | 2026-12-01 | Phase 1B: comparisons + 2 hubs | 4 cited comparisons; Mini PC & Homelab and Local AI hubs; guide route |
 | R-010 | 2026-12-01 | Phase 1A: first tools | Sens converter + 2 pair pages, eDPI, 3 screen tests, Tools hub, link checker |
 | R-009 | 2026-12-01 | Phase 0 complete | Trust pages, search, 404, sourced game data, Amazon disclosure fix |
 | R-008 | 2026-12-01 | Phase 0: project setup + layouts | Astro 7 project in the GitHub repo; 5 layouts, 17 components, home page, sens converter widget |
@@ -28,6 +29,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-011 · 2026-12-01 · Phase 1B: comparisons + 2 hubs
+
+**Done**
+- Guide route `src/pages/[hub]/[slug].astro` serves MDX from `src/content/guides/` at `/<hub>/<id>/`: GuideLayout, table of contents when a page has 3 or more H2s, FAQ, and a Sources list. The guides schema now requires `h1`, `lede` and at least one source.
+- Four comparisons, each with a verdict box, an at-a-glance table, FAQ and cited sources (checked 2026-12-01):
+  - `/mini-pc/jellyfin-vs-plex/`
+  - `/mini-pc/n100-vs-n150/` (Intel ARK specs)
+  - `/mini-pc/proxmox-vs-unraid/` (Proxmox subscription and Unraid license prices from the vendors' pages)
+  - `/local-ai/ollama-vs-lm-studio/`
+- Hubs: `/mini-pc/` (keyword "homelab") and `/local-ai/` (keyword "local ai"). Each has a "Start here" path (live pages only), every planned page grouped by Learn, Compare and Buy, an overview and a link to the other hub. Shared component: `HubSections.astro`.
+- Prose tables and the verdict box are styled in `global.css`.
+- `HUBS_LIVE` is now Tools, Mini PC and Local AI, so all three appear in the header and footer.
+- Checks: build 0 errors; 21 tests pass; no broken links in 28 pages. All 6 new pages render at 360px and 1280px with no overflow and no placeholders. Schema: Article, FAQPage and BreadcrumbList on the guides; CollectionPage on the hubs.
+
+**Findings**
+- An inline link from Ollama vs LM Studio to the unbuilt VRAM guide was caught by the link checker and removed. Related links and "Start here" steps already skip unbuilt pages.
+- Removed claims that had no source (for example, that Plex is "more polished").
+
+**Decisions**
+- None new.
+
+**Open**
+- Batch 1C next: Fortnite, Roblox and Aim Lab conversion research; benchmark dataset; PSU tier list.
+- Same owner items as R-009.
+
+---
 
 ### R-010 · 2026-12-01 · Phase 1A: first tools
 

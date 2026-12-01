@@ -1,0 +1,84 @@
+---
+title: "Intel N100 vs N150: Is the Newer Mini PC Chip Worth It?"
+description: "Intel N100 vs N150 compared from Intel's official specs: same 4 cores, cache, 6 W TDP and memory limits; N150 adds 200 MHz CPU and faster graphics."
+h1: "Intel N100 vs N150: is the newer chip worth it?"
+lede: "The N150 is a small step up from the N100, not a new design. Both have 4 cores, 6 MB of cache and a 6 W TDP. The N150 boosts 200 MHz higher (3.6 vs 3.4 GHz) and runs its graphics faster (1 GHz vs 750 MHz)."
+keyword: n100 vs n150
+hub: mini-pc
+type: comparison
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/n150-mini-pc/", "/mini-pc/jellyfin-vs-plex/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/"]
+faq:
+  - q: "Is the N150 faster than the N100?"
+    a: "Slightly. Intel lists a 3.6 GHz maximum turbo for the N150 against 3.4 GHz for the N100, about 6% higher, and a 1 GHz graphics maximum against 750 MHz. Core count, cache and power are the same."
+  - q: "Do the N100 and N150 use the same power?"
+    a: "Intel lists both at a 6 W TDP. Real power draw in a mini PC also depends on the rest of the machine, such as drives and networking."
+  - q: "How much RAM do the N100 and N150 support?"
+    a: "Intel lists a maximum of 16 GB for both, on a single memory channel, with DDR4-3200, DDR5-4800 or LPDDR5-4800."
+  - q: "Are the N100 and N150 good for Plex or Jellyfin?"
+    a: "Both include Intel integrated graphics, and Jellyfin supports Intel Quick Sync Video for hardware transcoding. Plex needs Plex Pass for hardware transcoding."
+sources:
+  - title: "Intel: Intel Processor N100 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html"
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+  - title: "Jellyfin documentation: Hardware acceleration"
+    url: "https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration"
+---
+
+## The short answer
+
+> The **N150** is the N100 with higher clock speeds. Same core count, cache, power rating, memory support and PCIe lanes, with a 200 MHz higher CPU turbo and graphics that run up to 1 GHz instead of 750 MHz.
+>
+> If two mini PCs cost the same, take the N150. If the N100 model is clearly cheaper, it does the same jobs at slightly lower speed.
+
+## N100 vs N150 specifications
+
+Every figure below comes from Intel's official specification pages.
+
+| | Intel N100 | Intel N150 |
+| --- | --- | --- |
+| Launched | Q1 2023 | Q1 2025 |
+| Family | Alder Lake-N | Twin Lake |
+| Process | Intel 7 | Intel 7 |
+| Cores / threads | 4 / 4 | 4 / 4 |
+| Max turbo | 3.4 GHz | 3.6 GHz |
+| Cache | 6 MB | 6 MB |
+| TDP | 6 W | 6 W |
+| Max memory | 16 GB | 16 GB |
+| Memory channels | 1 | 1 |
+| Memory types | DDR4-3200, DDR5-4800, LPDDR5-4800 | DDR4-3200, DDR5-4800, LPDDR5-4800 |
+| Graphics | Intel UHD Graphics, 24 EUs | Intel Graphics, 24 EUs |
+| Graphics max frequency | 750 MHz | 1 GHz |
+| PCIe | 9 lanes, Gen 3 | 9 lanes, Gen 3 |
+
+## What actually changed
+
+Only two things change between the chips: clock speeds.
+
+- **CPU:** the maximum turbo rises from 3.4 GHz to 3.6 GHz, about 6% higher. Everything else about the cores is the same.
+- **Graphics:** the same 24 execution units can run at up to 1 GHz instead of 750 MHz, about 33% higher. This can help with light graphics work and the desktop. How much it changes media transcoding depends on the software and the video formats involved.
+
+Power, memory and connectivity limits are identical, so an N150 mini PC is usually the same box as its N100 sibling with a new chip inside.
+
+## What they are good at
+
+These chips are built for small, quiet, low-power machines. Common uses:
+
+- **Media servers** such as [Jellyfin or Plex](/mini-pc/jellyfin-vs-plex/). Both chips have Intel integrated graphics, and Jellyfin supports Intel Quick Sync Video for hardware transcoding.
+- **Home automation** such as Home Assistant.
+- **Light home servers** for file sharing, backups, ad-blocking DNS or a few containers.
+- **Basic desktop use:** web, office work and video playback.
+
+## Limits to know before you buy
+
+- **One memory channel, 16 GB maximum** per Intel. That limits how many virtual machines you can run at once. For several VMs, look at mini PCs with bigger processors. Our [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/) comparison covers the software side.
+- **9 PCIe Gen 3 lanes in total.** Mini PC makers share these between the SSD slot, network chips and USB, so check how many drives and which network speeds a specific model offers.
+- **Four cores without hyper-threading.** Fine for light services, slow for heavy compiling, many simultaneous transcodes or gaming.
+
+## Which should you buy?
+
+- **Same price:** buy the N150. It is the same platform with higher clocks.
+- **N100 noticeably cheaper:** the N100 is still a sensible buy for a media server, Home Assistant box or light home server.
+- **Need more memory or many VMs:** skip both and look at mini PCs with larger processors and two memory channels.

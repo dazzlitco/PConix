@@ -1,0 +1,59 @@
+---
+import HubLayout from '@/layouts/HubLayout.astro';
+import HubSections from '@/components/HubSections.astro';
+---
+<HubLayout
+  title="Homelab Hardware: Mini PCs and Home Servers"
+  description="Homelab guides: what a home server can do, how to choose low-power mini PC hardware, and which software to run, from Proxmox and Unraid to Jellyfin and Plex."
+  h1="Mini PCs and homelab hardware"
+  lede="A homelab is a small server you run at home for media, backups, home automation or learning. This hub covers the hardware and software to run one quietly and cheaply."
+  label="Mini PC & Homelab"
+  updated={new Date('2026-12-01')}
+>
+  <HubSections slot="start" hub="mini-pc" part="start" start={['/mini-pc/proxmox-vs-unraid/', '/mini-pc/n100-vs-n150/', '/mini-pc/jellyfin-vs-plex/']} />
+  <HubSections slot="grid" hub="mini-pc" part="grid" start={[]} />
+
+  <h2>What is a homelab?</h2>
+  <p>A homelab is any computer at home that runs services for you around the clock instead of being used at a desk. It can be as small as a palm-sized mini PC or as large as a rack of old enterprise servers. Most people start small, with one quiet machine on a shelf next to the router.</p>
+  <p>People build homelabs for two reasons. Some want useful services they control themselves, such as their own media streaming or backups. Others want somewhere to learn the skills behind IT jobs: Linux, networking, virtual machines and containers. Most homelabs end up doing both.</p>
+
+  <h2>What people run on a home server</h2>
+  <ul>
+    <li><strong>A media server.</strong> Stream your own films, shows and music to every screen in the house with Jellyfin or Plex. See <a href="/mini-pc/jellyfin-vs-plex/">Jellyfin vs Plex</a>.</li>
+    <li><strong>Home automation.</strong> Home Assistant links smart lights, sensors and heating from different brands and runs the automations locally.</li>
+    <li><strong>File storage and backups.</strong> One place for the family's photos and documents, backed up automatically.</li>
+    <li><strong>Network-wide ad blocking.</strong> A DNS ad blocker filters ads and trackers for every device on your network.</li>
+    <li><strong>Virtual machines and containers.</strong> Try new operating systems and self-hosted apps without touching your main PC.</li>
+  </ul>
+
+  <h2>Choosing hardware</h2>
+  <p>The machine you pick decides how quiet the server is, how much it costs to run all year and how many services it can handle.</p>
+  <h3>Mini PCs</h3>
+  <p>Mini PCs are the most popular first homelab. They are small, quiet and sip power, which matters for a machine that never switches off. Low-power chips such as Intel's N100 and N150 are rated at just 6 W and include graphics that can transcode video for a media server. Their limits are memory and storage: Intel lists both chips at a 16 GB maximum on one memory channel. Our <a href="/mini-pc/n100-vs-n150/">N100 vs N150 comparison</a> covers the differences.</p>
+  <h3>An old desktop or laptop</h3>
+  <p>A spare PC costs nothing to start with and often has room for several drives. It will usually draw more power than a mini PC, which adds up over a year of running all day.</p>
+  <h3>A NAS</h3>
+  <p>A ready-made network storage box is the simplest way to store lots of files safely, with bays for several drives. Many can also run a few apps, though usually with less processing power than a mini PC at a similar price.</p>
+  <h3>Used enterprise servers</h3>
+  <p>Retired business servers offer many cores and lots of memory for little money, but they are often loud and power-hungry. They suit people who need that capacity and have somewhere to put them.</p>
+
+  <h2>Choosing software</h2>
+  <p>The operating system shapes what your homelab is good at. <strong>Proxmox VE</strong> is free, open-source software for running many virtual machines and containers. <strong>Unraid</strong> is a paid system built around flexible storage that mixes drives of different sizes. Our <a href="/mini-pc/proxmox-vs-unraid/">Proxmox vs Unraid comparison</a> explains which suits a first server. Plenty of people also start with a plain Linux install and a few Docker containers.</p>
+
+  <h2>How to start</h2>
+  <ol>
+    <li>Decide the first one or two things the server must do. A media server and backups is a common start.</li>
+    <li>Pick hardware with room for those jobs and a little more, and check its memory and drive limits.</li>
+    <li>Choose the operating system that fits: storage-first or virtual-machine-first.</li>
+    <li>Add services one at a time, and set up backups before you trust it with anything important.</li>
+  </ol>
+
+  <div slot="related" class="related">
+    <div class="stack" style="gap:6px"><span class="small muted">Related hub</span><span class="h3">Run AI models on your own hardware</span></div>
+    <a href="/local-ai/" class="btn btn-secondary">Open Local AI hub →</a>
+  </div>
+</HubLayout>
+
+<style>
+  .related { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+</style>

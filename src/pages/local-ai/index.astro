@@ -1,0 +1,53 @@
+---
+import HubLayout from '@/layouts/HubLayout.astro';
+import HubSections from '@/components/HubSections.astro';
+---
+<HubLayout
+  title="Local AI: Run AI Models on Your Own Hardware"
+  description="Local AI guides: run language models on your own PC, Mac or mini PC. Which apps to use, how much memory you need and which hardware fits."
+  h1="Local AI: run AI models on your own hardware"
+  lede="Local AI means running language models on your own computer instead of a cloud service. Your prompts stay on your machine, it works offline and there is no per-message fee."
+  label="Local AI"
+  updated={new Date('2026-12-01')}
+>
+  <HubSections slot="start" hub="local-ai" part="start" start={['/local-ai/ollama-vs-lm-studio/', '/local-ai/how-much-vram/', '/local-ai/best-gpu-for-ai/']} />
+  <HubSections slot="grid" hub="local-ai" part="grid" start={[]} />
+
+  <h2>What is local AI?</h2>
+  <p>Local AI is running an AI model, most often a large language model (LLM) that writes and answers questions, on hardware you own. Instead of sending your prompt to a company's servers, the model loads into your computer's memory and generates the answer there.</p>
+  <p>The models are open-weight models that their makers allow anyone to download. They range from small models that run on a laptop to very large ones that need serious hardware.</p>
+
+  <h2>Why run AI locally?</h2>
+  <ul>
+    <li><strong>Privacy.</strong> Prompts, documents and answers never leave your machine.</li>
+    <li><strong>Offline use.</strong> Once a model is downloaded, it works without an internet connection.</li>
+    <li><strong>No usage fees.</strong> You pay for the hardware and electricity, not per message.</li>
+    <li><strong>Control.</strong> You choose the model and its version, and it does not change underneath you.</li>
+  </ul>
+  <p>The trade-off is capability. The largest cloud models are far bigger than what fits on home hardware, so local models suit focused tasks, private documents and experimenting more than replacing every cloud tool.</p>
+
+  <h2>What you need</h2>
+  <h3>An app to run models</h3>
+  <p>Apps such as Ollama and LM Studio download models, load them and let you chat. Both are free, and both can serve your models to other software through an OpenAI-style API. See <a href="/local-ai/ollama-vs-lm-studio/">Ollama vs LM Studio</a> for which suits you.</p>
+  <h3>Enough memory</h3>
+  <p>Memory decides which models you can run. On a PC with a separate graphics card, the model should fit in the card's memory (VRAM) for good speed. Apple Silicon Macs and some newer PCs share one pool of memory between the processor and graphics, which lets them load larger models than a typical graphics card. Models can also be compressed (quantized) to use less memory, at some cost to quality.</p>
+  <h3>A model that fits your task</h3>
+  <p>Smaller models answer faster and fit on modest hardware; larger models are usually better at reasoning and writing. Coding, chat and document questions each have models that suit them.</p>
+
+  <h2>Hardware options</h2>
+  <ul>
+    <li><strong>Your current PC or laptop:</strong> try small models first to see what you need before buying anything.</li>
+    <li><strong>A PC with a graphics card:</strong> the most common way to get fast results, limited by the card's VRAM.</li>
+    <li><strong>An Apple Silicon Mac:</strong> unified memory lets it hold larger models.</li>
+    <li><strong>A mini PC with a large shared-memory chip:</strong> a compact, quiet option for always-on use. See our <a href="/mini-pc/">Mini PC hub</a>.</li>
+  </ul>
+
+  <div slot="related" class="related">
+    <div class="stack" style="gap:6px"><span class="small muted">Related hub</span><span class="h3">Mini PCs and homelab hardware</span></div>
+    <a href="/mini-pc/" class="btn btn-secondary">Open Mini PC hub →</a>
+  </div>
+</HubLayout>
+
+<style>
+  .related { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+</style>

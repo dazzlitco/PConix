@@ -1,0 +1,82 @@
+---
+title: "Ollama vs LM Studio: Which Local AI App Should You Use?"
+description: "Ollama vs LM Studio compared: both are free, run AI models on your own computer and offer an OpenAI-compatible API. Here is how they differ and who each suits."
+h1: "Ollama vs LM Studio: which local AI app should you use?"
+lede: "Both are free and run language models on your own computer. Pick LM Studio if you want a full desktop app with a model browser. Pick Ollama if you want an open-source tool that runs in the background and serves models to other apps."
+keyword: ollama vs lm studio
+hub: local-ai
+type: comparison
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/local-ai/install-local-llm-windows/", "/local-ai/how-much-vram/", "/local-ai/best-local-llm/", "/tools/llm-vram-calculator/"]
+faq:
+  - q: "Are Ollama and LM Studio free?"
+    a: "Yes. Ollama is open source under the MIT license. LM Studio is free to download, and since July 8, 2025 it is free for use at work as well as at home. LM Studio is not open source."
+  - q: "Which is better on a Mac?"
+    a: "LM Studio can run models with Apple's MLX framework on Apple Silicon as well as GGUF models through llama.cpp. It needs macOS 14 or newer and does not support Intel Macs. Ollama also runs on macOS."
+  - q: "Can other apps use my local models?"
+    a: "Yes, with either. Both can serve models on OpenAI-style endpoints, so tools built for the OpenAI API can point at your own computer instead."
+  - q: "Can I use both?"
+    a: "Yes. They install separately. Model files are stored separately by each app, so you may download the same model twice."
+sources:
+  - title: "Ollama: Wikipedia overview (MIT license, platforms, llama.cpp backend)"
+    url: "https://en.wikipedia.org/wiki/Ollama"
+  - title: "Ollama docs: OpenAI compatibility"
+    url: "https://docs.ollama.com/api/openai-compatibility"
+  - title: "Ollama blog: Ollama's new app (July 30, 2025)"
+    url: "https://registry.ollama.ai/blog/new-app"
+  - title: "LM Studio docs: Overview"
+    url: "https://lmstudio.ai/docs/app"
+  - title: "LM Studio docs: System requirements"
+    url: "https://lmstudio.ai/docs/app/system-requirements"
+  - title: "LM Studio blog: LM Studio is free for use at work (July 8, 2025)"
+    url: "https://www.lmstudio.ai/blog/free-for-work"
+---
+
+## The short answer
+
+> **LM Studio** is a desktop app: browse for models, download them and chat, all in one window. It runs GGUF models everywhere and Apple's MLX models on Apple Silicon Macs.
+>
+> **Ollama** is an open-source tool that runs in the background with a command line and a local API, plus a simple chat app on macOS and Windows. It is the common choice when other software needs to talk to your local models.
+
+## Ollama vs LM Studio at a glance
+
+| | Ollama | LM Studio |
+| --- | --- | --- |
+| Price | Free | Free, including at work (since July 8, 2025) |
+| Open source | Yes, MIT license | No |
+| Platforms | macOS, Windows, Linux | macOS (Apple Silicon, macOS 14+), Windows (x64 and ARM), Linux (x64 and ARM64) |
+| Interface | Command line, local REST API, chat app on macOS and Windows | Full desktop app, plus the `lms` command line |
+| Model engines | llama.cpp | llama.cpp (GGUF); MLX on Apple Silicon |
+| OpenAI-style API | Yes, at `localhost:11434/v1/` | Yes |
+| Chat with documents | Drag in text files or PDFs in the app | Attach documents to a chat |
+
+## Interface and everyday use
+
+**LM Studio** is built around its desktop app. You search for models inside it, download them and chat in a familiar window. It also has a command-line tool, `lms`, for downloading models and running its server, and a headless mode for servers.
+
+**Ollama** started as a command-line tool that runs as a background service. You pull a model and run it with one command, and the service keeps serving it to any app that asks. On July 30, 2025, Ollama added a desktop app for macOS and Windows for downloading models and chatting, with support for dropping in text files, PDFs, images and code files.
+
+## Serving models to other apps
+
+This is where Ollama is most often chosen. It runs as a service with a local REST API on port 11434 and supports a subset of the OpenAI API, including `/v1/chat/completions`, `/v1/embeddings` and `/v1/models`, at `http://localhost:11434/v1/`. Many coding assistants, chat front ends and automation tools can connect to it directly.
+
+LM Studio can do the same: it serves loaded models on OpenAI-style endpoints, on your own machine or across your network.
+
+## Mac, Windows and Linux
+
+LM Studio supports Apple Silicon Macs on macOS 14 or newer. It does not support Intel Macs. On Apple Silicon it can run models with Apple's MLX framework as well as GGUF models. On Windows it needs a processor with AVX2 on x64, and also runs on ARM (Snapdragon X Elite) machines. LM Studio recommends 16 GB of RAM, and on Windows at least 4 GB of dedicated graphics memory.
+
+Ollama runs on macOS, Windows and Linux. Its new chat app is on macOS and Windows; on Linux it is used from the command line and API.
+
+How large a model either app can run depends on your memory, not the app.
+
+## Open source and licensing
+
+Ollama is open source under the MIT license, so anyone can read, change and redistribute the code. LM Studio is free to use, at home and at work, but its code is not open.
+
+## Which should you choose?
+
+- **Choose LM Studio** if you want a full desktop app, like browsing and comparing models visually, or use an Apple Silicon Mac and want MLX models.
+- **Choose Ollama** if you want open-source software, a background service for other apps to use, Linux support from the command line, or a quick one-command way to try models.
+- **Use both** if you like LM Studio for exploring models and Ollama for serving them to your tools.

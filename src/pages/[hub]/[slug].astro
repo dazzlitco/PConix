@@ -1,0 +1,39 @@
+---
+/** Guides, comparisons, buying guides and reviews from src/content/guides/, served at /<hub>/<file name>/. */
+import { getCollection, render } from 'astro:content';
+import GuideLayout from '@/layouts/GuideLayout.astro';
+import { liveLinks } from '@/lib/catalog';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides', ({ data }) => !data.draft && data.hub !== 'tools');
+  return guides.map((entry) => ({ params: { hub: entry.data.hub, slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const d = entry.data;
+const hubLabel = { 'mini-pc': 'Mini PC & Homelab', 'local-ai': 'Local AI', data: 'Data', tools: 'Tools' }[d.hub];
+const toc = headings.filter((h) => h.depth === 2).map((h) => ({ label: h.text, href: `#${h.slug}` }));
+---
+<GuideLayout
+  title={d.title}
+  description={d.description}
+  h1={d.h1}
+  lede={d.lede}
+  crumbs={[{ label: hubLabel, href: `/${d.hub}/` }, { label: d.h1 }]}
+  published={d.published}
+  updated={d.updated}
+  toc={toc.length >= 3 ? [...toc, ...(d.faq.length ? [{ label: 'Questions', href: '#faq' }] : [])] : []}
+  related={liveLinks(d.related)}
+  faq={d.faq}
+>
+  <Content />
+  <h2 id="sources">Sources</h2>
+  <ul class="sources">
+    {d.sources.map((s) => <li><a href={s.url} rel="nofollow">{s.title}</a></li>)}
+  </ul>
+</GuideLayout>
+
+<style>
+  .sources { font-size: 15px; }
+</style>

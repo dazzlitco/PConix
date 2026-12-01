@@ -1,0 +1,40 @@
+---
+/** Shared hub sections: "Start here" path and a grid of every page in the hub, grouped by intent. */
+import CatalogCard from './CatalogCard.astro';
+import { byHub, find, type Hub, type Intent } from '@/lib/catalog';
+
+interface Props { hub: Hub; start: string[]; part: 'start' | 'grid' }
+const { hub, start, part } = Astro.props;
+const steps = start.map(find).filter((i) => i?.live);
+const labels: Record<Intent, string> = { learn: 'Learn', compare: 'Compare', buy: 'Buy', tool: 'Tools', data: 'Data' };
+const items = byHub(hub);
+const groups = (['learn', 'compare', 'buy'] as Intent[]).map((intent) => ({
+  title: labels[intent],
+  items: items.filter((i) => i.intent === intent).sort((a, b) => Number(b.live) - Number(a.live)),
+})).filter((g) => g.items.length);
+---
+{part === 'start' && steps.length > 0 && (
+  <>
+    <h2 class="h2" style="font-size:28px">Start here</h2>
+    <ol class="grid-auto" style="--min:250px;list-style:none;margin:0;padding:0">
+      {steps.map((s, i) => (
+        <li class="card" style="padding:22px;gap:8px">
+          <span class="eyebrow" style="font-size:13px">Step {i + 1}</span>
+          <a href={s!.href} style="font-size:17px;font-weight:600;color:var(--color-text);text-decoration:none">{s!.title}</a>
+          <span class="small muted">{s!.blurb}</span>
+        </li>
+      ))}
+    </ol>
+  </>
+)}
+{part === 'grid' && (
+  <>
+    <h2 class="h2" style="font-size:28px">Everything in this hub</h2>
+    {groups.map((g) => (
+      <section class="stack" style="gap:14px">
+        <h3 class="eyebrow eyebrow-muted" style="font-size:13px">{g.title}</h3>
+        <div class="grid-auto" style="--min:250px">{g.items.map((i) => <CatalogCard item={i} />)}</div>
+      </section>
+    ))}
+  </>
+)}

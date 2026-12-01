@@ -26,6 +26,11 @@ const guides = defineCollection({
     type: z.enum(['guide', 'comparison', 'buying-guide', 'review']),
     tested: z.boolean().default(false),
     related: z.array(z.string()).default([]),
+    /** Lede under the H1: answers the search in one or two sentences. */
+    lede: z.string(),
+    h1: z.string(),
+    /** Every page cites what it used. */
+    sources: z.array(z.object({ title: z.string(), url: z.url() })).min(1),
   }),
 });
 

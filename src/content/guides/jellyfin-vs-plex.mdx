@@ -1,0 +1,83 @@
+---
+title: "Jellyfin vs Plex: Which Media Server Should You Run?"
+description: "Jellyfin vs Plex compared: cost, hardware transcoding, remote streaming and setup. Jellyfin is free with nothing paywalled; Plex charges for some features."
+h1: "Jellyfin vs Plex: which media server should you run?"
+lede: "Pick Jellyfin if you want everything free, including hardware transcoding and remote streaming. Pick Plex if the people in your home already use its apps and you do not mind paying for Plex Pass to unlock features Jellyfin gives away."
+keyword: jellyfin vs plex
+hub: mini-pc
+type: comparison
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/n100-vs-n150/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/mini-pc-for-plex/", "/mini-pc/mini-pc-for-jellyfin/"]
+faq:
+  - q: "Is Jellyfin really free?"
+    a: "Yes. Jellyfin's own documentation says there are no premium licenses or features. Hardware transcoding and remote streaming cost nothing."
+  - q: "Do I need Plex Pass for hardware transcoding?"
+    a: "Yes. Plex lists hardware transcoding as a Plex Pass feature."
+  - q: "Can I stream my Plex library away from home for free?"
+    a: "Not since April 29, 2025. Remote playback of your own media now needs a Plex Pass, a Remote Watch Pass, or a server owner who has Plex Pass."
+  - q: "Can I run both on the same server?"
+    a: "Yes. Both can point at the same media folders, so you can try Jellyfin alongside an existing Plex server before deciding."
+sources:
+  - title: "Jellyfin documentation: About Jellyfin"
+    url: "https://jellyfin.org/docs/general/about"
+  - title: "Jellyfin documentation: Hardware acceleration"
+    url: "https://jellyfin.org/docs/general/post-install/transcoding/hardware-acceleration"
+  - title: "Plex: Plans and Plex Pass features"
+    url: "https://plex.tv/plans"
+  - title: "Plex blog: Important 2025 Plex updates (prices and remote streaming)"
+    url: "https://plex.tv/blog/important-2025-plex-updates/"
+  - title: "Plex forums: New Lifetime Plex Pass pricing"
+    url: "https://forums.plex.tv/t/new-lifetime-plex-pass-pricing/938910"
+---
+
+## The short answer
+
+> **Jellyfin** is free, open software with nothing behind a paywall. Hardware transcoding, remote streaming and downloads cost nothing.
+>
+> **Plex** is a commercial service with official apps across many TVs, streaming sticks and consoles. Hardware transcoding needs Plex Pass, and since April 2025 watching your own media away from home needs a paid pass too.
+
+If you are building a home server mainly to watch your own files, Jellyfin gives you every feature for free. If the people in your home already know Plex, or a device you rely on only has a Plex app, and you are happy to pay, Plex is the easier choice.
+
+## Jellyfin vs Plex at a glance
+
+| | Jellyfin | Plex |
+| --- | --- | --- |
+| Price | Free | Free tier; Plex Pass $6.99/month or $69.99/year; lifetime $749.99 |
+| Hardware transcoding | Free | Plex Pass only |
+| Remote streaming of your own media | Free | Plex Pass or Remote Watch Pass ($2.99/month or $29.99/year) |
+| Source code | Free and open (FLOSS) | Closed |
+| Account needed | No outside account; logins live on your server | Plex account |
+
+Prices in US dollars. Plex Pass monthly and yearly prices took effect on April 29, 2025, and Plex said in May 2026 they would stay the same. The lifetime price rose from $249.99 to $749.99 on July 1, 2026. Remote Watch Pass rose from $1.99 to $2.99 a month (and $19.99 to $29.99 a year) for billing cycles from June 1, 2026. Prices checked December 1, 2026.
+
+## Cost: where they really differ
+
+Jellyfin's documentation is direct about money: "There are no strings attached, no premium licenses or features." Every feature in the server and the official apps is free.
+
+Plex has a free tier, but two features home server owners care about most sit behind payment:
+
+- **Hardware transcoding.** Plex lists it as a Plex Pass feature. Without it, the server converts video on the processor alone, which is slow on low-power machines.
+- **Remote streaming.** From April 29, 2025, playing your own media away from home needs a Plex Pass on your account, a Remote Watch Pass on your account, or a server owner with Plex Pass. A family member streaming from your server is covered if you have Plex Pass.
+
+## Hardware transcoding
+
+Transcoding converts a video into a format or size a device can play. Doing it on a graphics chip instead of the processor is called hardware transcoding, and it matters a lot on small, low-power servers.
+
+Jellyfin supports Intel Quick Sync Video, NVIDIA NVENC, AMD AMF, VA-API on Linux, Apple VideoToolbox on macOS and Rockchip RKMPP. That covers the integrated graphics in common mini PC chips such as Intel's N100 and N150. See our [N100 vs N150 comparison](/mini-pc/n100-vs-n150/) for how those two chips differ.
+
+Plex also supports hardware transcoding, but only with Plex Pass.
+
+## Apps and devices
+
+Plex has official apps on a wide range of smart TVs, streaming sticks and game consoles. Jellyfin has official and community apps for the main platforms and also plays in any web browser. App quality varies by device for both, so check that a good app exists for every device in your home before you choose.
+
+## Privacy and accounts
+
+Jellyfin runs entirely on your own server, and user accounts live there. Plex uses a Plex account to sign in and connect your devices, including for some features that work through Plex's own services.
+
+## Which should you choose?
+
+- **Choose Jellyfin** if you want hardware transcoding and remote streaming without paying, prefer open software, or want everything to stay on your own server.
+- **Choose Plex** if the people using it already rely on its apps, or a device you need only supports Plex, and you are happy to pay for Plex Pass.
+- **Not sure?** Run both. They can share the same media folders, so you can test Jellyfin next to an existing Plex server.

@@ -1,0 +1,84 @@
+---
+title: "Proxmox vs Unraid: Which to Run on a First Home Server"
+description: "Proxmox VE vs Unraid compared: price, storage, virtual machines, containers and who each suits. Proxmox is free and open source; Unraid is a paid license."
+h1: "Proxmox vs Unraid for a first home server"
+lede: "Choose Unraid if your server is mainly a place to store files and run apps, especially with drives of different sizes. Choose Proxmox if it is mainly for virtual machines and containers, and you are comfortable learning Linux."
+keyword: proxmox vs unraid
+hub: mini-pc
+type: comparison
+published: 2026-12-01
+updated: 2026-12-01
+related: ["/mini-pc/proxmox-hardware-requirements/", "/mini-pc/truenas-hardware/", "/mini-pc/n100-vs-n150/", "/mini-pc/homelab-ideas/"]
+faq:
+  - q: "Is Proxmox free?"
+    a: "Proxmox VE is open source under the GNU AGPLv3 and its developer describes it as free software with paid support. Paid subscriptions add access to the Enterprise Repository and, above the Community tier, support tickets."
+  - q: "How much does Unraid cost?"
+    a: "Unraid's Starter license is $49 for up to 6 storage devices, Unleashed is $109 for unlimited devices, and Lifetime is $249. Starter and Unleashed include one year of updates, then optional $36 yearly extensions."
+  - q: "Can I mix drive sizes?"
+    a: "In Unraid's main array, yes: drives of different capacities can be mixed, as long as no data drive is larger than your parity drive. Proxmox's ZFS and Ceph storage work best with matching drives."
+  - q: "Can I run Unraid inside Proxmox?"
+    a: "Some people do, passing the drives through to an Unraid virtual machine. It adds complexity, so it is not a good first setup."
+sources:
+  - title: "Proxmox VE wiki: Introduction"
+    url: "https://pve.proxmox.com/wiki/Introduction"
+  - title: "Proxmox VE wiki: Licensing (GNU AGPLv3)"
+    url: "https://pve.proxmox.com/wiki/Licensing"
+  - title: "Proxmox: Proxmox VE subscription pricing"
+    url: "https://proxmox.com/en/products/proxmox-virtual-environment/pricing"
+  - title: "Unraid blog: New pricing (license tiers)"
+    url: "https://unraid.net/blog/new-pricing"
+  - title: "Unraid docs: Storage management"
+    url: "https://docs.unraid.net/unraid-os/manual/storage-management"
+  - title: "Unraid docs: Array overview"
+    url: "https://docs.unraid.net/unraid-os/using-unraid-to/manage-storage/array/overview"
+---
+
+## The short answer
+
+> **Unraid** is a paid NAS operating system built around flexible storage. You can mix drives of different sizes, add drives one at a time and run apps in Docker containers from a friendly web interface.
+>
+> **Proxmox VE** is free, open-source virtualization. It is built to run many virtual machines and Linux containers, with enterprise features like clustering, ZFS and Ceph, and expects more Linux knowledge.
+
+## Proxmox vs Unraid at a glance
+
+| | Proxmox VE | Unraid |
+| --- | --- | --- |
+| Price | Free; optional subscriptions from €120 per CPU socket per year | $49 Starter (6 devices), $109 Unleashed, $249 Lifetime |
+| License | Open source, GNU AGPLv3 | Paid, closed source |
+| Built on | Debian GNU/Linux | Boots from a USB flash device |
+| Main strength | Virtual machines (KVM) and Linux containers (LXC) | Flexible storage plus Docker apps |
+| Storage | ZFS, Ceph and other Linux storage | Parity array that mixes drive sizes, plus cache pools |
+| Clustering | Yes, every node can manage the cluster | No |
+| Best for | Running many VMs and services | A media and file server that grows drive by drive |
+
+Unraid prices in US dollars; Proxmox subscription prices in euros, per CPU socket per year. Checked December 1, 2026.
+
+## Price and licensing
+
+**Proxmox VE** is released under the GNU Affero General Public License, version 3. Its developer describes it as free software with paid support. Subscriptions are yearly and priced per CPU socket: Community €120, Basic €370, Standard €550 and Premium €1,100. The Community tier adds access to the stable Enterprise Repository but no support tickets; help comes from the public forum.
+
+**Unraid** uses paid licenses. Starter costs $49 and supports up to 6 attached storage devices. Unleashed costs $109 with no device limit. Both include a year of updates, then optional extensions at $36 a year. If you skip the extension you keep your license and stay on your current version. Lifetime costs $249 and includes updates for life.
+
+## Storage: the biggest difference
+
+**Unraid's array** is its headline feature. Drives of different capacities can sit in the same array, protected by one or two parity drives. The parity drive must be at least as large as your biggest data drive. Each data drive keeps its own separate file system, so if more drives fail than parity can rebuild, the drives that survived are still readable.
+
+The trade-off is speed. Unraid's documentation notes the main array has no striping or performance scaling, and gives typical write speeds of 20 to 120 MB/s depending on the write mode. Fast SSD cache pools sit in front of the array to help.
+
+**Proxmox** uses standard Linux storage, including ZFS and the Ceph distributed storage system. ZFS is fast and protects against silent data corruption, but it is happiest with drives of matching size planned up front, which suits a server built in one go rather than one that grows a drive at a time.
+
+## Virtual machines and containers
+
+**Proxmox** is built for this. It combines two kinds of virtualization: KVM for full virtual machines and LXC for lightweight Linux containers, all managed from a web interface. It also includes clustering across several machines and a built-in backup tool that snapshots running VMs and containers.
+
+**Unraid** runs Docker containers and virtual machines too, and many home users only need its apps for media servers, downloads and backups. It is not designed for multi-machine clusters.
+
+## Ease of use
+
+Unraid is aimed at home users: installing an app is usually a few clicks in its web interface. Proxmox's web interface is capable, but you will meet Linux concepts such as storage pools, bridges and container templates sooner. Proxmox is a good way to learn those skills; Unraid is the faster route to a working media server.
+
+## Which should you choose?
+
+- **Choose Unraid** if your server is mainly for storing files and media, you have drives of different sizes, or you want to add drives over time, and you are happy to pay for the license.
+- **Choose Proxmox** if you want to run several virtual machines and containers, want open-source software with no license fee, or plan to learn Linux and virtualization.
+- **On a small mini PC** with one or two drives, either works. Check the hardware first: our [N100 vs N150](/mini-pc/n100-vs-n150/) comparison explains the memory limits of popular low-power chips.

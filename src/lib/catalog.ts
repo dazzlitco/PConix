@@ -38,9 +38,9 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Mini PC database', href: '/data/mini-pc-database/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Specs, ports and idle power for popular mini PCs.', live: false },
   { title: 'LLM model sizes', href: '/data/llm-model-sizes/', hub: 'data', intent: 'data', tag: 'Data', blurb: 'Parameter counts and context lengths for open models.', live: false },
   // Mini PC & Homelab
-  { title: 'Jellyfin vs Plex', href: '/mini-pc/jellyfin-vs-plex/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Which media server should you run?', live: false },
-  { title: 'N100 vs N150', href: '/mini-pc/n100-vs-n150/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Is the newer low-power chip worth it?', live: false },
-  { title: 'Proxmox vs Unraid', href: '/mini-pc/proxmox-vs-unraid/', hub: 'mini-pc', intent: 'compare', tag: 'Homelab', blurb: 'Which to run on a first home server.', live: false },
+  { title: 'Jellyfin vs Plex', href: '/mini-pc/jellyfin-vs-plex/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Which media server should you run?', live: true },
+  { title: 'N100 vs N150', href: '/mini-pc/n100-vs-n150/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Is the newer low-power chip worth it?', live: true },
+  { title: 'Proxmox vs Unraid', href: '/mini-pc/proxmox-vs-unraid/', hub: 'mini-pc', intent: 'compare', tag: 'Homelab', blurb: 'Which to run on a first home server.', live: true },
   { title: 'Homelab ideas', href: '/mini-pc/homelab-ideas/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'What to run on your first home server.', live: false },
   { title: 'Proxmox hardware requirements', href: '/mini-pc/proxmox-hardware-requirements/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'What Proxmox needs to run well.', live: false },
   { title: 'TrueNAS hardware guide', href: '/mini-pc/truenas-hardware/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'Hardware choices for a TrueNAS box.', live: false },
@@ -52,7 +52,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Mini PC for emulation', href: '/mini-pc/mini-pc-for-emulation/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Mini PCs that run emulators smoothly.', live: false },
   { title: 'Minisforum MS-01 review', href: '/mini-pc/reviews/minisforum-ms-01/', hub: 'mini-pc', intent: 'buy', tag: 'Review', blurb: 'The homelab favorite, examined.', live: false },
   // Local AI
-  { title: 'Ollama vs LM Studio', href: '/local-ai/ollama-vs-lm-studio/', hub: 'local-ai', intent: 'compare', tag: 'Local AI', blurb: 'Which local AI app should you use?', live: false },
+  { title: 'Ollama vs LM Studio', href: '/local-ai/ollama-vs-lm-studio/', hub: 'local-ai', intent: 'compare', tag: 'Local AI', blurb: 'Which local AI app should you use?', live: true },
   { title: 'Install a local LLM on Windows', href: '/local-ai/install-local-llm-windows/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Run a language model on your own PC.', live: false },
   { title: 'How much VRAM do I need?', href: '/local-ai/how-much-vram/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'GPU memory for local AI models, explained.', live: false },
   { title: 'Best local LLMs', href: '/local-ai/best-local-llm/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Open models worth running at home.', live: false },
@@ -71,4 +71,4 @@ export const liveLinks = (hrefs: string[]) =>
   hrefs.map(find).filter((i): i is CatalogItem => !!i && i.live).map((i) => ({ label: i.title, href: i.href }));
 
 /** Hub index pages that are built. Add a hub here when its page ships. */
-export const HUBS_LIVE: Hub[] = ['tools'];
+export const HUBS_LIVE: Hub[] = ['tools', 'mini-pc', 'local-ai'];
