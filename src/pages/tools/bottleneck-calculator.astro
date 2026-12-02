@@ -1,0 +1,54 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import BottleneckChecker from '@/tools/bottleneck/BottleneckChecker.astro';
+import { THRESHOLDS } from '@/tools/bottleneck/logic';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Bottleneck Calculator: Is Your CPU or GPU Limiting Your FPS?"
+  description="Bottleneck calculator that checks your own PC: enter your FPS and GPU Busy time from Intel PresentMon to see whether your CPU or GPU limits your frame rate."
+  h1="Bottleneck calculator"
+  intro="Find out whether your processor or your graphics card is holding back your frame rate, measured on your own PC in the game you play. Enter two numbers from Intel's free PresentMon tool, and the calculator tells you which part is the limit and what to do about it."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Bottleneck calculator' }]}
+  relatedTools={liveLinks(['/tools/fps-calculator/', '/tools/can-my-pc-run-it/', '/tools/refresh-rate-test/'])}
+  faq={[
+    { q: 'Why not just pick my CPU and GPU from a list?', a: 'Most bottleneck calculators do that and return a percentage from a formula nobody publishes. A bottleneck depends on the game, the scene, the resolution and the settings, so the same pair of parts can be CPU-limited in one game and GPU-limited in another. Measuring your own PC in your own game gives a real answer.' },
+    { q: 'What is GPU Busy?', a: 'A PresentMon measurement of how long the graphics card spent working on each frame. If it is close to the frame time, the graphics card is the limit. If frame time is much longer, the graphics card is waiting, usually on the processor.' },
+    { q: 'Does PresentMon work with NVIDIA and AMD cards?', a: 'Intel describes PresentMon as multi-vendor and open source, and it supports Windows 10 and 11. Some of its sensor readings depend on what your graphics card and driver report.' },
+    { q: 'Is a CPU bottleneck bad?', a: 'Not necessarily. Some part is always the limit. A CPU limit at 200 FPS is not a problem on a 144 Hz monitor. It only matters if the frame rate is lower than you want.' },
+    { q: 'How did you choose the 90% and 75% cut-offs?', a: `PresentMon's guidance is that frame time much longer than GPU Busy means something other than the graphics card is the limit, but it gives no exact figure. We call it GPU-limited at ${THRESHOLDS.gpuBound * 100}% or more and CPU-limited at ${THRESHOLDS.cpuBound * 100}% or less. These cut-offs are our own choice.` },
+  ]}
+>
+  <BottleneckChecker slot="tool" />
+
+  <h2 style="margin-top:0">How to measure with PresentMon</h2>
+  <ol>
+    <li><strong>Download Intel PresentMon</strong> from Intel's website. It is free and runs on Windows 10 and 11.</li>
+    <li><strong>Turn off frame caps</strong> for the test: V-Sync off and any in-game or driver frame limiter off. Otherwise the cap, not your hardware, sets the frame rate.</li>
+    <li><strong>Open PresentMon and its overlay,</strong> then start your game.</li>
+    <li><strong>Play a demanding scene for a minute or two,</strong> such as a busy city or a big fight, not a menu.</li>
+    <li><strong>Note the averages</strong> for FPS (or frame time) and GPU Busy, in milliseconds, from the same stretch of play.</li>
+    <li><strong>Enter them above.</strong> Repeat in another scene or game: the limit often changes.</li>
+  </ol>
+
+  <h2>How the calculator decides</h2>
+  <p>PresentMon defines <strong>frame time</strong> as the total time between frames, and <strong>GPU Busy</strong> as how long the graphics card spent working on each frame. Frame time can never be shorter than GPU Busy.</p>
+  <ul>
+    <li><strong>GPU Busy {THRESHOLDS.gpuBound * 100}% or more of frame time:</strong> the graphics card is working nearly the whole time, so it is the limit.</li>
+    <li><strong>GPU Busy {THRESHOLDS.cpuBound * 100}% or less:</strong> the graphics card spends a quarter or more of each frame waiting. The processor, or the game engine, is the limit.</li>
+    <li><strong>In between:</strong> the two are roughly balanced.</li>
+    <li><strong>FPS at your cap:</strong> V-Sync or a limiter is the limit, so the test says nothing about your hardware.</li>
+  </ul>
+  <p>The calculator also shows 1000 ÷ GPU Busy: roughly the frame rate your graphics card could reach if the processor kept up. Treat it as a rough ceiling, not a promise.</p>
+
+  <h2>What to do about it</h2>
+  <p><strong>GPU-limited:</strong> lower the resolution or graphics settings, or turn on upscaling such as DLSS, FSR or XeSS. For more headroom, a faster graphics card helps. See the <a href="/tools/fps-calculator/">FPS calculator</a> to compare cards.</p>
+  <p><strong>CPU-limited:</strong> you can raise graphics quality or resolution at little cost. Close background apps, and lower settings that load the processor, such as view distance and crowd density. For a lasting fix, a faster processor helps more than a faster graphics card.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://github.com/GameTechDev/PresentMon/blob/main/README-CaptureApplication.md" rel="nofollow">PresentMon capture application README</a> (definitions of Frame Time and GPU Busy)</li>
+    <li><a href="https://www.techspot.com/article/2723-intel-presentmon/" rel="nofollow">TechSpot: Intel PresentMon explained</a> (using GPU Busy and frame time to spot CPU or GPU limits)</li>
+    <li><a href="https://game.intel.com/intel-presentmon/" rel="nofollow">Intel PresentMon</a> (download, Windows 10 and 11 support)</li>
+  </ul>
+</ToolLayout>

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-030 | 2026-12-01 | Bottleneck calculator live | Measures the user's own PC: FPS + PresentMon GPU Busy (D-025); all catalog pages now live |
 | R-029 | 2026-12-01 | Launch: indexing on | Demo pages removed, SITE.noindex false; AdSense deferred until search traffic (D-024) |
 | R-028 | 2026-12-01 | Phase 3 pages | Ryzen AI Max+ 395, Minisforum MS-01 overview, TrueNAS hardware, homelab ideas |
 | R-027 | 2026-12-01 | Can my PC run it; Phase 2 complete | 7 games from Steam; GPU check via one Tom's legacy table (82 cards); Phase 2 done |
@@ -47,6 +48,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-030 · 2026-12-01 · Bottleneck calculator (checker version)
+
+**Done**
+- Anjam chose to handle the held pages one by one, starting with the bottleneck checker.
+- `/tools/bottleneck-calculator/` (keyword "bottleneck calculator", 27,100 / KD 50).
+  - The user enters average FPS and average GPU Busy (ms) from Intel PresentMon, plus an optional frame cap.
+  - Output: which part limits the frame rate (graphics card, processor or game, balanced, frame cap, or "check your readings"), a GPU-busy share bar, a rough GPU ceiling (1000 ÷ GPU Busy) and advice.
+  - Below the tool: a PresentMon measuring how-to, the decision rules, what to do, sources and FAQ.
+- Logic: `src/tools/bottleneck/logic.ts`.
+  - GPU Busy ≥ 90% of frame time means the GPU is the limit; ≤ 75% means the CPU or game; in between is balanced.
+  - FPS ≥ 97% of the cap means capped.
+  - GPU Busy more than 5% above frame time means the readings look wrong.
+  - 6 new tests; 70 in total.
+- Sources:
+  - PresentMon capture README for the metric definitions: Frame Time "total amount of time in between frames on the CPU"; GPU Busy "how long the GPU spent working on this frame"
+  - TechSpot for the rule that frame time much longer than GPU Busy means the CPU or something else is the limit, and nearly equal means the GPU
+  - Intel's PresentMon page: multi-vendor, Windows 10 and 11
+- Catalog: bottleneck live with a new blurb. No unbuilt catalog entries remain. Tools hub description updated.
+- Checks: build 0 errors; 70 tests pass; no broken links in 55 pages. Renders at 360px and 1280px with no overflow and no placeholders. Interaction checked: 90 FPS with 6.5 ms → CPU-limited (59%, about 154 FPS ceiling); 10.8 ms → GPU; 144 FPS at a 144 cap → frame cap; no script errors.
+
+**Decisions**
+- D-025: The bottleneck page measures the user's own PC (PresentMon FPS and GPU Busy) instead of estimating from part names. The 90% and 75% cut-offs are PConix's own and are stated on the page. A parts-based mode can be added later if a licensed per-CPU FPS source is obtained (D-020).
+
+**Open (held pages, one by one per Anjam)**
+- Next: Aimlabs how-to page, the Roblox measurement test, and the bottleneck data permission email.
+
+---
 
 ### R-029 · 2026-12-01 · Launch: site opened to search engines
 
@@ -736,6 +765,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-025 | 2026-12-01 | Bottleneck page measures the user's PC (PresentMon GPU Busy vs frame time); our 90%/75% cut-offs stated | R-030 |
 | D-024 | 2026-12-01 | Apply to AdSense after steady search traffic, not at launch | R-029 |
 | D-023 | 2026-12-01 | MS-01 review ships as a spec-based overview at /mini-pc/minisforum-ms-01/ until hands-on testing is possible | R-028 |
 | D-022 | 2026-12-01 | Can my PC run it: GPU compared within one benchmark table; bar = weakest listed card in table; CPU never auto-judged | R-027 |

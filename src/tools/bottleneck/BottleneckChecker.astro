@@ -1,0 +1,80 @@
+---
+/** Bottleneck checker widget: FPS + GPU Busy (from PresentMon) → which part limits FPS. */
+---
+<div class="tool-shell bn-calc">
+  <div class="tool-inputs">
+    <div class="fields">
+      <div class="field">
+        <label for="bn-fps">Average FPS</label>
+        <input id="bn-fps" class="input" type="text" inputmode="decimal" autocomplete="off" value="90" data-input="fps" />
+      </div>
+      <div class="field">
+        <label for="bn-busy">Average GPU Busy (ms)</label>
+        <input id="bn-busy" class="input" type="text" inputmode="decimal" autocomplete="off" value="6.5" data-input="busy" />
+      </div>
+    </div>
+    <div class="field" style="flex:none">
+      <label for="bn-cap">Frame cap or V-Sync refresh rate (optional)</label>
+      <input id="bn-cap" class="input" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 144" data-input="cap" />
+      <span class="small muted">Leave empty if your frame rate is uncapped and V-Sync is off.</span>
+    </div>
+    <p class="small muted" style="margin:0">Read both numbers from Intel PresentMon while playing. The steps are below the tool.</p>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">What limits your frame rate</span>
+    <span class="result verdict" data-out="verdict">—</span>
+    <span class="label" data-out="detail"></span>
+    <div class="share" aria-hidden="true"><span class="fill" data-out="bar"></span></div>
+    <span class="label" data-out="sharetext"></span>
+    <div class="divider"></div>
+    <ul class="advice" data-out="advice"></ul>
+  </div>
+</div>
+
+<script>
+  import { checkBottleneck, fpsToFrameTime, THRESHOLDS, type Verdict } from './logic';
+  const TITLE: Record<Verdict, string> = {
+    gpu: 'Your graphics card',
+    cpu: 'Your processor (or the game)',
+    mixed: 'Both, roughly balanced',
+    capped: 'Your frame cap',
+    check: 'Check your readings',
+  };
+  const ADVICE: Record<Verdict, string[]> = {
+    gpu: ['Lower resolution or graphics settings, or turn on upscaling, to raise FPS.', 'A faster graphics card would help; a faster processor would help little here.', 'You can raise CPU-heavy settings (view distance, crowds) at little cost.'],
+    cpu: ['Raising resolution or graphics quality will cost little FPS, since the graphics card has spare time.', 'A faster processor or memory would help more than a faster graphics card.', 'Close background apps, and try lowering CPU-heavy settings such as view distance or crowd density.'],
+    mixed: ['Neither part is clearly holding the other back.', 'Test a heavier scene: the limit often changes between areas of a game.'],
+    capped: ['Your FPS is sitting at your cap, so the hardware is not the limit right now.', 'To find the hardware limit, turn off V-Sync and frame limiters, then measure again.'],
+    check: ['GPU Busy should not be longer than the frame time. Check you copied average values from the same moment, in milliseconds.'],
+  };
+  for (const root of document.querySelectorAll<HTMLElement>('.bn-calc')) {
+    const val = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-input="${k}"]`)!.value.trim().replace(',', '.'));
+    const text = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const bar = root.querySelector<HTMLElement>('[data-out="bar"]')!;
+    const list = root.querySelector('[data-out="advice"]')!;
+    const render = () => {
+      const fps = val('fps'), busy = val('busy'), cap = val('cap');
+      const r = fps > 0 ? checkBottleneck({ frameTimeMs: fpsToFrameTime(fps), gpuBusyMs: busy, capFps: cap > 0 ? cap : undefined }) : null;
+      if (!r) {
+        text('verdict', '—'); text('detail', 'Enter your average FPS and GPU Busy time'); text('sharetext', ''); bar.style.width = '0'; list.replaceChildren();
+        return;
+      }
+      text('verdict', TITLE[r.verdict]);
+      text('detail', `Frame time ${(1000 / r.fps).toFixed(1)} ms · GPU Busy ${busy.toFixed(1)} ms`);
+      bar.style.width = `${(r.gpuShare * 100).toFixed(0)}%`;
+      text('sharetext', r.verdict === 'check' ? '' : `Graphics card busy ${(r.gpuShare * 100).toFixed(0)}% of each frame (GPU-limited at ${THRESHOLDS.gpuBound * 100}% or more, CPU-limited at ${THRESHOLDS.cpuBound * 100}% or less). On its own, the card could manage about ${r.gpuLimitFps.toFixed(0)} FPS.`);
+      list.replaceChildren(...ADVICE[r.verdict].map((a) => { const li = document.createElement('li'); li.textContent = a; return li; }));
+    };
+    root.querySelectorAll('input').forEach((i) => i.addEventListener('input', render));
+    render();
+  }
+</script>
+
+<style>
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .verdict { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .share { height: 10px; border-radius: 5px; background: var(--color-border-on-dark); overflow: hidden; }
+  .share .fill { display: block; height: 100%; width: 0; background: var(--color-primary-on-dark); transition: width .2s; }
+  .advice { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; color: var(--color-text-on-dark); }
+</style>

@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-029)
-**Phase:** 3 · Scale. **52 of 55 pages live.** Phases 1–3 content done except 3 held pages: bottleneck calculator (D-020), Roblox to Valorant (no source), Aimlabs pair (D-017, answered in FAQ). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
+**Last updated:** 2026-12-01 (session R-030)
+**Phase:** 3 · Scale. **53 of 55 pages live.** Phases 1–3 content done except 2 held pages: Roblox to Valorant (no source; measurement test planned) and Aimlabs (D-017; how-to page planned). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -20,7 +20,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Home page | Built |
 | Trust pages | Built, no placeholders |
 | Search and 404 | Built |
-| Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, Can my PC run it, RAID, PPI, electricity cost and LLM VRAM calculators, dead pixel, refresh rate, double click |
+| Tools live | Sens converter, 3 pair pages, eDPI, FPS calculator, Bottleneck calculator (checker), Can my PC run it, RAID, PPI, electricity cost and LLM VRAM calculators, dead pixel, refresh rate, double click |
 | Comparisons live | Jellyfin vs Plex, N100 vs N150, Proxmox vs Unraid, Ollama vs LM Studio |
 | Hubs live | Tools, Mini PC & Homelab, Local AI, Data |
 | Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 modern rows (48 GPUs) + 82 legacy rows (Tom's Hardware); `game-requirements.json` 7 games (Steam); `llm-models.json` 8 models; `gpus.json` 25 cards; `minipcs.json` 6 mini PCs |
@@ -66,7 +66,8 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Ryzen AI Max+ 395 for local AI; Minisforum MS-01 overview (D-023); TrueNAS hardware guide; Homelab ideas (R-028)
 - [ ] Ongoing: refresh top pages; more sensitivity pairs (keyword data needed, Semrush down); outreach (Anjam)
 - [ ] Grow datasets: more games in Can my PC run it (age-gated games need another official source), more PSUs and SFX units, more mini PCs with measured idle power
-- [ ] Bottleneck calculator: waiting for a per-CPU FPS source (permission email to TechPowerUp or Gamers Nexus, draft available)
+- [x] Bottleneck calculator live as a PresentMon checker (R-030, D-025)
+- [ ] Held pages, one by one: Aimlabs how-to page; Roblox measurement test (Anjam, about 30–45 min); permission email for per-CPU FPS data (adds a parts-based mode later)
 
 ## Launch checklist
 
@@ -98,7 +99,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 | Group | Planned | Built |
 | --- | --- | --- |
-| Tools | 12 | 11 |
+| Tools | 12 | 12 |
 | Data pages (incl. PSU tier list) | 5 | 5 |
 | Programmatic sens pairs | 5 | 3 |
 | Comparisons | 4 | 4 |
@@ -108,4 +109,4 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs | 4 | 4 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **52** |
+| **Total** | **55** | **53** |
