@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-02 (session R-035)
-**Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare. **Full-site audit done (R-035):** SEO audit 0 errors, mobile Lighthouse 99–100 with CLS 0, 0 device issues at 5 widths.
+**Last updated:** 2026-12-02 (session R-036)
+**Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. **pconix.com is live on Cloudflare (R-036)** and indexable. **Full-site audit done (R-035):** SEO audit 0 errors, mobile Lighthouse 99–100 with CLS 0, 0 device issues at 5 widths.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -29,7 +29,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Speed | Mobile Lighthouse 99–100, CLS 0 (font fallbacks + preloads) |
 | Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
 | Indexing | On since 2026-12-01 (`SITE.noindex = false`); /search/ and *.pages.dev stay noindex |
-| Live site | Old WordPress theme still on pconix.com |
+| Live site | New site live at https://pconix.com/ (R-036) |
 
 ## Waiting on the owner
 
@@ -76,7 +76,8 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 - [x] Search Console: no manual actions, no security issues (Anjam)
 - [x] Demo pages deleted; `SITE.noindex = false` (R-029)
-- [ ] Point pconix.com DNS to Cloudflare Pages (Anjam)
+- [x] Point pconix.com DNS to Cloudflare Pages (Anjam, R-036)
+- [ ] Redirect www.pconix.com to pconix.com in Cloudflare, if www is used (Anjam)
 - [ ] Submit `sitemap-index.xml` in Search Console and Bing (Anjam)
 - [ ] GA4: Anjam to send the Measurement ID (G-XXXXXXX). Then add the tag, update the Privacy page and add a consent banner for EU/UK visitors
 - [ ] AdSense: apply once there is steady search traffic (D-024)

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-036 | 2026-12-02 | Domain live on Cloudflare | pconix.com serves the new site; indexing confirmed on (no noindex) |
 | R-035 | 2026-12-02 | Full-site SEO, speed and device audit | og image added, titles ≤ 60 chars (D-028), internal links, tap targets, font CLS fix; new `check:seo` script |
 | R-034 | 2026-12-02 | Logo and favicon | Anjam's icon traced to SVG; favicon set; WebP logo in header/footer |
 | R-033 | 2026-12-02 | Roblox to Valorant page (cm/360 method) | Live without a Roblox yaw; exact converter added after the measurement test (D-027). All 55 pages live |
@@ -53,6 +54,26 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-036 · 2026-12-02 · pconix.com live on Cloudflare
+
+**Done**
+- Anjam pointed pconix.com to Cloudflare Pages.
+- He asked for noindex to be removed. It was already off: `SITE.noindex = false` since launch (R-029), so there was nothing to change.
+- Checked the live home page:
+  - Title "PConix: Free PC Tools Built on Cited Data"
+  - No robots meta tag
+  - og:image `/images/og-default.png`, which means the R-035 build is live
+- Where noindex still applies, on purpose:
+  - `/search/` and the 404 page
+  - `*.pages.dev`, through `public/_headers`; the rule matches only the preview host, not pconix.com
+- `robots.txt` allows everything and lists `sitemap-index.xml`.
+
+**Open**
+- Anjam: submit `https://pconix.com/sitemap-index.xml` in Search Console and Bing Webmaster Tools; use URL Inspection to request indexing of the home page and the top tools.
+- Anjam: make sure www.pconix.com redirects to pconix.com (Cloudflare redirect rule), if www is in use.
+
+---
 
 ### R-035 · 2026-12-02 · Full-site SEO, speed and device audit
 
