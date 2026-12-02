@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-032 | 2026-12-01 | Roblox test kit | AutoHotkey count-injection script + instructions for Anjam's measurement |
 | R-031 | 2026-12-01 | Aimlabs how-to page | /tools/sens-converter/aimlabs/: steps from Aimlabs' guide + cm/360 check tool (D-026) |
 | R-030 | 2026-12-01 | Bottleneck calculator live | Measures the user's own PC: FPS + PresentMon GPU Busy (D-025); all catalog pages now live |
 | R-029 | 2026-12-01 | Launch: indexing on | Demo pages removed, SITE.noindex false; AdSense deferred until search traffic (D-024) |
@@ -49,6 +50,18 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-032 · 2026-12-01 · Roblox measurement test kit
+
+**Done**
+- Anjam chose to measure Roblox's sensitivity value directly (first-party test), since no published source exists.
+- `docs/roblox-test/roblox-yaw-test.ahk` (AutoHotkey v2) sends exact relative mouse counts with `mouse_event`, in 20-count steps, with hotkeys to adjust the count and to do full and half turns.
+- `docs/roblox-test/README.md`: setup (Enhance pointer precision off; first person or Shift Lock), measuring at four or more sensitivity values, alignment checks, a results table, and how yaw is worked out: 360 ÷ (counts × sensitivity).
+
+**Open**
+- Anjam runs the test and sends results. Then: if yaw is constant, add Roblox to games.json with source "PConix measurement" and a method page; if not, publish the measured table instead of a formula.
+
+---
 
 ### R-031 · 2026-12-01 · Aimlabs how-to page
 

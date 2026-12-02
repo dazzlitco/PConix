@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-031)
+**Last updated:** 2026-12-01 (session R-032)
 **Phase:** 3 · Scale. **54 of 55 pages live.** Phases 1–3 content done except 1 held page: Roblox to Valorant (no source; measurement test planned). Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -69,7 +69,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Bottleneck calculator live as a PresentMon checker (R-030, D-025)
 - [x] Aimlabs how-to page (R-031, D-026)
 - [x] Permission emails sent to TechPowerUp and Gamers Nexus (Anjam); waiting for replies, which would add a parts-based bottleneck mode
-- [ ] Roblox measurement test (Anjam, about 30–45 min, script from Claude)
+- [ ] Roblox measurement test: kit in `docs/roblox-test/` (R-032); waiting for Anjam's results
 
 ## Launch checklist
 
