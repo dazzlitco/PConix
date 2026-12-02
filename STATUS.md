@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-030)
-**Phase:** 3 · Scale. **53 of 55 pages live.** Phases 1–3 content done except 2 held pages: Roblox to Valorant (no source; measurement test planned) and Aimlabs (D-017; how-to page planned). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
+**Last updated:** 2026-12-01 (session R-031)
+**Phase:** 3 · Scale. **54 of 55 pages live.** Phases 1–3 content done except 1 held page: Roblox to Valorant (no source; measurement test planned). Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -67,7 +67,9 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [ ] Ongoing: refresh top pages; more sensitivity pairs (keyword data needed, Semrush down); outreach (Anjam)
 - [ ] Grow datasets: more games in Can my PC run it (age-gated games need another official source), more PSUs and SFX units, more mini PCs with measured idle power
 - [x] Bottleneck calculator live as a PresentMon checker (R-030, D-025)
-- [ ] Held pages, one by one: Aimlabs how-to page; Roblox measurement test (Anjam, about 30–45 min); permission email for per-CPU FPS data (adds a parts-based mode later)
+- [x] Aimlabs how-to page (R-031, D-026)
+- [x] Permission emails sent to TechPowerUp and Gamers Nexus (Anjam); waiting for replies, which would add a parts-based bottleneck mode
+- [ ] Roblox measurement test (Anjam, about 30–45 min, script from Claude)
 
 ## Launch checklist
 
@@ -101,7 +103,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | --- | --- | --- |
 | Tools | 12 | 12 |
 | Data pages (incl. PSU tier list) | 5 | 5 |
-| Programmatic sens pairs | 5 | 3 |
+| Programmatic sens pairs | 5 | 4 |
 | Comparisons | 4 | 4 |
 | Guides | 9 | 9 |
 | Buying guides | 8 | 8 |
@@ -109,4 +111,4 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs | 4 | 4 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **53** |
+| **Total** | **55** | **54** |

@@ -1,0 +1,63 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import SensConverter from '@/tools/sens-converter/SensConverter.astro';
+import { getGames } from '@/lib/data';
+import { cm360 } from '@/tools/sens-converter/logic';
+import { liveLinks } from '@/lib/catalog';
+
+const games = await getGames();
+const AIMLABS = 'https://support.aimlabs.com/hc/en-us/articles/38493112353815-PC-Sensitivity-Guide';
+const val = games.find((g) => g.id === 'valorant')!;
+const exCm = cm360(800, 0.4, val.yaw)!;
+---
+<ToolLayout
+  title="Aimlabs Sens Converter: Match Your Game Sensitivity in Aimlabs"
+  description="How to match your game sensitivity in Aimlabs: set the Game Profile, enter your sensitivity, DPI and FOV, then check your cm/360. Steps from Aimlabs' own guide."
+  h1="Aimlabs sensitivity: how to match your game"
+  intro="You don't need a converter to use your game sensitivity in Aimlabs: it converts it for you. Pick your game as the Game Profile, type in the sensitivity you already use, and Aimlabs keeps the same feel. Below are the steps from Aimlabs' guide, plus a tool to check your cm/360."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Sensitivity converter', href: '/tools/sens-converter/' }, { label: 'Aimlabs' }]}
+  relatedTools={liveLinks(['/tools/sens-converter/', '/tools/edpi-calculator/'])}
+  faq={[
+    { q: 'Is there an Aimlabs sensitivity converter?', a: 'Aimlabs has one built in. Set the Game Profile to the game you play and enter your normal sensitivity, and Aimlabs converts it. Changing the profile later keeps the same physical mouse movement.' },
+    { q: 'Do I need to enter my DPI in Aimlabs?', a: 'Aimlabs\' guide says to enter your mouse\'s DPI (CPI) if Advanced Sensitivity Options are on, matching your mouse software, because Aimlabs cannot detect it automatically.' },
+    { q: 'Which games can I pick as a profile?', a: 'Aimlabs\' guide names Valorant, Counter-Strike 2, Apex Legends, Rainbow Six Siege and Overwatch, among others. Check the Game Profile list in Aimlabs for the full set.' },
+    { q: 'Why does Aimlabs ask for my FOV?', a: 'Field of view changes how fast aiming feels on screen. Aimlabs\' guide says to enter your in-game FOV so it can match the scaling. Some games with a fixed FOV, such as Valorant, may lock this field.' },
+    { q: 'How do I check the conversion is right?', a: 'Compare cm/360, the distance your mouse travels for a full turn. Work out your game\'s cm/360 with the converter on this page, then check that a full turn in Aimlabs takes the same distance.' },
+  ]}
+>
+  <Fragment slot="tool">
+    <SensConverter games={games} from="valorant" to="cs2" sens={0.4} dpi={800} />
+    <p class="small muted" style="margin-top:12px">Use this to see your current game's cm/360, or to carry your sensitivity between the games we have sourced values for. Aimlabs itself is not in the list, because it converts from your game's profile on its own.</p>
+  </Fragment>
+
+  <h2 style="margin-top:0">Set your sensitivity in Aimlabs</h2>
+  <p>These steps follow <a href={AIMLABS} rel="nofollow">Aimlabs' PC Sensitivity Guide</a>.</p>
+  <ol>
+    <li><strong>Open Settings</strong> (usually the gear icon) and select the <strong>Controls</strong> or <strong>Sensitivity</strong> tab.</li>
+    <li><strong>Choose your Game Profile</strong> from the drop-down: the game you play most. This sets the sensitivity scale and formula Aimlabs uses.</li>
+    <li><strong>Enter your mouse DPI</strong> if <strong>Advanced Sensitivity Options</strong> are on. Use the value from your mouse software.</li>
+    <li><strong>Enter your Sensitivity Value</strong> exactly as it appears in your game's settings.</li>
+    <li><strong>Enter your Field of View (FOV)</strong> as set in your game. Some fixed-FOV games, such as Valorant, may lock it.</li>
+    <li>Aimlabs saves this as your <strong>Master Sensitivity</strong>.</li>
+  </ol>
+
+  <h2>Switching games</h2>
+  <p>Training for another game? Change the <strong>Game Profile</strong>. Aimlabs' guide says the Sensitivity Value then updates automatically to keep the same physical mouse movement. You do not need to work out a new number yourself.</p>
+
+  <h2>Check it with cm/360</h2>
+  <p><strong>cm/360</strong> is how far your mouse moves for one full 360° turn. If it matches in your game and in Aimlabs, the feel matches. For example, Valorant at sensitivity 0.4 and 800 DPI is about {exCm.toFixed(1)} cm/360.</p>
+  <ol>
+    <li>Find your game's cm/360 with the converter above, or the <a href="/tools/edpi-calculator/">eDPI calculator</a>.</li>
+    <li>In Aimlabs, put a mark on your mousepad, turn a full circle and measure how far the mouse moved.</li>
+    <li>If the two distances differ, check that your DPI and Game Profile are set correctly in Aimlabs.</li>
+  </ol>
+
+  <h2>Scoped and ADS sensitivity</h2>
+  <p>Aimlabs' guide notes that it usually has a separate multiplier for scoped or aim-down-sights sensitivity. Set it to match your game if you use a different scoped sensitivity there.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href={AIMLABS} rel="nofollow">Aimlabs: PC Sensitivity Guide</a></li>
+    <li>Game yaw values: our <a href="/data/game-sens-values/">game sensitivity values</a> dataset</li>
+  </ul>
+</ToolLayout>

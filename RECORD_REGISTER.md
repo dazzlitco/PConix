@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-031 | 2026-12-01 | Aimlabs how-to page | /tools/sens-converter/aimlabs/: steps from Aimlabs' guide + cm/360 check tool (D-026) |
 | R-030 | 2026-12-01 | Bottleneck calculator live | Measures the user's own PC: FPS + PresentMon GPU Busy (D-025); all catalog pages now live |
 | R-029 | 2026-12-01 | Launch: indexing on | Demo pages removed, SITE.noindex false; AdSense deferred until search traffic (D-024) |
 | R-028 | 2026-12-01 | Phase 3 pages | Ryzen AI Max+ 395, Minisforum MS-01 overview, TrueNAS hardware, homelab ideas |
@@ -48,6 +49,26 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-031 · 2026-12-01 · Aimlabs how-to page
+
+**Done**
+- Anjam sent the bottleneck data permission emails (drafts written this session for TechPowerUp and Gamers Nexus).
+- `/tools/sens-converter/aimlabs/` (keyword "aimlabs sens converter", 2,400 / KD 24). A how-to guide with a tool built in:
+  - Steps from Aimlabs' PC Sensitivity Guide: Settings → Controls/Sensitivity → Game Profile → DPI (with Advanced Sensitivity Options) → Sensitivity Value → FOV → Master Sensitivity; then switching games by changing the Game Profile.
+  - A cm/360 check method, a scoped/ADS note, an FAQ that includes the games the guide names, and sources.
+  - The existing sensitivity converter widget is embedded to show cm/360 for sourced games. Aimlabs itself is not added to games.json (no yaw value; it converts internally).
+- The sensitivity converter page links to the new page.
+- Checks: build 0 errors; 70 tests pass; no broken links in 56 pages; renders at 360px and 1280px with no overflow and no placeholders; widget check: Valorant 0.4 → CS2 1.273, 40.8 cm/360.
+
+**Decisions**
+- D-026: Aimlabs gets a how-to page built on Aimlabs' own guide, not a numeric converter (supersedes D-017's FAQ-only answer).
+
+**Open (held pages, one by one)**
+- Roblox measurement test (Anjam, about 30–45 min with a script from Claude).
+- Waiting for replies to the bottleneck data permission emails.
+
+---
 
 ### R-030 · 2026-12-01 · Bottleneck calculator (checker version)
 
@@ -765,6 +786,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-026 | 2026-12-01 | Aimlabs: how-to page from Aimlabs' own guide + cm/360 check, no numeric converter (supersedes D-017) | R-031 |
 | D-025 | 2026-12-01 | Bottleneck page measures the user's PC (PresentMon GPU Busy vs frame time); our 90%/75% cut-offs stated | R-030 |
 | D-024 | 2026-12-01 | Apply to AdSense after steady search traffic, not at launch | R-029 |
 | D-023 | 2026-12-01 | MS-01 review ships as a spec-based overview at /mini-pc/minisforum-ms-01/ until hands-on testing is possible | R-028 |
