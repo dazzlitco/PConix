@@ -1,5 +1,5 @@
 ---
-title: "TrueNAS Hardware Guide: Requirements, RAM, Boot Drive and Disks"
+title: "TrueNAS Hardware Guide: RAM, Boot Drive and Disks"
 description: "TrueNAS hardware requirements from the official guide: CPU, 8 GB minimum RAM and sizing, 20 GB SSD boot device, ECC advice and which drives to avoid."
 h1: "TrueNAS hardware guide"
 lede: "TrueNAS runs on any 64-bit Intel or AMD processor. Its official guide asks for at least 8 GB of RAM for up to eight drives, a 20 GB SSD to boot from and two matching drives for a storage pool, and warns against hardware RAID, USB-attached drives and SMR disks."
@@ -8,7 +8,7 @@ hub: mini-pc
 type: guide
 published: 2026-12-01
 updated: 2026-12-01
-related: ["/tools/raid-calculator/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/data/mini-pc-database/"]
+related: ["/tools/raid-calculator/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/data/mini-pc-database/", "/mini-pc/minisforum-ms-01/"]
 faq:
   - q: "How much RAM does TrueNAS need?"
     a: "The TrueNAS hardware guide says at least 8 GB for basic use with up to eight drives, plus 1 GB per drive beyond eight, plus whatever your apps and VMs need. For VMs on iSCSI it suggests at least 16 GB, and 32 GB or more for best performance. Deduplication adds about 5 GB per TB."

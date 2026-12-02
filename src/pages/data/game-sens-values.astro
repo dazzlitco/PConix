@@ -9,7 +9,7 @@ const checked = new Date(Math.max(...games.map((g) => g.checked.getTime())));
 const sources = new Set(games.map((g) => g.source));
 ---
 <DataLayout
-  title="Game Sensitivity Values: Yaw for Valorant, CS2, Fortnite, Apex"
+  title="Game Sensitivity (Yaw) Values: Valorant, CS2, Fortnite"
   description="The yaw values (degrees turned per mouse count) behind PConix's sensitivity converter, for Valorant, CS2, Fortnite, Apex Legends and Overwatch 2, with sources."
   h1="Game sensitivity values"
   intro="Each game turns your view by a fixed angle for every count your mouse sends, multiplied by your sensitivity. That angle is the game's yaw. These are the values our sensitivity converter and eDPI calculator use, each with its source."

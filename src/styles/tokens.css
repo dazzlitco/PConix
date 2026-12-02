@@ -1,3 +1,22 @@
+/* Size-matched fallbacks so text does not jump when the web fonts load (cuts layout shift).
+   Values computed from the font files against Arial metrics (Liberation Sans), 2026-12-02. */
+@font-face {
+  font-family: 'Poppins Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 118.14%;
+  ascent-override: 88.88%;
+  descent-override: 29.63%;
+  line-gap-override: 8.46%;
+}
+@font-face {
+  font-family: 'Source Sans Fallback';
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica');
+  size-adjust: 95.81%;
+  ascent-override: 106.88%;
+  descent-override: 41.75%;
+  line-gap-override: 0%;
+}
+
 /* PConix design tokens. Source: docs/BUILD_BRIEF.md section 4. Do not hard-code colors elsewhere. */
 :root {
   --color-primary: #B81B47;
@@ -22,8 +41,8 @@
   --color-bad: #B91C1C;
   --color-tier-c: #FED7AA;
 
-  --font-heading: 'Poppins', sans-serif;
-  --font-body: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --font-heading: 'Poppins', 'Poppins Fallback', sans-serif;
+  --font-body: 'Source Sans 3', 'Source Sans Fallback', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --radius-sm: 8px;

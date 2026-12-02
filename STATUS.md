@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-02 (session R-034)
-**Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
+**Last updated:** 2026-12-02 (session R-035)
+**Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare. **Full-site audit done (R-035):** SEO audit 0 errors, mobile Lighthouse 99–100 with CLS 0, 0 device issues at 5 widths.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -25,6 +25,8 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs live | Tools, Mini PC & Homelab, Local AI, Data |
 | Data | `games.json` sourced (5 games, incl. Fortnite); `psus.json` 20 Cybenetics records; `benchmarks.json` 144 modern rows (48 GPUs) + 82 legacy rows (Tom's Hardware); `game-requirements.json` 7 games (Steam); `llm-models.json` 8 models; `gpus.json` 25 cards; `minipcs.json` 6 mini PCs |
 | Link check | `npm run check:links`: 0 broken |
+| SEO audit | `npm run check:seo`: 0 errors; every indexable page has 3+ inbound links; titles ≤ 60 chars (D-028) |
+| Speed | Mobile Lighthouse 99–100, CLS 0 (font fallbacks + preloads) |
 | Cloudflare Pages | Live at https://pconix.pages.dev/ (preview, noindex) |
 | Indexing | On since 2026-12-01 (`SITE.noindex = false`); /search/ and *.pages.dev stay noindex |
 | Live site | Old WordPress theme still on pconix.com |
@@ -33,7 +35,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 
 - [x] Cloudflare Pages connected: https://pconix.pages.dev/
 - [x] Author bio live (confirm the master's degrees wording)
-- [ ] Check Search Console Manual actions and Security issues for pconix.com
+- [x] Search Console: no manual actions or security issues
 - [ ] Backlink profile check for pconix.com in Semrush once its API is back (before launch)
 - [x] Logo and favicon from Anjam's icon (R-034, `docs/brand/`)
 - [x] Old URL list: taken from the sitemap, 164 URLs in `docs/migration/old-urls.txt`, 4 redirects (D-018)
@@ -50,10 +52,8 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Batch 1A: sens converter + 2 pair pages, eDPI, dead pixel, refresh rate and double click tests, Tools hub
 - [x] Batch 1B: Jellyfin vs Plex, Ollama vs LM Studio, N100 vs N150, Proxmox vs Unraid; Mini PC & Homelab and Local AI hubs
 - [x] Batch 1C: Fortnite to Valorant; Aimlabs answered in FAQ (D-017); PSU tier list (D-019); FPS calculator and benchmark dataset (R-017)
-- [ ] Held: Roblox to Valorant (no cited yaw source)
-- [ ] Held: bottleneck calculator (D-020). Options for Anjam:
-  1. Wait for a source with per-CPU FPS limits that matches the GPU data
-  2. Ship it as a guide instead: how to check whether your CPU or GPU limits FPS (the GPU usage method), plus the cited CPU and GPU rankings, with no fake percentage
+- [x] Roblox to Valorant: live with cm/360 method (R-033)
+- [x] Bottleneck calculator: live as a checker (R-030, D-025)
 
 ## Phase 2 (complete)
 

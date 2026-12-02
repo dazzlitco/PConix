@@ -5,7 +5,10 @@ import { CATALOG, HUBS_LIVE } from '@/lib/catalog';
 
 // Only link to pages that are built.
 const isLive = (href: string) => { const item = CATALOG.find((i) => i.href === href); if (item) return item.live; const hub = href.split('/')[1]; return !['tools', 'mini-pc', 'local-ai', 'data'].includes(hub ?? '') || HUBS_LIVE.includes(hub as never); };
-const toolLinks = CATALOG.filter((i) => i.intent === 'tool' && i.live).slice(0, 4).map((i) => ({ label: i.title, href: i.href }));
+// Calculators first; the screen and mouse tests sit on the tools hub.
+const FOOTER_TOOLS = ['/tools/sens-converter/', '/tools/bottleneck-calculator/', '/tools/fps-calculator/', '/tools/can-my-pc-run-it/', '/tools/llm-vram-calculator/', '/tools/raid-calculator/', '/tools/power-cost-calculator/', '/tools/ppi-calculator/'];
+const toolLinks = FOOTER_TOOLS.map((h) => CATALOG.find((i) => i.href === h && i.live)).filter((i) => !!i).map((i) => ({ label: i!.title, href: i!.href }));
+toolLinks.push({ label: 'All tools', href: '/tools/' });
 const cols = FOOTER_NAV.map((c) => ({ ...c, links: (c.title === 'Tools' ? toolLinks : c.links).filter((l) => isLive(l.href)) })).filter((c) => c.links.length);
 const year = new Date().getFullYear();
 ---

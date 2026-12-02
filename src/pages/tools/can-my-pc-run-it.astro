@@ -13,12 +13,12 @@ const checked = new Date(Math.max(...games.map((g) => g.checked.getTime())));
 const legacySource = legacy[0]!.source;
 ---
 <ToolLayout
-  title="Can My PC Run It? Check Your GPU and RAM Against Game Requirements"
+  title="Can My PC Run It? Check Your GPU Against Game Specs"
   description={`Can your PC run it? Pick your graphics card and RAM to check them against the official requirements of ${games.length} popular PC games, using benchmark data.`}
   h1="Can my PC run it?"
   intro="Pick your graphics card and how much RAM you have to see which games your PC meets at minimum and recommended settings. Your card is compared with each game's listed cards using one consistent benchmark, not a guess."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Can my PC run it' }]}
-  relatedTools={liveLinks(['/tools/fps-calculator/', '/tools/refresh-rate-test/'])}
+  relatedTools={liveLinks(['/tools/fps-calculator/', '/tools/refresh-rate-test/', '/tools/bottleneck-calculator/'])}
   faq={[
     { q: 'How does this compare graphics cards?', a: 'Your card and the cards a game lists are looked up in the same benchmark table: Tom\'s Hardware\'s 2022–2024 GPU hierarchy, 1080p Medium, 8 games on one test PC. Your card meets a requirement if it scores at least as high as the weakest card the game lists.' },
     { q: 'Why does it say "check manually" for some games?', a: 'Some games describe their graphics requirement by features (for example "1 GB of video memory, DirectX 11") or name cards too old for our benchmark data. We show the requirement instead of guessing.' },

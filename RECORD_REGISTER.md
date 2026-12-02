@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-035 | 2026-12-02 | Full-site SEO, speed and device audit | og image added, titles ≤ 60 chars (D-028), internal links, tap targets, font CLS fix; new `check:seo` script |
 | R-034 | 2026-12-02 | Logo and favicon | Anjam's icon traced to SVG; favicon set; WebP logo in header/footer |
 | R-033 | 2026-12-02 | Roblox to Valorant page (cm/360 method) | Live without a Roblox yaw; exact converter added after the measurement test (D-027). All 55 pages live |
 | R-032 | 2026-12-01 | Roblox test kit | AutoHotkey count-injection script + instructions for Anjam's measurement |
@@ -52,6 +53,49 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-035 · 2026-12-02 · Full-site SEO, speed and device audit
+
+**Asked:** check the whole site for titles, descriptions, alt text, SEO issues, internal linking, image loading, page speed, bugs and different devices.
+
+**Found and fixed**
+- New `scripts/seo-audit.mjs` (`npm run check:seo`). It scans every built page for:
+  - title and description length, and duplicates
+  - canonical URL, og tags and whether the og image file exists
+  - `lang` and viewport
+  - one H1 per page, and heading jumps
+  - img alt, width/height and missing files
+  - valid JSON-LD, `target=_blank` without noopener, empty or vague link text
+  - inbound links per page
+- **Social image (56 errors):** `/images/og-default.png` did not exist, so every share preview was blank. Made a 1200 × 630 card: logo, tagline, three sections, brand colors.
+- **Titles:**
+  - 22 titles ran past 65 characters with " | PConix".
+  - BaseLayout now adds " | PConix" only when the full title stays within 60 characters (D-028).
+  - 9 guide, tool and data titles shortened to 60 or less.
+  - The About, Contact, Methodology, Privacy and Search titles were lengthened to say what each page is.
+- **Descriptions:** the tools hub (197), mini PC database (164) and Roblox (164) descriptions were cut under 160. Contact (66) was expanded.
+- **Alt text, headings, schema, canonicals:** no problems found. Every image has alt and size attributes, every page has one H1, and all JSON-LD parses.
+- **Internal links:**
+  - Before, 8 pages had only 1 inbound link: Ryzen AI Max+ 395, emulation, MS-01, bottleneck, PPI, Aimlabs, Fortnite to Valorant and Roblox.
+  - The footer Tools column now lists 8 calculators plus "All tools" (it showed 4).
+  - Related-link lists were added across 11 guides and 10 tools.
+  - Sens pair pages now cross-link to each other, to Roblox and to Aimlabs.
+  - Roblox and Aimlabs were added to the catalog, so they appear on the Tools hub.
+  - Every indexable page now has at least 3 linking pages.
+- **Page speed:**
+  - Mobile CLS was 0.122, caused by the web-font swap.
+  - Fixed with metric-matched fallback fonts (`Poppins Fallback`, `Source Sans Fallback` in tokens.css) and preloads for the two main font files.
+  - Mobile Lighthouse afterwards on home, sens converter, best GPU for AI and GPU AI specs: performance 99–100; accessibility, best practices and SEO 100; LCP 1.7–1.8 s; CLS 0.
+- **Devices:**
+  - All 56 pages were checked at 320, 375, 768, 1024 and 1440 px.
+  - No horizontal overflow, script errors or broken images.
+  - 235 tap targets under 24 px were raised to 24 px or more: byline links, "More from the author", TOC and related lists, FAQ and other `summary` rows, the GPU table's source links, and "All tools". The check now reports 0 issues.
+- **Checks:** build 0 errors; 72 tests pass; no broken links in 57 pages; SEO audit 0 errors (1 warning: the noindex /search/ title is short, by design).
+
+**Open**
+- Nothing new from this audit. Rerun `npm run check:seo` after adding pages.
+
+---
 
 ### R-034 · 2026-12-02 · Logo and favicon from Anjam's icon
 
@@ -849,6 +893,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-028 | 2026-12-02 | Titles stay within 60 characters; " \| PConix" is added only when it fits | R-035 |
 | D-027 | 2026-12-02 | Roblox page live with a cm/360 matching tool; exact converter only after a controlled measurement | R-033 |
 | D-026 | 2026-12-01 | Aimlabs: how-to page from Aimlabs' own guide + cm/360 check, no numeric converter (supersedes D-017) | R-031 |
 | D-025 | 2026-12-01 | Bottleneck page measures the user's PC (PresentMon GPU Busy vs frame time); our 90%/75% cut-offs stated | R-030 |

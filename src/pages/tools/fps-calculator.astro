@@ -19,7 +19,7 @@ const at60 = (r: (typeof RESOLUTIONS)[number]) => list.filter((g) => g.fps[r] >=
   h1="FPS calculator"
   intro="Pick a graphics card and a resolution to see its measured average FPS across a suite of modern games at Ultra settings. The numbers come from real benchmarks, not a formula."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'FPS calculator' }]}
-  relatedTools={liveLinks(['/tools/refresh-rate-test/', '/data/psu-tier-list/'])}
+  relatedTools={liveLinks(['/tools/refresh-rate-test/', '/data/psu-tier-list/', '/tools/bottleneck-calculator/', '/tools/can-my-pc-run-it/'])}
   faq={[
     { q: 'How accurate is this FPS calculator?', a: `It shows measured averages, so it is accurate for the games, settings and test PC used. Your own FPS in a given game can be well above or below the average: lighter games such as Counter-Strike 2 run much faster, demanding ones slower.` },
     { q: 'Does my CPU change these numbers?', a: `Yes, especially at 1080p. These results were measured with an ${meta.cpu}, one of the fastest gaming processors, so the graphics card is the limit. A slower CPU can lower your FPS, most of all at 1080p and with the fastest cards.` },

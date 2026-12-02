@@ -13,7 +13,7 @@ const mixed = calcRaid('raid5', [4, 4, 8]);
   h1="RAID calculator"
   intro="Enter your drives and pick a RAID level to see how much space you can actually use and how many drives can fail without losing data. Covers standard RAID and ZFS RAIDZ, with every level compared side by side."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'RAID calculator' }]}
-  relatedTools={liveLinks(['/tools/power-cost-calculator/'])}
+  relatedTools={liveLinks(['/tools/power-cost-calculator/', '/mini-pc/truenas-hardware/'])}
   relatedGuides={liveLinks(['/mini-pc/proxmox-vs-unraid/', '/mini-pc/truenas-hardware/', '/mini-pc/'])}
   faq={[
     { q: 'Which RAID level is best for a home NAS?', a: 'For four or more drives, RAID 6 or RAIDZ2 is the safer choice because it survives two failed drives. RAID 5 or RAIDZ1 gives more space but survives only one. For two drives, a mirror (RAID 1) is the usual choice.' },

@@ -9,6 +9,8 @@ import '@fontsource/source-sans-3/700.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '@/styles/tokens.css';
+import poppins700 from '@fontsource/poppins/files/poppins-latin-700-normal.woff2?url';
+import sans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2?url';
 import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -29,7 +31,8 @@ type Props = SeoProps;
 const { title, description, ogImage = '/images/og-default.png', ogType = 'website' } = Astro.props;
 const canonical = new URL(Astro.props.canonical ?? Astro.url.pathname, SITE.url).href;
 const noindex = SITE.noindex || Astro.props.noindex;
-const fullTitle = title.includes('PConix') ? title : `${title} | PConix`;
+// Add the brand only when the full title still fits a search result (about 60 characters).
+const fullTitle = title.includes('PConix') || title.length + 9 > 60 ? title : `${title} | PConix`;
 const ogImageUrl = new URL(ogImage, SITE.url).href;
 ---
 <!doctype html>
@@ -48,6 +51,8 @@ const ogImageUrl = new URL(ogImage, SITE.url).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={sans400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={poppins700} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

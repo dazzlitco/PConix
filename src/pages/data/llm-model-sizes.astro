@@ -8,7 +8,7 @@ const models = (await getCollection('llmModels', ({ data }) => !data.example)).m
 const checked = new Date(Math.max(...models.map((m) => m.checked.getTime())));
 ---
 <DataLayout
-  title="LLM Model Sizes: Parameters, Context and Memory for Open Models"
+  title="LLM Model Sizes: Parameters, Context and Memory"
   description="LLM model sizes for popular open models: parameter counts, context length, architecture and weight size at Q4_K_M, Q8_0 and 16-bit, each linked to its source."
   h1="LLM model sizes"
   intro="Parameter counts, context lengths and architecture for popular open language models, with the memory their weights take at common quantizations. These are the figures behind our LLM VRAM calculator."

@@ -11,12 +11,12 @@ const val = games.find((g) => g.id === 'valorant')!;
 const exCm = cm360(800, 0.4, val.yaw)!;
 ---
 <ToolLayout
-  title="Aimlabs Sens Converter: Match Your Game Sensitivity in Aimlabs"
+  title="Aimlabs Sens Converter: Match Your Game Sensitivity"
   description="How to match your game sensitivity in Aimlabs: set the Game Profile, enter your sensitivity, DPI and FOV, then check your cm/360. Steps from Aimlabs' own guide."
   h1="Aimlabs sensitivity: how to match your game"
   intro="You don't need a converter to use your game sensitivity in Aimlabs: it converts it for you. Pick your game as the Game Profile, type in the sensitivity you already use, and Aimlabs keeps the same feel. Below are the steps from Aimlabs' guide, plus a tool to check your cm/360."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Sensitivity converter', href: '/tools/sens-converter/' }, { label: 'Aimlabs' }]}
-  relatedTools={liveLinks(['/tools/sens-converter/', '/tools/edpi-calculator/'])}
+  relatedTools={liveLinks(['/tools/sens-converter/', '/tools/edpi-calculator/', '/tools/sens-converter/roblox-to-valorant/'])}
   faq={[
     { q: 'Is there an Aimlabs sensitivity converter?', a: 'Aimlabs has one built in. Set the Game Profile to the game you play and enter your normal sensitivity, and Aimlabs converts it. Changing the profile later keeps the same physical mouse movement.' },
     { q: 'Do I need to enter my DPI in Aimlabs?', a: 'Aimlabs\' guide says to enter your mouse\'s DPI (CPI) if Advanced Sensitivity Options are on, matching your mouse software, because Aimlabs cannot detect it automatically.' },

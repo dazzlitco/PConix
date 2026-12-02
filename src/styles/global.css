@@ -93,7 +93,7 @@ a:hover { color: var(--color-primary-hover); }
 
 /* Details / FAQ */
 .faq { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 10px; padding: 16px 20px; }
-.faq summary { font-size: 16px; font-weight: 600; cursor: pointer; }
+.faq summary { font-size: 16px; font-weight: 600; cursor: pointer; padding-block: 4px; }
 .faq p { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--color-text-body); }
 
 /* Breadcrumbs */
@@ -119,3 +119,7 @@ legend { font-size: 14px; font-weight: 600; margin-bottom: 10px; padding: 0; }
   .tool-output .result { font-size: 44px; }
   .card { padding: 20px; }
 }
+
+/* Tap targets: stacked link lists and small standalone links stay at least 24px tall on touch screens. */
+.card > a, .tap { padding-block: 3px; }
+summary { min-height: 24px; }

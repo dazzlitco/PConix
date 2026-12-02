@@ -41,7 +41,7 @@ const latest = live(CATALOG.filter((i) => ['compare', 'learn', 'buy'].includes(i
   <section class="container stack" style="gap:24px;padding-top:24px;padding-bottom:64px">
     <div class="head-row">
       <h2 class="h2">Popular tools</h2>
-      <a href="/tools/" style="font-size:15px;font-weight:500">All tools →</a>
+      <a href="/tools/" class="tap" style="font-size:15px;font-weight:500">All tools →</a>
     </div>
     <div class="grid-auto" style="--min:300px">
       {tools.map((t) => <CatalogCard item={t} />)}

@@ -36,7 +36,7 @@ const byVram = [...new Set(gpus.map((g) => g.vramGB))].sort((a, b) => b - a);
               <td class="num">{g.vramGB} GB</td>
               <td>{g.memoryType}</td>
               <td class="num">{g.busBits ? `${g.busBits}-bit` : '—'}</td>
-              <td class="num">{g.memoryBandwidthGBs ? <>{g.memoryBandwidthGBs} GB/s{g.bandwidthSource && <a href={g.bandwidthSource} rel="nofollow" class="xsmall" style="display:block">Wikipedia</a>}</> : '—'}</td>
+              <td class="num">{g.memoryBandwidthGBs ? <>{g.memoryBandwidthGBs} GB/s{g.bandwidthSource && <a href={g.bandwidthSource} rel="nofollow" class="xsmall" style="display:block;padding-block:3px">Wikipedia</a>}</> : '—'}</td>
               <td class="num">{g.tdpW} W</td>
               <td class="num">{g.msrpUSD ? `$${g.msrpUSD.toFixed(0)}` : '—'}</td>
               <td>{g.largestFit ? `${g.largestFit} (${g.largestFitGB!.toFixed(1)} GB)` : 'None from our list'}</td>

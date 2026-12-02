@@ -23,6 +23,8 @@ const dpi = 800;
 const rows = pair.commonValues.map((s) => ({ s, r: convertSens(s, from.yaw, to.yaw)!, cm: cm360(dpi, s, from.yaw)! }));
 const mid = rows[Math.floor(rows.length / 2)]!;
 const reverse = SENS_PAIRS.find((p) => p.from === pair.to && p.to === pair.from);
+const nameOf = (id: string) => games.find((g) => g.id === id)?.name ?? id;
+const otherPairs = SENS_PAIRS.filter((p) => p !== pair && p !== reverse && games.some((g) => g.id === p.from) && games.some((g) => g.id === p.to)).map((p) => ({ label: `${nameOf(p.from)} to ${nameOf(p.to)}`, href: `/tools/sens-converter/${pairSlug(p)}/` }));
 ---
 <ToolLayout
   title={pair.title}
@@ -30,7 +32,7 @@ const reverse = SENS_PAIRS.find((p) => p.from === pair.to && p.to === pair.from)
   h1={`${from.name} to ${to.name} sensitivity converter`}
   intro={pair.intro}
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Sensitivity converter', href: '/tools/sens-converter/' }, { label: `${from.name} to ${to.name}` }]}
-  relatedTools={[{ label: 'Sensitivity converter (all games)', href: '/tools/sens-converter/' }, ...liveLinks(['/tools/edpi-calculator/'])]}
+  relatedTools={[{ label: 'Sensitivity converter (all games)', href: '/tools/sens-converter/' }, ...liveLinks(['/tools/edpi-calculator/', '/tools/sens-converter/aimlabs/', '/tools/sens-converter/roblox-to-valorant/'])]}
   relatedGuides={reverse ? [{ label: `${to.name} to ${from.name}`, href: `/tools/sens-converter/${pairSlug(reverse)}/` }] : []}
   faq={[
     { q: `What is the ${from.name} to ${to.name} sensitivity multiplier?`, a: `Multiply your ${from.name} sensitivity by ${factor.toFixed(4)}. That is ${from.name}'s yaw (${from.yaw}) divided by ${to.name}'s yaw (${to.yaw}).` },
@@ -40,6 +42,12 @@ const reverse = SENS_PAIRS.find((p) => p.from === pair.to && p.to === pair.from)
   ]}
 >
   <SensConverter slot="tool" games={games.map(({ id, name, yaw }) => ({ id, name, yaw }))} from={from.id} to={to.id} sens={mid.s} />
+
+  <Fragment slot="popular">
+    <span class="small muted">Other conversions:</span>
+    {otherPairs.map((l) => <a href={l.href} class="pill">{l.label}</a>)}
+    <a href="/tools/sens-converter/roblox-to-valorant/" class="pill">Roblox to Valorant</a>
+  </Fragment>
 
   <h2 style="margin-top:0">{from.name} to {to.name} conversion table</h2>
   <p>Common {from.name} sensitivities converted to {to.name}. The cm/360 column is the mouse distance for a full turn at {dpi} DPI, the same in both games.</p>

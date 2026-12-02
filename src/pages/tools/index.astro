@@ -11,11 +11,11 @@ const groups = [
   { title: 'Homelab and local AI', tags: ['Homelab', 'Local AI'] },
 ].map((g) => ({ ...g, items: tools.filter((t) => g.tags.includes(t.tag)).sort((a, b) => Number(b.live) - Number(a.live)) }));
 const start = ['/tools/sens-converter/', '/tools/dead-pixel-test/', '/tools/refresh-rate-test/'].map(find).filter((i) => i?.live);
-const liveCount = tools.filter((t) => t.live).length;
+const liveCount = tools.filter((t) => t.live && t.intent === 'tool').length;
 ---
 <HubLayout
   title="Free PC Tools and Calculators"
-  description="Free PC tools that run in your browser: sensitivity converter, bottleneck checker, can my PC run it, FPS, RAID, PPI, LLM VRAM and electricity cost calculators, and screen tests. Every number cited."
+  description="Free PC tools that run in your browser: sensitivity, bottleneck, FPS, RAID, PPI, LLM VRAM and power cost calculators, plus screen and mouse tests."
   h1="Free PC tools"
   lede={`${liveCount} free tools that run in your browser, with more on the way. Each one shows its formula and where its numbers come from.`}
   label="Tools"

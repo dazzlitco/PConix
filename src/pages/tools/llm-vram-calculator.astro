@@ -18,7 +18,7 @@ const ctxRows = [4096, 8192, 32768];
   h1="LLM VRAM calculator"
   intro="Pick an open model, a quantization and a context length to estimate how much GPU memory it needs to run locally, and whether it fits your graphics card. The estimate adds the model's weights and its KV cache, using each model's published architecture."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'LLM VRAM calculator' }]}
-  relatedTools={liveLinks(['/tools/fps-calculator/'])}
+  relatedTools={liveLinks(['/tools/fps-calculator/', '/local-ai/how-much-vram/', '/data/llm-model-sizes/'])}
   relatedGuides={liveLinks(['/local-ai/ollama-vs-lm-studio/', '/local-ai/how-much-vram/', '/local-ai/'])}
   faq={[
     { q: 'How much VRAM do I need to run a local LLM?', a: `It depends on the model size, the quantization and the context length. For example, ${q8b.name} at Q4_K_M with an 8,192-token context needs about ${ex.totalGB.toFixed(1)} GB for its weights and KV cache, before runtime buffers.` },
