@@ -30,7 +30,7 @@ const pairLinks = SENS_PAIRS.map((p) => ({ label: `${g[p.from]?.name ?? p.from} 
     { q: 'Should I change my mouse DPI?', a: 'No. Keep your DPI the same and change only the in-game value. DPI only matters for the cm/360 and eDPI figures, which describe your setup as a whole.' },
     { q: 'What is cm/360?', a: 'How far you move the mouse, in centimeters, to turn a full circle. It is the same in every game for the same physical movement, which makes it a fair way to compare settings.' },
     { q: 'Why will the result not match exactly in game?', a: 'Some games round the value you type to a set number of decimal places. The difference is usually too small to feel.' },
-    { q: 'Why is Roblox not listed?', a: 'We have not found a published, checkable value for how far Roblox turns per mouse count, so we cannot convert it accurately yet. We add a game only when we can cite its value.' },
+    { q: 'Why is Roblox not listed?', a: 'Roblox has not published how far its camera turns per mouse count, so one multiplier would be a guess. Our Roblox to Valorant page matches your sensitivity by measuring cm/360 instead, and we are measuring Roblox\'s value directly.' },
     { q: 'How do I convert my sensitivity for Aimlabs?', a: 'Aimlabs converts it for you. In its sensitivity settings, set the Game Profile to the game you play, then enter the same sensitivity and DPI you use in that game.' },
   ]}
 >
@@ -65,7 +65,7 @@ const pairLinks = SENS_PAIRS.map((p) => ({ label: `${g[p.from]?.name ?? p.from} 
     </table>
   </div>
   <p class="small muted">Counter-Strike 2's value is the game's own default for its <code>m_yaw</code> setting. If you have changed <code>m_yaw</code> in CS2, these results will not match. Fortnite's value applies to the X-Axis Sensitivity number in its mouse settings. Data last checked {checked && formatDate(checked)}. <a href="/contact/">Report a wrong value</a>.</p>
-  <p class="small muted">Using Aimlabs? See <a href="/tools/sens-converter/aimlabs/">how to match your game sensitivity in Aimlabs</a> (method from the <a href="https://support.aimlabs.com/hc/en-us/articles/38493112353815-PC-Sensitivity-Guide" rel="nofollow">Aimlabs PC Sensitivity Guide</a>).</p>
+  <p class="small muted">Playing Roblox? Use <a href="/tools/sens-converter/roblox-to-valorant/">Roblox to Valorant by cm/360</a>. Using Aimlabs? See <a href="/tools/sens-converter/aimlabs/">how to match your game sensitivity in Aimlabs</a> (method from the <a href="https://support.aimlabs.com/hc/en-us/articles/38493112353815-PC-Sensitivity-Guide" rel="nofollow">Aimlabs PC Sensitivity Guide</a>).</p>
 
   <h2>Tips after you switch</h2>
   <ul>

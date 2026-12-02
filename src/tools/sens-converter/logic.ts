@@ -20,6 +20,13 @@ export function cm360(dpi: number, sens: number, yaw: number): number | null {
   return (360 / (dpi * sens * yaw)) * 2.54;
 }
 
+/** Sensitivity that gives a target cm/360 in a game: the inverse of cm360(). */
+export function sensForCm360(cm: number, dpi: number, yaw: number): number | null {
+  if (![cm, dpi, yaw].every(Number.isFinite)) return null;
+  if (cm <= 0 || dpi <= 0 || yaw <= 0) return null;
+  return (360 * 2.54) / (dpi * yaw * cm);
+}
+
 /** eDPI = dpi × sens. */
 export function edpi(dpi: number, sens: number): number | null {
   if (!Number.isFinite(dpi) || !Number.isFinite(sens) || dpi <= 0 || sens <= 0) return null;

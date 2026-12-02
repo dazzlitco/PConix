@@ -1,0 +1,60 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import Cm360ToSens from '@/tools/sens-converter/Cm360ToSens.astro';
+import { getGames } from '@/lib/data';
+import { sensForCm360 } from '@/tools/sens-converter/logic';
+import { liveLinks } from '@/lib/catalog';
+
+const games = await getGames();
+const val = games.find((g) => g.id === 'valorant')!;
+const ROBLOX_DOCS = 'https://create.roblox.com/docs/reference/engine/classes/UserGameSettings';
+const rows = [25, 30, 35, 40, 50].map((cm) => ({ cm, s: sensForCm360(cm, 800, val.yaw)! }));
+---
+<ToolLayout
+  title="Roblox Sens to Valorant: Match Your Sensitivity by cm/360"
+  description="Convert Roblox sensitivity to Valorant by measuring your cm/360 in Roblox, then get the Valorant, CS2, Apex, Overwatch 2 or Fortnite sensitivity with the same feel."
+  h1="Roblox to Valorant sensitivity"
+  intro="Roblox does not publish how far its camera turns per mouse movement, so any site that converts Roblox sensitivity with one fixed number is guessing. This page matches your aim the reliable way: measure how far your mouse travels for one full turn in Roblox, then get the Valorant sensitivity with exactly the same distance."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Sensitivity converter', href: '/tools/sens-converter/' }, { label: 'Roblox to Valorant' }]}
+  relatedTools={liveLinks(['/tools/sens-converter/', '/tools/edpi-calculator/', '/tools/sens-converter/aimlabs/'])}
+  faq={[
+    { q: 'What is Roblox sensitivity in Valorant?', a: 'There is no single answer, because Roblox has not published how far its camera turns per mouse count. Measure your Roblox cm/360 instead, then use the tool on this page to get the Valorant sensitivity with the same feel.' },
+    { q: 'What range does Roblox camera sensitivity use?', a: 'Roblox\'s developer documentation describes its MouseSensitivity setting as a value between 0 and 4.' },
+    { q: 'Why not just use a multiplier like other sites?', a: 'A multiplier needs Roblox\'s turn-per-count value, which Roblox does not document. We are measuring it ourselves and will add an exact converter here once the measurement is done and checked.' },
+    { q: 'Does my mouse DPI matter?', a: 'Use the same DPI in Roblox and in Valorant. The tool needs your DPI to work out the Valorant sensitivity for your measured cm/360.' },
+  ]}
+>
+  <Cm360ToSens slot="tool" games={games} to="valorant" />
+
+  <h2 style="margin-top:0">Measure your cm/360 in Roblox</h2>
+  <p>cm/360 is how far your mouse moves for one full 360° turn. Matching it is how players carry their aim between games.</p>
+  <ol>
+    <li><strong>Get into first person</strong> (zoom all the way in) or use Shift Lock, so the camera turns without holding a mouse button.</li>
+    <li><strong>Pick a target:</strong> a clear vertical edge such as a pillar or wall corner, lined up with the centre of your screen.</li>
+    <li><strong>Mark your mousepad:</strong> put the mouse against a ruler, or mark where its edge sits.</li>
+    <li><strong>Turn one full circle</strong> slowly, in one smooth movement without lifting the mouse, until the same edge is back in the centre.</li>
+    <li><strong>Measure</strong> how far the mouse moved, in centimetres. Repeat two or three times and use the average.</li>
+    <li><strong>Enter it above</strong> with your mouse DPI. The tool shows the matching sensitivity.</li>
+  </ol>
+  <p>If you cannot fit a full turn on your mousepad, measure a half turn (180°) and double it.</p>
+
+  <h2>Quick reference</h2>
+  <p>Valorant sensitivity for common cm/360 values at 800 DPI, from Valorant's sourced turn value ({val.yaw}° per count):</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:320px">
+      <thead><tr><th scope="col">cm/360</th><th scope="col" class="num">Valorant sensitivity at 800 DPI</th></tr></thead>
+      <tbody>{rows.map((r) => <tr><th scope="row">{r.cm} cm</th><td class="num">{r.s.toFixed(3)}</td></tr>)}</tbody>
+    </table>
+  </div>
+
+  <h2>Why there is no fixed Roblox multiplier yet</h2>
+  <p>Converting between two games needs each game's "yaw": how many degrees it turns per mouse count. Valorant's and Counter-Strike 2's are published and cited in our <a href="/data/game-sens-values/">game sensitivity values</a>. Roblox's documentation describes its Camera Sensitivity setting as a value from 0 to 4, but not how far the camera turns per count, and Roblox developers on its forum report they could not find it in Roblox's camera scripts either.</p>
+  <p>We are measuring it directly with a controlled test. When the result is checked, this page will add an exact Roblox converter, labelled as our measurement, with the method shown.</p>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href={ROBLOX_DOCS} rel="nofollow">Roblox Creator Docs: UserGameSettings</a> (MouseSensitivity, 0 to 4)</li>
+    <li><a href="https://devforum.roblox.com/t/how-is-the-robloxs-camera-sensitivity-applied-on-the-cameras-cframe/1842269" rel="nofollow">Roblox DevForum: how camera sensitivity is applied</a> (developers could not find it in the camera scripts)</li>
+    <li>Valorant and other game values: our <a href="/data/game-sens-values/">game sensitivity values</a> dataset</li>
+  </ul>
+</ToolLayout>

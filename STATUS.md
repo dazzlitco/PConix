@@ -1,7 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-01 (session R-032)
-**Phase:** 3 · Scale. **54 of 55 pages live.** Phases 1–3 content done except 1 held page: Roblox to Valorant (no source; measurement test planned). Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
+**Last updated:** 2026-12-02 (session R-033)
+**Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
 This file shows where the project stands right now. It is rewritten at the end of every session.
@@ -69,7 +69,8 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Bottleneck calculator live as a PresentMon checker (R-030, D-025)
 - [x] Aimlabs how-to page (R-031, D-026)
 - [x] Permission emails sent to TechPowerUp and Gamers Nexus (Anjam); waiting for replies, which would add a parts-based bottleneck mode
-- [ ] Roblox measurement test: kit in `docs/roblox-test/` (R-032); waiting for Anjam's results
+- [x] Roblox to Valorant page live, cm/360 method (R-033, D-027)
+- [ ] Roblox measurement test: kit in `docs/roblox-test/` (R-032). Needs someone who plays Roblox (friend or freelancer); then add Roblox to games.json and an exact converter
 
 ## Launch checklist
 
@@ -103,7 +104,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 | --- | --- | --- |
 | Tools | 12 | 12 |
 | Data pages (incl. PSU tier list) | 5 | 5 |
-| Programmatic sens pairs | 5 | 4 |
+| Programmatic sens pairs | 5 | 5 |
 | Comparisons | 4 | 4 |
 | Guides | 9 | 9 |
 | Buying guides | 8 | 8 |
@@ -111,4 +112,4 @@ This file shows where the project stands right now. It is rewritten at the end o
 | Hubs | 4 | 4 |
 | Home | 1 | 1 |
 | Trust pages | 6 | 6 |
-| **Total** | **55** | **54** |
+| **Total** | **55** | **55** |

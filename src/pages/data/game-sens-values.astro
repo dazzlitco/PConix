@@ -20,7 +20,7 @@ const sources = new Set(games.map((g) => g.source));
   csvHref="/data/game-sens-values.csv"
   faq={[
     { q: 'What is yaw in mouse sensitivity?', a: 'Yaw is how many degrees a game turns your view for each count your mouse reports at a sensitivity of 1. Multiply it by your sensitivity to get degrees per count.' },
-    { q: 'Why are Roblox and Aimlabs not listed?', a: 'We have not found a published, checkable yaw value for Roblox. Aimlabs converts sensitivity itself through game profiles, so it has no single value to list.' },
+    { q: 'Why are Roblox and Aimlabs not listed?', a: 'We have not found a published, checkable yaw value for Roblox; our Roblox to Valorant page matches sensitivity by cm/360 instead. Aimlabs converts sensitivity itself through game profiles, so it has no single value to list.' },
   ]}
 >
   <Fragment slot="table">

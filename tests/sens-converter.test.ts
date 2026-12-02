@@ -82,3 +82,16 @@ describe('games.json cross-checks', () => {
     expect(Math.abs(cm360(400, 20.6, fn)! - 20)).toBeLessThan(1);
   });
 });
+
+import { sensForCm360 } from '../src/tools/sens-converter/logic';
+describe('sensForCm360', () => {
+  it('is the inverse of cm360', () => {
+    const cm = cm360(800, 0.4, 0.07)!;
+    expect(sensForCm360(cm, 800, 0.07)).toBeCloseTo(0.4, 10);
+    expect(sensForCm360(40.82, 800, 0.07)).toBeCloseTo(0.4, 3);
+  });
+  it('rejects bad input', () => {
+    expect(sensForCm360(0, 800, 0.07)).toBeNull();
+    expect(sensForCm360(30, -1, 0.07)).toBeNull();
+  });
+});

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-033 | 2026-12-02 | Roblox to Valorant page (cm/360 method) | Live without a Roblox yaw; exact converter added after the measurement test (D-027). All 55 pages live |
 | R-032 | 2026-12-01 | Roblox test kit | AutoHotkey count-injection script + instructions for Anjam's measurement |
 | R-031 | 2026-12-01 | Aimlabs how-to page | /tools/sens-converter/aimlabs/: steps from Aimlabs' guide + cm/360 check tool (D-026) |
 | R-030 | 2026-12-01 | Bottleneck calculator live | Measures the user's own PC: FPS + PresentMon GPU Busy (D-025); all catalog pages now live |
@@ -50,6 +51,30 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-033 · 2026-12-02 · Roblox to Valorant page, cm/360 method
+
+**Done**
+- Anjam does not play Roblox but wants the page kept (2,400 searches a month is worth it for a new site).
+- Research:
+  - Roblox Creator Docs: `UserGameSettings.MouseSensitivity` is "a float between 0 and 4".
+  - Roblox DevForum: developers could not find where Camera Sensitivity is applied in the camera scripts.
+  - No published yaw value exists, so publishing a multiplier from code alone would be a guess.
+- `/tools/sens-converter/roblox-to-valorant/` (keyword "roblox sens to valorant", 2,400 / KD 11).
+  - New tool `Cm360ToSens.astro`: the visitor measures their Roblox cm/360 and enters it with their DPI, and gets the sensitivity with the same cm/360 in Valorant, CS2, Apex, Overwatch 2 or Fortnite.
+  - Below the tool: measuring steps, a quick-reference table (Valorant at 800 DPI for 25–50 cm/360), "why no fixed multiplier", FAQ and sources.
+- Logic: `sensForCm360()` in `src/tools/sens-converter/logic.ts`, the inverse of `cm360()`. 2 new tests; 72 in total.
+- Links added from the sensitivity converter and game sensitivity values pages; Roblox FAQ answers updated on both.
+- Checks: build 0 errors; 72 tests pass; no broken links in 57 pages. Renders at 360px and 1280px with no overflow and no placeholders. Widget check: 35 cm/360 at 800 DPI → Valorant 0.467, CS2 1.48.
+
+**Decisions**
+- D-027: The Roblox page ships now using a measured-cm/360 method, with no Roblox yaw. An exact Roblox converter is added only after a controlled measurement (kit in `docs/roblox-test/`), labelled as a PConix measurement.
+
+**Open**
+- Someone runs the Roblox measurement test: a friend who plays, or a freelancer, using the README. Then add Roblox to games.json and an exact converter.
+- Waiting for replies to the bottleneck data permission emails.
+
+---
 
 ### R-032 · 2026-12-01 · Roblox measurement test kit
 
@@ -799,6 +824,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-027 | 2026-12-02 | Roblox page live with a cm/360 matching tool; exact converter only after a controlled measurement | R-033 |
 | D-026 | 2026-12-01 | Aimlabs: how-to page from Aimlabs' own guide + cm/360 check, no numeric converter (supersedes D-017) | R-031 |
 | D-025 | 2026-12-01 | Bottleneck page measures the user's PC (PresentMon GPU Busy vs frame time); our 90%/75% cut-offs stated | R-030 |
 | D-024 | 2026-12-01 | Apply to AdSense after steady search traffic, not at launch | R-029 |
