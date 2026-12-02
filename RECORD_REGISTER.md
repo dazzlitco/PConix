@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-034 | 2026-12-02 | Logo and favicon | Anjam's icon traced to SVG; favicon set; WebP logo in header/footer |
 | R-033 | 2026-12-02 | Roblox to Valorant page (cm/360 method) | Live without a Roblox yaw; exact converter added after the measurement test (D-027). All 55 pages live |
 | R-032 | 2026-12-01 | Roblox test kit | AutoHotkey count-injection script + instructions for Anjam's measurement |
 | R-031 | 2026-12-01 | Aimlabs how-to page | /tools/sens-converter/aimlabs/: steps from Aimlabs' guide + cm/360 check tool (D-026) |
@@ -51,6 +52,30 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-034 · 2026-12-02 · Logo and favicon from Anjam's icon
+
+**Done**
+- Anjam supplied the PConix "P" icon: red `#C03B26` and black `#050807` on a grey background.
+- Traced each colour to vector (6× upscale, potrace), dropped the background, and cropped to a square: `docs/brand/pconix-icon.svg`, plus a light variant for dark backgrounds.
+- Favicon set:
+  - `favicon.svg`: switches the black stroke to white when the browser is in dark mode
+  - `favicon.ico`: 16, 32 and 48 px
+  - `apple-touch-icon.png`: 180 px on white
+  - `icon-192.png` and `icon-512.png`, with `site.webmanifest`
+  - BaseLayout head links updated
+- Site logo: icon plus "PConix" in Poppins Bold, rendered at 3× (831 × 204) and saved as WebP:
+  - `public/images/logo.webp` (9.4 KB, header)
+  - `logo-light.webp` (7.7 KB, footer, with white text and stroke)
+  - `Logo.astro` is now an `<img>` at 36 px high (147 × 36), alt "PConix"; the old text wordmark is gone
+- The home page schema publisher gains `logo: /images/icon-512.png`.
+- `docs/brand/README.md` lists the files and their uses.
+- Checks: build 0 errors; 72 tests pass; no broken links in 57 pages. Header and footer checked at 390px and 1280px; a footer stretch on mobile was fixed (`align-self: flex-start`). All icon files serve with the correct content types.
+
+**Open**
+- The new favicon shows in Google results after Google recrawls the home page, once the domain points to Cloudflare.
+
+---
 
 ### R-033 · 2026-12-02 · Roblox to Valorant page, cm/360 method
 

@@ -10,7 +10,7 @@ const schema = {
   name: SITE.name,
   url: SITE.url,
   description: Astro.props.description,
-  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  publisher: { '@type': 'Organization', name: SITE.name, url: SITE.url, logo: new URL('/images/icon-512.png', SITE.url).href },
 };
 ---
 <BaseLayout {...Astro.props}>

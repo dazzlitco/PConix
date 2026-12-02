@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-02 (session R-033)
+**Last updated:** 2026-12-02 (session R-034)
 **Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. Waiting for the domain to be pointed to Cloudflare.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -35,7 +35,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Author bio live (confirm the master's degrees wording)
 - [ ] Check Search Console Manual actions and Security issues for pconix.com
 - [ ] Backlink profile check for pconix.com in Semrush once its API is back (before launch)
-- [ ] Logo file (optional)
+- [x] Logo and favicon from Anjam's icon (R-034, `docs/brand/`)
 - [x] Old URL list: taken from the sitemap, 164 URLs in `docs/migration/old-urls.txt`, 4 redirects (D-018)
 - [ ] Optional: Search Console Pages export and a manual-actions check (before launch)
 - [ ] Have a lawyer or a policy generator review the Privacy page before launch, especially for EU/UK visitors

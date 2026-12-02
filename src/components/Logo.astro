@@ -1,14 +1,12 @@
 ---
-/** Text wordmark until the owner supplies a logo file. */
+/** Site logo (icon + PConix wordmark). Light version for dark backgrounds such as the footer. */
 interface Props { dark?: boolean }
 const { dark = false } = Astro.props;
+// Source images are 831 × 204 px (3× for sharp screens); shown at 36 px high.
+const src = dark ? '/images/logo-light.webp' : '/images/logo.webp';
 ---
-<span class:list={['logo', { 'logo-dark': dark }]}>
-  <span class="bar" aria-hidden="true"></span>PConix
-</span>
+<img class="logo" src={src} alt="PConix" width="147" height="36" decoding="async" fetchpriority={dark ? 'low' : 'high'} />
 
 <style>
-  .logo { font-family: var(--font-heading); font-weight: 700; font-size: 24px; color: var(--color-text); display: inline-flex; align-items: center; gap: 10px; }
-  .bar { width: 12px; height: 28px; background: var(--color-primary); border-radius: 3px; }
-  .logo-dark { color: #fff; font-size: 22px; }
+  .logo { display: block; height: 36px; width: auto; max-width: none; align-self: flex-start; flex: none; }
 </style>
