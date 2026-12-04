@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-02 (session R-036)
+**Last updated:** 2026-12-04 (session R-037)
 **Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. **pconix.com is live on Cloudflare (R-036)** and indexable. **Full-site audit done (R-035):** SEO audit 0 errors, mobile Lighthouse 99–100 with CLS 0, 0 device issues at 5 widths.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -36,7 +36,9 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [x] Cloudflare Pages connected: https://pconix.pages.dev/
 - [x] Author bio live (confirm the master's degrees wording)
 - [x] Search Console: no manual actions or security issues
-- [ ] Backlink profile check for pconix.com in Semrush once its API is back (before launch)
+- [x] Backlink profile checked (R-037): 2,030 of 2,031 linking domains are spam; disavow file ready in `docs/backlinks/`
+- [ ] Upload `docs/backlinks/disavow-2026-12-04.txt` in Search Console (URL-prefix property `https://pconix.com/` needed) (Anjam)
+- [ ] Monthly: check new referring domains in Semrush, extend and re-upload the disavow list
 - [x] Logo and favicon from Anjam's icon (R-034, `docs/brand/`)
 - [x] Old URL list: taken from the sitemap, 164 URLs in `docs/migration/old-urls.txt`, 4 redirects (D-018)
 - [ ] Optional: Search Console Pages export and a manual-actions check (before launch)
@@ -64,7 +66,8 @@ This file shows where the project stands right now. It is rewritten at the end o
 ## Phase 3
 
 - [x] Ryzen AI Max+ 395 for local AI; Minisforum MS-01 overview (D-023); TrueNAS hardware guide; Homelab ideas (R-028)
-- [ ] Ongoing: refresh top pages; more sensitivity pairs (keyword data needed, Semrush down); outreach (Anjam)
+- [ ] Ongoing: refresh top pages; more sensitivity pairs; outreach (Anjam)
+- [ ] Next: Semrush keyword research for the next article batch (DGX Spark, "local llm" and other gaps); Semrush works through the built-in browser
 - [ ] Grow datasets: more games in Can my PC run it (age-gated games need another official source), more PSUs and SFX units, more mini PCs with measured idle power
 - [x] Bottleneck calculator live as a PresentMon checker (R-030, D-025)
 - [x] Aimlabs how-to page (R-031, D-026)

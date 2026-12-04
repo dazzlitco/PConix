@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
 | R-036 | 2026-12-02 | Domain live on Cloudflare | pconix.com serves the new site; indexing confirmed on (no noindex) |
 | R-035 | 2026-12-02 | Full-site SEO, speed and device audit | og image added, titles ≤ 60 chars (D-028), internal links, tap targets, font CLS fix; new `check:seo` script |
 | R-034 | 2026-12-02 | Logo and favicon | Anjam's icon traced to SVG; favicon set; WebP logo in header/footer |
@@ -54,6 +55,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-037 · 2026-12-04 · Backlink audit and disavow file
+
+**Asked:** Semrush is back; check the old backlink profile. Anjam: "Make sure old backlinks must not be from spam sites. We will disavow them."
+
+**Done**
+- Semrush, through the built-in browser on Anjam's account:
+  - Domain Overview: Authority Score 2, 98 organic keywords, 0 organic traffic.
+  - Backlink Analytics: 2,031 referring domains and about 2,100 backlinks. The network graph is marked "Suspicious".
+- Collected every referring domain (21 report pages) and every backlink (source, anchor, target).
+- Findings: the profile is almost entirely spam.
+  - 99% of linking domains have Authority Score 0–10.
+  - 44% are .shop, .site or .store.
+  - Most are DA/PA "checker" and "backlink tool" networks on Cloudflare IPs.
+  - Others: paid-link anchors ("High Quality Dofollow Backlinks DA 50…"), casino, pharma, escort and scraper sites.
+  - The number of linking domains grew from 13 in January 2026 to 2,031.
+- Only one real link: appleworld.today (AS 34, nofollow/UGC, to the old HP news post). It is kept.
+- Old post URLs with links: 12, one link each, all from affsignal.com (an affiliate-profile scraper). No new redirects are needed; they stay 404 (D-018).
+- `docs/backlinks/disavow-2026-12-04.txt`: 2,030 `domain:` lines. The copy was checked against the browser list with a SHA-1 checksum, so it matches exactly.
+- `docs/backlinks/README.md` covers the findings, upload steps and the monthly re-check.
+- Google's guidance (support.google.com/webmasters/answer/2648487): Google usually ignores spam links on its own and suggests disavowing when there are many spammy links that could lead to a manual action. Anjam chose to disavow (D-029).
+
+**Open**
+- Anjam: upload the file in Search Console's disavow tool. It needs a URL-prefix property for `https://pconix.com/`.
+- Re-check new referring domains monthly in Semrush and re-upload the extended list.
+- Still pending from earlier: Semrush keyword research for the next article batch (DGX Spark, "local llm" and other gaps).
+
+---
 
 ### R-036 · 2026-12-02 · pconix.com live on Cloudflare
 
@@ -914,6 +943,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-029 | 2026-12-04 | Disavow all 2,030 spam referring domains (domain-level); keep appleworld.today; re-check monthly | R-037 |
 | D-028 | 2026-12-02 | Titles stay within 60 characters; " \| PConix" is added only when it fits | R-035 |
 | D-027 | 2026-12-02 | Roblox page live with a cm/360 matching tool; exact converter only after a controlled measurement | R-033 |
 | D-026 | 2026-12-01 | Aimlabs: how-to page from Aimlabs' own guide + cm/360 check, no numeric converter (supersedes D-017) | R-031 |
