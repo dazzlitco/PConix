@@ -1,0 +1,101 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import MouseDpiTest from '@/tools/mouse-dpi-test/MouseDpiTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Mouse DPI Test: Check Your Mouse's Real DPI Online"
+  description="Measure your mouse's real DPI in your browser: move it a set distance along a ruler and see the counts per inch. Free, no download, uses raw mouse input."
+  h1="Mouse DPI test"
+  intro="Find out what DPI your mouse really uses. Mark a distance with a ruler, slide the mouse along it, and the test divides the counts your mouse sends by the distance. Nothing to install, and nothing leaves your browser."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Mouse DPI test' }]}
+  relatedTools={liveLinks(['/tools/edpi-calculator/', '/tools/sens-converter/', '/tools/double-click-test/'])}
+  faq={[
+    { q: 'How do I check my mouse DPI?', a: 'Use this test: mark 20 cm (or 8 inches) with a ruler, click the test area, slide the mouse along the marks in a straight line and click again. The result is the counts your mouse sent divided by the distance. You can also read the DPI setting in your mouse maker\'s software, or look up the model\'s spec sheet.' },
+    { q: 'Can I see my mouse DPI in Windows settings?', a: 'No. Windows Settings shows pointer speed, which is a software multiplier applied after the mouse sends its counts. It does not show the DPI the mouse itself uses. Use the maker\'s software or measure it with this test.' },
+    { q: 'Is DPI the same as CPI?', a: 'In practice, yes. Mouse makers use both terms for the same thing: how many counts the sensor reports for each inch the mouse moves. CPI (counts per inch) is the more accurate name; DPI is the one most people search for.' },
+    { q: 'Why is my measured DPI different from the number on the box?', a: 'Usually it is the measurement: a distance marked a few millimeters off, a stroke that curves, or lifting the mouse loses counts. Do three careful runs. If they agree with each other but not with the stated DPI, your mouse really does run at a slightly different DPI than its setting, which reviewers such as RTINGS measure as part of their mouse tests.' },
+    { q: 'Does pointer speed or acceleration change the result?', a: 'Not when your browser gives raw movement, which Chrome and Edge request by default here. If the browser refuses, the test tells you, and Windows pointer speed and "Enhance pointer precision" can then change the number. Turn acceleration off and keep the default pointer speed for that case.' },
+    { q: 'What DPI should I use?', a: 'There is no single right DPI. What matters for aiming is your DPI multiplied by your in-game sensitivity (your eDPI), or how far you move the mouse for a full turn. Pick a DPI your mouse handles well, then set the in-game sensitivity to a turn speed you like.' },
+    { q: 'Does this test send my data anywhere?', a: 'No. It runs entirely in your browser. Mouse movement is counted on the page and nothing is uploaded or stored.' },
+  ]}
+>
+  <MouseDpiTest slot="tool" />
+
+  <h2 style="margin-top:0">How to check your mouse DPI with this test</h2>
+  <ol>
+    <li><strong>Mark a distance.</strong> Put a ruler or tape measure next to your mouse and mark a start and an end point. 20 cm (about 8 inches) works well; longer is more accurate.</li>
+    <li><strong>Enter the distance</strong> above and pick centimeters or inches. Optionally enter the DPI you set in your mouse software, so the test can compare.</li>
+    <li><strong>Line up the mouse</strong> with the start mark, using the same edge of the mouse each time.</li>
+    <li><strong>Click the test area.</strong> Your pointer disappears while it measures.</li>
+    <li><strong>Slide the mouse</strong> in a straight line to the end mark. Do not lift it.</li>
+    <li><strong>Click again</strong> (or press Esc) to finish. The measured DPI appears on the right.</li>
+    <li><strong>Repeat two more times.</strong> The test averages your runs and shows how much they differ.</li>
+  </ol>
+  <p>The math is simple: <strong>DPI = counts your mouse sent ÷ inches you moved</strong>. A mouse at 800 DPI moved 10 inches sends about 8,000 counts.</p>
+
+  <h2>Reading your result</h2>
+  <ul>
+    <li><strong>Spread between runs under 3%:</strong> your technique was consistent and the average is reliable.</li>
+    <li><strong>Spread above 3%:</strong> one run was off. Check the marks, keep the stroke straight and do not lift the mouse.</li>
+    <li><strong>Average close to your setting:</strong> your mouse runs at the DPI it says.</li>
+    <li><strong>Runs agree with each other but not with your setting:</strong> your mouse's real DPI differs from its setting. The <strong>Difference from your setting</strong> figure shows by how much.</li>
+    <li><strong>"Stroke not straight" next to a run:</strong> the mouse moved sideways by more than 10% of the distance. Redo that run.</li>
+  </ul>
+
+  <h2>Other ways to check your mouse DPI</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:560px">
+      <caption class="sr-only">Ways to check mouse DPI compared</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">What it tells you</th><th scope="col">Works for</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">This DPI test</th><td>The DPI your mouse actually sends</td><td>Any mouse, any brand</td></tr>
+        <tr><th scope="row">Mouse maker's software</th><td>The DPI setting the mouse is using now</td><td>Mice with software (Logitech, Razer, Corsair, SteelSeries and others)</td></tr>
+        <tr><th scope="row">Spec sheet or box</th><td>The DPI range or default the maker states</td><td>Any mouse with a known model number</td></tr>
+        <tr><th scope="row">DPI button or light</th><td>Which preset step is active, not the number</td><td>Mice with a DPI button</td></tr>
+        <tr><th scope="row">Windows or macOS settings</th><td>Pointer speed only, not DPI</td><td>Not a way to check DPI</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>In the mouse maker's software</h3>
+  <p>Gaming mice usually come with software that shows and sets the DPI: for example Logitech G HUB, Razer Synapse, Corsair iCUE or SteelSeries GG. Open it, select your mouse and look for a DPI or sensitivity section. Many mice store several DPI presets, and a button on the mouse switches between them, so check which preset is active.</p>
+
+  <h3>From the spec sheet</h3>
+  <p>Find the exact model name on the bottom of the mouse or on the box and search for its spec sheet on the maker's website. The sheet lists the DPI range, and often the default setting. It cannot tell you which setting your mouse is on right now; for that, use the software or this test.</p>
+
+  <h2>Checking DPI on Windows 11, Windows 10, Mac and Chromebook</h2>
+  <p>No desktop operating system shows a mouse's DPI. The mouse settings in Windows 11 (Settings → Bluetooth &amp; devices → Mouse), Windows 10, macOS and ChromeOS change pointer speed: a multiplier the computer applies after the mouse sends its counts. That is why guides that tell you to "check DPI in Settings" do not work. To find the DPI on any of these systems, use the maker's software or measure it here.</p>
+  <p>Windows also has a setting called <strong>Enhance pointer precision</strong>, which Microsoft describes as making the pointer more accurate when the mouse moves slowly. It is a form of mouse acceleration: the faster you move, the further the pointer travels for the same distance. This test asks your browser for raw movement so the setting does not affect the result, and it warns you when the browser refuses.</p>
+
+  <h2>Why your measured DPI can differ from the setting</h2>
+  <ul>
+    <li><strong>The marked distance is off.</strong> An error of a few millimeters over a short distance changes the result by several percent. A longer distance reduces this.</li>
+    <li><strong>The stroke was not straight</strong> or the mouse was lifted, so some movement was lost.</li>
+    <li><strong>The browser did not give raw movement.</strong> Then pointer speed and acceleration settings change the counts. The test tells you when this happens.</li>
+    <li><strong>The mouse's real DPI differs from its setting.</strong> A sensor set to 800 DPI does not always send exactly 800 counts per inch. If careful runs agree with each other, this is the reason.</li>
+  </ul>
+
+  <h2>DPI, sensitivity and eDPI</h2>
+  <p>DPI is what the mouse sends. In-game sensitivity is a multiplier the game applies to those counts. Together they decide how far your view turns for a given hand movement, which is why players compare <strong>eDPI</strong> (DPI × in-game sensitivity) rather than DPI alone.</p>
+  <ul>
+    <li>Use the <a href="/tools/edpi-calculator/">eDPI calculator</a> to see your eDPI and how far you move the mouse for a full turn.</li>
+    <li>Changing games? The <a href="/tools/sens-converter/">sensitivity converter</a> keeps the same turn speed between Valorant, CS2, Apex, Overwatch 2 and Fortnite.</li>
+    <li>If you change your DPI, change your in-game sensitivity by the opposite ratio to keep the same feel. Going from 400 to 800 DPI, halve the sensitivity.</li>
+  </ul>
+
+  <h2>How to change your mouse DPI</h2>
+  <ol>
+    <li><strong>Use the DPI button</strong> on the mouse, if it has one. It cycles through preset steps.</li>
+    <li><strong>Set an exact value in the maker's software.</strong> Most gaming mouse software lets you type a DPI or pick it in steps.</li>
+    <li><strong>Save it to the mouse</strong> if the software offers on-board memory, so the setting stays on other computers.</li>
+    <li><strong>Run this test again</strong> to confirm the new value.</li>
+  </ol>
+  <p>Office mice without software or a DPI button use one fixed DPI. On those, you can only change pointer speed in your operating system.</p>
+
+  <h2>How this test works</h2>
+  <p>When you click the test area, the page locks the pointer and asks the browser for <strong>unadjusted movement</strong>: the raw counts from the mouse, before the operating system's acceleration is applied. Chromium browsers such as Chrome and Edge added this option in version 88, and newer Firefox and Safari versions on desktop support it too. If your browser does not grant it, the test still measures and shows a warning that the result is approximate.</p>
+  <p>The test adds up the movement along the direction you chose, divides it by the distance you entered and averages your runs. It also tracks sideways movement to warn you about crooked strokes. Everything happens on this page; no movement data is sent or stored.</p>
+
+  <p class="small muted">Sources: <a href="https://web.dev/articles/disable-mouse-acceleration" rel="nofollow">web.dev, Disable mouse acceleration</a> (unadjusted movement in the Pointer Lock API); <a href="https://caniuse.com/mdn-api_element_requestpointerlock_options_unadjustedmovement_parameter" rel="nofollow">Can I use: unadjustedMovement</a> (browser support); <a href="https://support.microsoft.com/windows/change-mouse-settings-e81356a4-0e74-fe38-7d01-9d79fbf8712b" rel="nofollow">Microsoft Support, Change mouse settings</a> (Enhance pointer precision); <a href="https://www.howtogeek.com/321763/what-is-enhance-pointer-precision-in-windows/" rel="nofollow">How-To Geek, What is Enhance Pointer Precision</a> (acceleration); <a href="https://www.rtings.com/mouse/tests/control/cpi" rel="nofollow">RTINGS, mouse CPI test</a>. Checked December 4, 2026.</p>
+</ToolLayout>

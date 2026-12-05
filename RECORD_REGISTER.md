@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-040 | 2026-12-04 | Draft page #56: Mouse DPI test | Competitor review; tool + page built on branch draft/56-mouse-dpi-test; awaiting Anjam's review |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,37 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-040 · 2026-12-04 · Draft: page #56 Mouse DPI test
+
+**Asked:** draft page #56. Check competitor articles for the same keywords (quality, word count, images, relevance, authority) and write accordingly. Give Anjam a review link, image and screenshot keywords, and anything needed from him.
+
+**Competitor review** (SERPs for "how to check mouse dpi", "dpi tester", "mouse dpi test")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| mouse-sensitivity.com/dpianalyzer | ~250 | none found | The established tool; two-decimal result | No FAQ, no explanation, no acceleration caveat |
+| webcammictest.com/mouse/dpi | ~1,000 | none found | Raw-input tool, 8-question FAQ, privacy note | FAQ repeats the body; little on browser support |
+| techadvisor.com how-to | ~1,050 | ~9 (6 step screenshots) | Named author, step screenshots | Leans on another site's tool; Logitech only |
+| alphr.com how-to | ~1,050 | 1 | Windows, Mac and Chromebook sections | Calls pointer speed DPI; no Windows 11; unsourced "average 1600 DPI" |
+| thewindowsclub.com how-to | ~900 | not confirmed | MS Paint method | Paint method does not give DPI; "change DPI" is really pointer speed |
+
+Gap PConix fills: a working tool and a full guide on one page. It explains why Windows and macOS settings cannot show DPI, uses raw input with an honest fallback warning, averages several runs and shows the spread, and has a method comparison table. Every fact is cited.
+
+**Built** (branch `draft/56-mouse-dpi-test`, not merged)
+- `src/tools/mouse-dpi-test/logic.ts`: pure functions with 12 tests in `tests/mouse-dpi-test.test.ts`.
+- `MouseDpiTest.astro`: requests `unadjustedMovement` pointer lock, falls back with a warning, and supports runs, average, spread, difference from the setting, nearest common DPI and a crooked-stroke warning.
+- `src/pages/tools/mouse-dpi-test.astro`: about 1,120 words of body text plus a 7-question FAQ (about 1,500 words in all).
+- Catalog entry added; linked from the eDPI calculator, sens converter and double click test.
+- Checks: build 0 errors; 84 tests; 0 broken links; SEO audit 0 errors. A simulated 3-run test gave the correct average, spread and crooked-stroke flag. No overflow at 375 px.
+- Review preview published as a private artifact, "Mouse DPI Test Draft".
+
+**Open**
+- Anjam's review and edits.
+- Images and screenshots: see the list given to Anjam.
+- On approval: merge to main, then publish now or on a scheduled date.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

@@ -1,0 +1,200 @@
+---
+/**
+ * Mouse DPI test: the visitor moves the mouse a known physical distance while the
+ * pointer is locked; the counts the browser reports are divided by that distance.
+ * Asks the browser for unadjusted (raw) movement and says so when it is refused.
+ */
+---
+<div class="tool-shell mdt">
+  <div class="tool-inputs">
+    <div class="fields">
+      <div class="field">
+        <label for="mdt-distance">Distance you will move</label>
+        <div class="row">
+          <input id="mdt-distance" class="input" type="text" inputmode="decimal" value="20" data-distance aria-describedby="mdt-distance-help" />
+          <select class="input" data-unit aria-label="Unit" style="flex:none;width:auto">
+            <option value="cm" selected>cm</option>
+            <option value="in">inches</option>
+          </select>
+        </div>
+        <span class="small muted" id="mdt-distance-help">Mark this distance with a ruler next to your mouse. Longer is more accurate: 20 cm or 8 inches works well.</span>
+      </div>
+      <div class="field">
+        <label for="mdt-axis">Direction</label>
+        <select id="mdt-axis" class="input" data-axis>
+          <option value="x" selected>Horizontal (left to right)</option>
+          <option value="y">Vertical (top to bottom)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mdt-claimed">Your DPI setting (optional)</label>
+        <input id="mdt-claimed" class="input" type="text" inputmode="numeric" placeholder="e.g. 800" data-claimed />
+        <span class="small muted">From the box, the spec sheet or your mouse software. Used only to compare.</span>
+      </div>
+    </div>
+
+    <button type="button" class="pad" data-pad aria-describedby="mdt-pad-help">
+      <span class="pad-title" data-pad-title>Click here to start</span>
+      <span class="small muted" id="mdt-pad-help" data-pad-help>Put the mouse at the start mark, click, then slide it in a straight line to the end mark without lifting it. Click again (or press Esc) to finish.</span>
+      <span class="live" data-live aria-hidden="true"></span>
+    </button>
+    <div class="row">
+      <button type="button" class="btn btn-secondary" data-reset>Clear all runs</button>
+    </div>
+    <p class="small notice" data-mode hidden></p>
+  </div>
+
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Measured DPI</span>
+    <span class="result" data-out="dpi">—</span>
+    <span class="label" data-out="verdict">Do at least three runs for a reliable result</span>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="stack" style="gap:4px"><span class="label">Average of runs</span><span class="stat" data-out="mean">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Spread between runs</span><span class="stat" data-out="spread">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Difference from your setting</span><span class="stat" data-out="dev">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Closest common setting</span><span class="stat" data-out="nearest">—</span></div>
+    </div>
+    <div class="divider"></div>
+    <span class="label">Runs</span>
+    <ol class="runs small" data-runs></ol>
+  </div>
+</div>
+
+<script>
+  import { deviationPct, measuredDpi, nearestCommonDpi, offAxisPct, summarizeRuns, type Unit } from './logic';
+
+  type Mode = 'raw' | 'adjusted' | 'unknown';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.mdt')) {
+    const pad = root.querySelector<HTMLButtonElement>('[data-pad]')!;
+    const padTitle = root.querySelector<HTMLElement>('[data-pad-title]')!;
+    const live = root.querySelector<HTMLElement>('[data-live]')!;
+    const distEl = root.querySelector<HTMLInputElement>('[data-distance]')!;
+    const unitEl = root.querySelector<HTMLSelectElement>('[data-unit]')!;
+    const axisEl = root.querySelector<HTMLSelectElement>('[data-axis]')!;
+    const claimedEl = root.querySelector<HTMLInputElement>('[data-claimed]')!;
+    const modeEl = root.querySelector<HTMLElement>('[data-mode]')!;
+    const runsEl = root.querySelector<HTMLOListElement>('[data-runs]')!;
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
+
+    let runs: { dpi: number; offAxis: number | null; mode: Mode }[] = [];
+    let along = 0;
+    let across = 0;
+    let measuring = false;
+    let mode: Mode = 'unknown';
+
+    const showMode = () => {
+      if (mode === 'raw') {
+        modeEl.hidden = true;
+        return;
+      }
+      modeEl.hidden = false;
+      modeEl.textContent = mode === 'adjusted'
+        ? 'Your browser did not allow raw mouse movement, so pointer speed and acceleration settings can change the result. Turn off "Enhance pointer precision" (Windows) or pointer acceleration, keep the pointer speed at its default, and treat the number as approximate. Chrome and Edge give the most reliable result.'
+        : 'Your browser did not say whether it gives raw mouse movement. If the result looks off, turn off pointer acceleration and try Chrome or Edge.';
+    };
+
+    const render = () => {
+      const last = runs[runs.length - 1];
+      out('dpi', last ? fmt(last.dpi) : '—');
+      const s = summarizeRuns(runs.map((r) => r.dpi));
+      out('mean', s ? fmt(s.mean) : '—');
+      out('spread', s && s.runs > 1 ? `${s.spreadPct.toFixed(1)}%` : '—');
+      const claimed = Number(claimedEl.value);
+      const dev = s && claimed > 0 ? deviationPct(s.mean, claimed) : null;
+      out('dev', dev === null ? '—' : `${dev > 0 ? '+' : ''}${dev.toFixed(1)}%`);
+      const near = s ? nearestCommonDpi(s.mean) : null;
+      out('nearest', near === null ? '—' : fmt(near));
+      let verdict = 'Do at least three runs for a reliable result';
+      if (s && s.runs >= 3) verdict = s.spreadPct <= 3 ? 'Consistent runs: this result is reliable' : 'Runs differ by more than 3%: check your marks and keep the stroke straight';
+      else if (s) verdict = `${s.runs} run${s.runs > 1 ? 's' : ''} done. Do ${3 - s.runs} more for a reliable result`;
+      out('verdict', verdict);
+      runsEl.innerHTML = '';
+      runs.forEach((r) => {
+        const li = document.createElement('li');
+        const drift = r.offAxis !== null && r.offAxis > 10 ? ' (stroke not straight)' : '';
+        li.textContent = `${fmt(r.dpi)} DPI${r.mode === 'raw' ? '' : ' (approximate)'}${drift}`;
+        runsEl.append(li);
+      });
+    };
+
+    const start = async () => {
+      along = 0; across = 0;
+      live.textContent = '0 counts';
+      const req = pad.requestPointerLock as unknown as (o?: { unadjustedMovement?: boolean }) => Promise<void> | undefined;
+      try {
+        const p = req.call(pad, { unadjustedMovement: true });
+        if (p && typeof p.then === 'function') { await p; mode = 'raw'; }
+        else mode = 'unknown';
+      } catch {
+        try {
+          const p2 = req.call(pad);
+          if (p2 && typeof p2.then === 'function') await p2;
+          mode = 'adjusted';
+        } catch {
+          padTitle.textContent = 'Your browser blocked the measurement';
+          return;
+        }
+      }
+      showMode();
+    };
+
+    const finish = () => {
+      const dpi = measuredDpi(along, Number(distEl.value), unitEl.value as Unit);
+      if (dpi !== null) runs.push({ dpi, offAxis: offAxisPct(along, across), mode });
+      render();
+    };
+
+    document.addEventListener('pointerlockchange', () => {
+      const locked = document.pointerLockElement === pad;
+      if (locked && !measuring) {
+        measuring = true;
+        padTitle.textContent = 'Measuring: slide to the end mark';
+      } else if (!locked && measuring) {
+        measuring = false;
+        padTitle.textContent = 'Click here for the next run';
+        live.textContent = '';
+        finish();
+      }
+    });
+    document.addEventListener('pointerlockerror', () => { padTitle.textContent = 'Your browser blocked the measurement'; });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!measuring) return;
+      if (axisEl.value === 'y') { along += e.movementY; across += e.movementX; }
+      else { along += e.movementX; across += e.movementY; }
+      live.textContent = `${Math.abs(along).toLocaleString('en-US')} counts`;
+    });
+
+    pad.addEventListener('click', () => {
+      if (measuring) document.exitPointerLock();
+      else void start();
+    });
+    claimedEl.addEventListener('input', render);
+    root.querySelector('[data-reset]')!.addEventListener('click', () => { runs = []; render(); });
+
+    if (typeof (pad as HTMLElement).requestPointerLock !== 'function') {
+      padTitle.textContent = 'This test needs a mouse and a desktop browser';
+      pad.disabled = true;
+    }
+    render();
+  }
+</script>
+
+<style>
+  .fields { display: flex; flex-wrap: wrap; gap: 16px; }
+  .fields .field { flex: 1 1 200px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .pad { min-height: 200px; width: 100%; border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; font: inherit; padding: 24px; text-align: center; user-select: none; }
+  .pad:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+  .pad[disabled] { cursor: not-allowed; opacity: 0.7; }
+  .pad-title { font-family: var(--font-heading); font-size: 22px; font-weight: 600; color: var(--color-text); }
+  .live { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--color-primary); min-height: 1.4em; }
+  .notice { border-left: 3px solid var(--color-primary); padding: 8px 12px; background: var(--color-primary-tint); border-radius: var(--radius-sm); }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stat { font-size: 22px; font-weight: 600; }
+  .runs { margin: 0; padding-left: 20px; }
+</style>
