@@ -63,6 +63,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Ryzen AI Max+ 395 for local AI', href: '/local-ai/ryzen-ai-max-395/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'What the big-memory APU can run.', live: true },
   { title: 'Best GPU for AI', href: '/local-ai/best-gpu-for-ai/', hub: 'local-ai', intent: 'buy', tag: 'Local AI', blurb: 'GPUs for running models at home.', live: true },
   { title: 'Best budget GPU for AI', href: '/local-ai/best-budget-gpu-for-ai/', hub: 'local-ai', intent: 'buy', tag: 'Local AI', blurb: 'Cheaper GPUs that still fit useful models.', live: true },
+  { title: 'RTX 5060 Ti vs 5070 Ti for local AI', href: '/local-ai/rtx-5060-ti-vs-5070-ti/', hub: 'local-ai', intent: 'compare', tag: 'Local AI', blurb: 'Same 16 GB, twice the bandwidth: which to buy.', live: true },
 ];
 
 export const byHub = (hub: Hub) => CATALOG.filter((i) => i.hub === hub);

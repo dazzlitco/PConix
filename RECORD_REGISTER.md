@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-064 | 2026-12-05 | Draft: page #80 RTX 5060 Ti vs 5070 Ti for local AI | Same 16 GB, twice the bandwidth: llama.cpp and Ollama results, what fits, speed per dollar; branch `draft/80-rtx-5060-ti-vs-5070-ti`, not merged. All Batch 4 pages (#56–#80) now drafted |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-064 · 2026-12-05 · Draft: page #80 RTX 5060 Ti vs 5070 Ti for local AI
+
+**Asked:** draft page #80 with a competitor review, review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "5060ti vs 5070ti", "5060 ti vs 5070 ti local llm")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| computingforgeeks.com (updated Nov 22, 2026) | ~2,500–3,000 | 2 product photos | Own Ollama tests on rented cards; prices on one date | Three models, one prompt; no prompt-processing results; no FAQ; affiliate-heavy |
+| compute-market.com (Apr/Oct 2026) | ~3,000–3,500 | product thumbnails | Wide coverage incl. image generation | Mostly unsourced or community figures; contradicts its own value table; date confusion |
+| aliteq.com (Dec 5, 2026) | ~1,200–1,400 | stock photos | llama.cpp scoreboard cited | One small model; prices from October; pen name |
+| runaihome, craftrigs, toolhalla, others | varies | – | – | Mostly 5070 vs 5060 Ti or general lists |
+
+Gap PConix fills: both public benchmark sets side by side (llama.cpp scoreboard with prompt processing and generation, flash attention on and off; ComputingForGeeks Ollama results), specs from NVIDIA, launch and December 2026 street prices with dates, a "what fits in 16 GB" table computed with our own LLM VRAM calculator logic, speed per dollar and per rated watt (the 5070 Ti is slightly better per dollar at both launch and current prices), buying advice and a 7-question FAQ.
+
+**Built** (branch `draft/80-rtx-5060-ti-vs-5070-ti`, not merged)
+- `src/content/guides/rtx-5060-ti-vs-5070-ti.mdx`: comparison, Local AI hub; about 1,570 words on the page, 5 tables, 9 sources.
+- Unsourced claims removed during checks (cause of high prices; power draw below rating; reading-speed claim; "cheapest NVIDIA 16 GB card"); gaming claim sourced to Tom's Hardware data already in `benchmarks.json`.
+- Tried adding the 5060 Ti's 448 GB/s bandwidth to `gpus.json` with a TechSpot source; reverted because the data test requires Wikipedia bandwidth sources (convention kept). The article cites TechSpot for that figure.
+- Catalog entry (compare intent, Local AI tag); related links from best GPU for AI, best budget GPU for AI (plus an inline link) and how much VRAM.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Street prices (gpuprix, Dec 2 and 5, 2026) change daily: recheck before publishing. Anjam's review; images; affiliate links if wanted; publishing on hold. Add the 5060 Ti bandwidth to `gpus.json` from Wikipedia when it can be checked. With #80, every Batch 4 page is drafted; next step is Anjam's reviews, then merging.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
