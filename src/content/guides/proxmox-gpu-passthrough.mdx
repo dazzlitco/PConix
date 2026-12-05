@@ -1,0 +1,191 @@
+---
+title: "Proxmox GPU Passthrough and Sharing an Intel iGPU"
+description: "Proxmox GPU passthrough step by step from the official docs, plus three ways to share one Intel GPU between VMs and containers: LXC, SR-IOV and GVT-g."
+h1: "Proxmox GPU passthrough, and how to share an Intel GPU"
+lede: "GPU passthrough gives one Proxmox virtual machine a whole graphics card, and only one VM can use it at a time. To share one Intel GPU between several guests you have three options: give it to LXC containers (the simplest, and officially supported), split it into SR-IOV virtual functions on 12th-gen and newer Intel chips, or use GVT-g on 6th to 11th-gen chips."
+keyword: proxmox gpu passthrough
+hub: mini-pc
+type: guide
+published: 2026-12-05
+updated: 2026-12-05
+related: ["/mini-pc/proxmox-hardware-requirements/", "/mini-pc/mini-pc-for-jellyfin/", "/mini-pc/mini-pc-for-plex/", "/mini-pc/n150-mini-pc/", "/mini-pc/minisforum-ms-01/", "/local-ai/best-gpu-for-ai/"]
+faq:
+  - q: "Can I share one GPU between two VMs in Proxmox?"
+    a: "Not with plain passthrough, which gives the whole GPU to one running VM. To share it you need a GPU that can be split: SR-IOV on Intel 12th-gen and newer integrated graphics (Intel's list), GVT-g on Intel 6th to 11th gen, or NVIDIA vGPU on supported data-center cards with an NVIDIA license. If your apps can run in LXC containers, several containers can share the host's GPU without splitting it."
+  - q: "How do I share an Intel iGPU between containers for Plex or Jellyfin?"
+    a: "Pass the render device, usually /dev/dri/renderD128, into each container. In the Proxmox web interface go to the container's Resources, then Add, then Device Passthrough (available since Proxmox VE 8.2), and set the group ID to the container's render group. Several containers can use the same GPU at once because the host keeps its driver."
+  - q: "Do I need to add intel_iommu=on in Proxmox?"
+    a: "Not on current versions. The Proxmox wiki says Intel CPUs have the IOMMU on by default with kernel 6.8 or newer, and AMD CPUs always do. You still need VT-d or AMD-Vi enabled in the BIOS. Adding iommu=pt is optional."
+  - q: "Which Intel processors support SR-IOV graphics?"
+    a: "Intel lists SR-IOV for 12th-gen Core (Alder Lake and Twin Lake), 13th and 14th-gen Core, Core Ultra Series 1 (Meteor Lake), Core Ultra Series 2 desktop (Arrow Lake) and Core Ultra Series 3 (Panther Lake). It lists 11th-gen Tiger Lake and Core Ultra Series 2 Lunar Lake as not supported."
+  - q: "Is Intel iGPU SR-IOV stable on Proxmox?"
+    a: "Treat it as experimental. Most home setups use the community i915-sriov-dkms module, whose authors describe it as highly experimental and to be used at your own risk. It has to be installed in the host and in each Linux guest, and Secure Boot must be off unless you sign the module."
+  - q: "Can I pass a GPU to an LXC container like a VM?"
+    a: "Not in the same way. A container shares the host's kernel, so the host keeps the GPU driver and you pass the device files into the container. That is why several containers can share one GPU, while a VM needs the whole device or a virtual function."
+  - q: "Can I use NVIDIA vGPU with a GeForce card?"
+    a: "Proxmox supports NVIDIA vGPU on the GPUs on NVIDIA's supported list, which are data-center and some professional cards, and NVIDIA's licensing applies. Consumer GeForce cards are not on that list, so use plain passthrough or share them with containers instead."
+sources:
+  - title: "Proxmox VE wiki: PCI(e) Passthrough"
+    url: "https://pve.proxmox.com/wiki/PCI(e)_Passthrough"
+  - title: "Proxmox VE docs: pct man page (dev[n] device passthrough)"
+    url: "https://pve.proxmox.com/pve-docs/pct.1.html"
+  - title: "Proxmox: Proxmox VE 8.2 press release (container device passthrough in the GUI)"
+    url: "https://proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-8-2"
+  - title: "Proxmox VE wiki: Roadmap (VE 9.3, 25 Nov 2026)"
+    url: "https://pve.proxmox.com/wiki/Roadmap"
+  - title: "Proxmox VE wiki: NVIDIA vGPU on Proxmox VE"
+    url: "https://pve.proxmox.com/wiki/NVIDIA_vGPU_on_Proxmox_VE"
+  - title: "Intel: Graphics virtualization technologies support for each Intel graphics family (reviewed May 2026)"
+    url: "https://intel.com/content/www/us/en/support/articles/000093216.html"
+  - title: "strongtz/i915-sriov-dkms on GitHub (release 2026.11.05)"
+    url: "https://www.github.com/strongtz/i915-sriov-dkms"
+---
+
+## How we wrote this
+
+> Steps and commands come from the official Proxmox VE wiki and documentation, Intel's support table and the i915-sriov-dkms project page, checked on December 5, 2026. The current release is Proxmox VE 9.3 (November 25, 2026) with kernel 7.0. We have not benchmarked these setups; passthrough depends heavily on your motherboard and GPU, so test before you rely on it.
+
+## Which method do you need?
+
+| You want to | Use | Guests that can use the GPU | Works with |
+| --- | --- | --- | --- |
+| Give one VM a whole GPU (gaming, AI, a Windows desktop) | PCI(e) passthrough | One VM at a time | Most discrete GPUs and Intel iGPUs |
+| Share an Intel iGPU with Plex, Jellyfin, Frigate or Immich | LXC device passthrough | Many containers | Any GPU the host has a driver for |
+| Share an Intel iGPU between several VMs | SR-IOV virtual functions | Up to 7 VMs (i915-sriov-dkms) | Intel 12th gen and newer, per Intel's list |
+| Share an older Intel iGPU between VMs | GVT-g | Several VMs | Intel 6th to 11th gen (to Rocket Lake) |
+| Share an NVIDIA card between VMs | NVIDIA vGPU | Several VMs | NVIDIA data-center cards, with a license |
+
+If your apps run on Linux, containers are the easiest way to share a GPU: no IOMMU setup, the host keeps its driver, and every container can transcode at the same time. Use a VM when you need Windows, a different kernel or full isolation.
+
+## Before you start
+
+- **A CPU and motherboard with an IOMMU:** Intel VT-d or AMD-Vi. Turn it on in the BIOS or UEFI; the option is usually called VT-d, IOMMU or AMD-Vi.
+- **Kernel settings:** Proxmox says AMD CPUs have the IOMMU on by default, and Intel CPUs do too from kernel 6.8. Current Proxmox VE uses kernel 7.0, so you normally do not need `intel_iommu=on`. `iommu=pt` is optional.
+- **A second way to reach the host.** If you pass through the only GPU, the host loses its local display. Manage Proxmox from its web interface or SSH.
+- **Enough memory for the host and VMs.** See [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/).
+
+## How to pass a GPU through to a VM
+
+These steps follow the Proxmox wiki's PCI(e) Passthrough page.
+
+### 1. Check the IOMMU is on
+
+After enabling VT-d or AMD-Vi in the BIOS, run:
+
+```
+dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
+```
+
+The output should say that the IOMMU, Directed I/O or Interrupt Remapping is enabled. The exact wording depends on your hardware.
+
+### 2. Load the VFIO modules
+
+Add these three lines to `/etc/modules-load.d/vfio.conf`:
+
+```
+vfio
+vfio_iommu_type1
+vfio_pci
+```
+
+Then run `update-initramfs -u -k all`, reboot, and check with `lsmod | grep vfio`.
+
+### 3. Check IOMMU groups
+
+The GPU should be in its own IOMMU group. List the groups with:
+
+```
+pvesh get /nodes/{nodename}/hardware/pci --pci-class-blacklist ""
+```
+
+Sharing a group with the GPU's own functions, such as its HDMI audio, is fine. If the GPU shares a group with unrelated devices, try another PCIe slot. Some platforms need the `allow_unsafe_interrupts=1` option for `vfio_iommu_type1`; the wiki warns this can make the system unstable.
+
+### 4. Keep the host's driver off the GPU
+
+Proxmox tries to release the device from the host automatically. If the host keeps it:
+
+1. Find the IDs with `lspci -nn` and the driver with `lspci -k`.
+2. Either bind the card to VFIO with `options vfio-pci ids=1234:5678,4321:8765` in a file under `/etc/modprobe.d/`, or blacklist the host driver with `blacklist DRIVERNAME`.
+3. Run `update-initramfs -u -k all` and reboot.
+4. Check that `lspci -nnk` shows `Kernel driver in use: vfio-pci` for the GPU.
+
+### 5. Add the GPU to the VM
+
+1. Set the VM's machine type to **q35**, and its BIOS to **OVMF (UEFI)** if the card has a UEFI ROM (most modern cards do).
+2. In the VM's **Hardware** tab, choose **Add → PCI Device** and pick the GPU.
+3. Tick **All Functions** to include its audio, **PCI-Express**, and **Primary GPU** if it should be the VM's main display.
+
+The command-line equivalent, passing all functions of the device at `02:00`:
+
+```
+qm set VMID -hostpci0 02:00,pcie=on,x-vga=on
+```
+
+Start the VM and install the GPU's own driver inside it. In a cluster, **Resource Mappings** let you map the device once at datacenter level.
+
+### Passing through an Intel iGPU
+
+The same steps work for an integrated GPU, usually at address `00:02.0`. The whole iGPU then belongs to that one VM, and the host and containers can no longer use it for transcoding. If you want the iGPU for several things, use one of the sharing methods below instead.
+
+## How to share an Intel GPU
+
+### Option 1: share it with LXC containers
+
+This is the simplest and best-supported way to give Plex, Jellyfin and similar apps hardware transcoding from one iGPU. The host keeps its normal Intel driver, and you pass the GPU's device files into each container.
+
+1. On the host, check the device exists: `ls -l /dev/dri`. You should see `card0` (or similar) and `renderD128`.
+2. In the container's **Resources** tab, choose **Add → Device Passthrough** (in the GUI since Proxmox VE 8.2; the API and CLI have supported it since 8.1).
+3. Enter `/dev/dri/renderD128` as the path, and set the **GID** to the group ID of the `render` group inside the container, so the app can open it.
+4. Repeat for every container that needs the GPU.
+
+The CLI equivalent is the container's `dev` option: `pct set CTID -dev0 /dev/dri/renderD128,gid=<render group ID>`.
+
+Several containers can use the GPU at the same time, because none of them owns it.
+
+### Option 2: SR-IOV virtual functions (12th gen and newer)
+
+SR-IOV splits one GPU into several **virtual functions**, each of which can be passed to a different VM like a small GPU of its own. Intel lists SR-IOV support for these integrated graphics:
+
+| Intel generation | Graphics virtualization (Intel's list) |
+| --- | --- |
+| 6th to 10th gen Core, 11th gen Rocket Lake | GVT-g |
+| 11th gen Tiger Lake | Not supported |
+| 12th gen Alder Lake and Twin Lake (includes N150) | SR-IOV |
+| 13th and 14th gen Core | SR-IOV |
+| Core Ultra Series 1 (Meteor Lake) | SR-IOV |
+| Core Ultra Series 2: Arrow Lake / Lunar Lake | SR-IOV / Not supported |
+| Core Ultra Series 3 (Panther Lake) | SR-IOV |
+
+On Proxmox, most home users enable iGPU SR-IOV with the community **i915-sriov-dkms** module. Before you try it, know what its project page says:
+
+- It is **highly experimental**; use it at your own risk.
+- The current release supports kernels 6.18 to 7.3; older releases cover older kernels.
+- It can create **up to 7 virtual functions** on Intel UHD Graphics.
+- It must be installed **in the host and in each Linux guest**. Windows guests use Intel's graphics driver; the project lists the versions it tested.
+- **Secure Boot must be off** unless you sign the module.
+
+Once the virtual functions exist, each appears as its own PCI device (for example `00:02.1`, `00:02.2`), and you add one to each VM with **Add → PCI Device**, as in step 5 above. Leave the main function, `00:02.0`, with the host.
+
+### Option 3: GVT-g (6th to 11th gen)
+
+Older Intel iGPUs from Intel's GVT-g list can be split with mediated devices. The Proxmox wiki's steps: load the `kvmgt` module, add `i915.enable_gvt=1` to the kernel command line, then pick a mediated device type (**MDev Type**) when adding the iGPU to each VM. Because it only covers older chips, check that your kernel still supports it before you plan a build around it.
+
+## What about NVIDIA and AMD cards?
+
+- **Passthrough** works with most NVIDIA and AMD cards using the steps above.
+- **NVIDIA vGPU** splits supported cards between VMs. Proxmox supports it from NVIDIA vGPU Software 18 on the GPUs on NVIDIA's supported list, which are data-center and some professional cards. NVIDIA's licensing applies, and Proxmox support for it needs a Basic or higher subscription. Consumer GeForce cards are not on the list.
+- **Containers** can share an NVIDIA or AMD card too, as long as the host has the driver installed.
+
+Planning a GPU for local AI instead? See [best GPU for AI](/local-ai/best-gpu-for-ai/).
+
+## Common problems
+
+- **The VM will not start, or the host freezes:** check that the GPU is in its own IOMMU group (step 3) and that the host is not using it (step 4).
+- **The host still uses the GPU:** `lspci -nnk` shows a driver other than `vfio-pci`. Bind it or blacklist the driver (step 4).
+- **No picture from the GPU:** use q35 and OVMF, tick **Primary GPU**, and check a monitor is connected to the passed-through card, not the host's.
+- **The Proxmox console goes blank once the guest driver loads:** expected with a primary GPU or NVIDIA vGPU. Use remote desktop software inside the VM.
+- **Containers cannot open the GPU:** the GID does not match the container's `render` group, or the app's user is not in that group.
+
+## Which mini PC for GPU sharing?
+
+For a quiet media server, an Intel N150 mini PC has an iGPU that Intel lists for SR-IOV, and it can be shared with containers like any Intel iGPU. See our [N150 mini PC guide](/mini-pc/n150-mini-pc/), [mini PC for Jellyfin](/mini-pc/mini-pc-for-jellyfin/) and [mini PC for Plex](/mini-pc/mini-pc-for-plex/). To pass through a separate low-profile card, you need a mini PC with a PCIe slot, such as the [Minisforum MS-01](/mini-pc/minisforum-ms-01/).

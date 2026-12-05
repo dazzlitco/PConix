@@ -1,6 +1,7 @@
 # PConix Status
 
-**Last updated:** 2026-12-04 (session R-039)
+**Last updated:** 2026-12-05 (session R-050)
+**Batch 4 drafts:** #56–#66 drafted on separate `draft/*` branches (R-040 to R-050). Publishing on hold until Anjam says so. On merge: resolve register/STATUS/catalog/minipcs.json conflicts, re-add the DPI test link in #60, link #64 MS-A1 to #63 Proxmox Backup Server, link the mouse tests (#56, #60, #65) to each other, and link #66 GPU passthrough with #63 and #64. #62 HexOS prices are holiday-sale prices ending 2026-12-31: update in January.
 **Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. **pconix.com is live on Cloudflare (R-036)** and indexable. **Full-site audit done (R-035):** SEO audit 0 errors, mobile Lighthouse 99–100 with CLS 0, 0 device issues at 5 widths.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-050 | 2026-12-05 | Draft: page #66 Proxmox GPU passthrough | Passthrough steps + three ways to share an Intel GPU; branch `draft/66-proxmox-gpu-passthrough`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-050 · 2026-12-05 · Draft: page #66 Proxmox GPU passthrough
+
+**Asked:** draft page #66 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "proxmox gpu passthrough", "proxmox share intel gpu between two vms")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| Proxmox wiki PCI(e) Passthrough | long reference | none | The authority; current (kernel 6.8+ IOMMU default) | Reference style; no "which method" guidance or iGPU sharing walkthrough |
+| WunderTech (PVE 9, updated Oct 2026) | ~2,800 | 4 screenshots | Current, troubleshooting, short FAQ | Contradicts itself on PCI-Express; little on sharing an iGPU |
+| VirtualizationHowTo (Oct 2023) | long | ~20 screenshots | Many screenshots | Proxmox 8 era; typos in commands; old intel_iommu advice |
+| WZ-IT knowledge base (Nov 2026) | ~1,500 | none | Passthrough vs vGPU table, NVIDIA licensing | Sells hosting; Intel claims unsourced; conflicting dates |
+| Proxmox forum / GitHub gists | varies | few | Real SR-IOV setups | Scattered; hardware-specific |
+
+Gap PConix fills: a "which method do you need" table, the official passthrough steps for PVE 9.3 (kernel 7.0), and the three ways to share an Intel GPU (LXC device passthrough, SR-IOV, GVT-g) with Intel's own generation table, the i915-sriov-dkms caveats, NVIDIA vGPU limits, common problems and a 7-question FAQ.
+
+**Built** (branch `draft/66-proxmox-gpu-passthrough`, not merged)
+- `src/content/guides/proxmox-gpu-passthrough.mdx`: guide, Mini PC & Homelab hub; about 1,650 words, 2 tables, 7 sources. No benchmarks claimed.
+- Catalog entry; related links from Proxmox hardware requirements, mini PC for Jellyfin, mini PC for Plex and N150 mini PC; inline links from Proxmox hardware requirements and mini PC for Jellyfin.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots from a real Proxmox host; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

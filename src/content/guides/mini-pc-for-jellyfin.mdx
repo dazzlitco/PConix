@@ -8,7 +8,7 @@ hub: mini-pc
 type: buying-guide
 published: 2026-12-01
 updated: 2026-12-01
-related: ["/mini-pc/jellyfin-vs-plex/", "/mini-pc/mini-pc-for-plex/", "/mini-pc/n150-mini-pc/", "/data/mini-pc-database/"]
+related: ["/mini-pc/jellyfin-vs-plex/", "/mini-pc/mini-pc-for-plex/", "/mini-pc/n150-mini-pc/", "/data/mini-pc-database/", "/mini-pc/proxmox-gpu-passthrough/"]
 faq:
   - q: "Does Jellyfin support hardware transcoding on Intel mini PCs?"
     a: "Yes. Jellyfin's documentation says hardware-accelerated transcoding is supported on most Intel GPUs, with VA-API on Linux supporting nearly all of them and QSV on Linux supporting Broadwell (5th-gen Core) and newer."
@@ -34,6 +34,7 @@ Jellyfin's Intel hardware acceleration guide says:
 - Hardware transcoding is supported on **most Intel GPUs**.
 - On Linux, **VA-API** supports nearly all Intel GPUs, and **QSV** supports Broadwell (5th-gen Core) and newer.
 - **AV1 decoding** needs Gen 12 Tiger Lake (11th-gen Core) graphics or newer. Jasper Lake and Elkhart Lake chips lack it.
+- Running Jellyfin in a Proxmox container? See [sharing an Intel GPU in Proxmox](/mini-pc/proxmox-gpu-passthrough/).
 - Older low-power chips, such as Jasper Lake, are losing QSV support on Linux.
 
 Our picks use the Intel N150, launched in 2025.

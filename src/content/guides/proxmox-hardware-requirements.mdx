@@ -8,7 +8,7 @@ hub: mini-pc
 type: guide
 published: 2026-12-01
 updated: 2026-12-01
-related: ["/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/tools/raid-calculator/", "/data/mini-pc-database/", "/mini-pc/minisforum-ms-01/", "/mini-pc/homelab-ideas/"]
+related: ["/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/tools/raid-calculator/", "/data/mini-pc-database/", "/mini-pc/minisforum-ms-01/", "/mini-pc/homelab-ideas/", "/mini-pc/proxmox-gpu-passthrough/"]
 faq:
   - q: "What is the minimum RAM for Proxmox?"
     a: "For evaluation, Proxmox lists 1 GB plus memory for guests. For real use, it recommends at least 2 GB for the OS and Proxmox services, plus the memory you assign to guests, plus about 1 GB per TB of used storage with ZFS or Ceph."
@@ -53,4 +53,4 @@ Example: two VMs with 4 GB each, plus 4 TB of used ZFS storage, comes to about 2
 - **Intel N150 mini PCs** (16 GB maximum per Intel) suit a handful of light VMs and containers. See the [N150 mini PC guide](/mini-pc/n150-mini-pc/).
 - **The Minisforum MS-01** takes two memory modules up to 64 GB, three M.2 drives, two 10G SFP+ ports and a PCIe card, so it can run many more VMs. See the [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/).
 
-Planning a ZFS pool? Check its usable space in the [RAID calculator](/tools/raid-calculator/). Choosing between Proxmox and Unraid? See [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/).
+Planning a ZFS pool? Check its usable space in the [RAID calculator](/tools/raid-calculator/). Choosing between Proxmox and Unraid? See [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/). Giving a VM a graphics card? See [Proxmox GPU passthrough](/mini-pc/proxmox-gpu-passthrough/).
