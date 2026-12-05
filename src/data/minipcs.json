@@ -114,6 +114,31 @@
     "checked": "2026-12-01"
   },
   {
+    "id": "minisforum-ms-a1",
+    "brand": "Minisforum",
+    "model": "MS-A1",
+    "cpu": "AMD AM5 socket: Ryzen 7 8700G or Ryzen 9 9950X configurations, or barebones for your own CPU",
+    "ram": "DDR5 SO-DIMM, 2 slots",
+    "maxRamGB": 96,
+    "driveSlots": 4,
+    "drives": "2 \u00d7 M.2 2280 PCIe 4.0 x4 + 1 \u00d7 M.2 PCIe 3.0 x4 + 1 \u00d7 M.2 PCIe 4.0 x1",
+    "lan": [
+      "2.5GbE",
+      "2.5GbE"
+    ],
+    "lanNote": "Realtek RTL8125BG (Liliputing)",
+    "extras": "OCuLink port; USB4 only with an 8000-series (Phoenix) APU",
+    "idleNote": "8.8\u201314 W, average 12.6 W (Ryzen 7 8700G, Notebookcheck)",
+    "idleWSource": "https://www.notebookcheck.net/Minisforum-MS-A1-review-Workstation-supports-various-AMD-CPUs-and-offers-space-for-four-SSDs.901184.0.html",
+    "useCases": [
+      "virtualization",
+      "home-server",
+      "nas"
+    ],
+    "source": "https://store.minisforum.com/en-ca/products/minisforum-ms-a1-workstation",
+    "checked": "2026-12-04"
+  },
+  {
     "id": "beelink-ser8",
     "brand": "Beelink",
     "model": "SER8",

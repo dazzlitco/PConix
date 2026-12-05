@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-048 | 2026-12-04 | Draft: page #64 Minisforum MS-A1 | Spec and homelab overview + database record; branch `draft/64-minisforum-ms-a1`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,35 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-048 · 2026-12-04 · Draft: page #64 Minisforum MS-A1
+
+**Asked:** draft page #64 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "minisforum ms-a1", "ms-a1", "minisforum ms-a1 review")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| Notebookcheck review (Oct 2024) | ~2,000–2,500 + benchmarks | ~5 photos + many charts | Measured power, noise, temperatures; CPU swap test | Desktop-workstation angle; no homelab or 9950X guidance |
+| VirtualizationHowTo (Aug 2024) | ~1,100 | ~14 (photos, ESXi screenshots) | Homelab angle; ESXi NIC issue; 96 GB test | No power numbers in text; ESXi-only |
+| starryhope.com | ~4,000+ | 6–7 | Price table for 6 configs | "27TB" storage error; 8K claim unsourced; AI artifact text |
+| Minisforum store | spec sheet | product | Official specs | "R145" chip typo; no TDP limit; out of stock (CA) |
+| Tom's Hardware / Liliputing news | short | product | Launch and refresh prices | News only |
+
+Gap PConix fills: homelab-focused page with the official spec table, processor choice and power limits, measured idle/load/noise, idle cost, dated launch prices, an MS-A1 vs MS-01 vs MS-A2 table, who it suits and things to check (ESXi NICs, USB4 only with Phoenix, BIOS before CPU swap).
+
+**Built** (branch `draft/64-minisforum-ms-a1`, not merged)
+- `src/content/guides/minisforum-ms-a1.mdx`: guide, Mini PC & Homelab hub; about 1035 words, 6 tables, 9 sources. No hands-on claim.
+- `src/data/minipcs.json`: new `minisforum-ms-a1` record (source Minisforum store, idle from Notebookcheck, checked 2026-12-04); shows in the mini PC database.
+- Catalog entry after the MS-01; related links from MS-01 (plus an inline link), best mini PC for a home server and Proxmox hardware requirements.
+- No link to the unmerged Proxmox Backup Server page (#63); add one on merge.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; photos; current US price (store shows out of stock in Canada); publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

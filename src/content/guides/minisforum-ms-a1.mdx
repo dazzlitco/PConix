@@ -1,0 +1,133 @@
+---
+title: "Minisforum MS-A1: Specs, Power and Homelab Fit"
+description: "Minisforum MS-A1 for a homelab: AM5 socket, up to 96 GB DDR5, four M.2 slots, dual 2.5GbE, measured idle power, CPU limits, and how it compares with the MS-01."
+h1: "Minisforum MS-A1 for a homelab"
+lede: "The Minisforum MS-A1 is a mini PC with a desktop AMD AM5 socket, so you can fit your own Ryzen processor. It takes up to 96 GB of DDR5, four M.2 SSDs and has two 2.5GbE ports and OCuLink. Notebookcheck measured 8.8 to 14 W at idle with a Ryzen 7 8700G. It has no 10GbE and no PCIe slot, which is the big difference from the Minisforum MS-01."
+keyword: minisforum ms-a1
+hub: mini-pc
+type: guide
+published: 2026-12-04
+updated: 2026-12-04
+related: ["/mini-pc/minisforum-ms-01/", "/mini-pc/best-mini-pc-home-server/", "/mini-pc/proxmox-hardware-requirements/", "/data/mini-pc-database/", "/tools/power-cost-calculator/", "/mini-pc/homelab-ideas/"]
+faq:
+  - q: "What CPU does the Minisforum MS-A1 use?"
+    a: "It has an AMD AM5 socket. Minisforum sold it with a Ryzen 7 8700G or, from December 2024, a Ryzen 9 9950X, or as a barebones kit for your own AM5 processor. At launch Notebookcheck reported support for 65 W Ryzen 8000G chips and a 100 W limit for dual-CCD chips such as the Ryzen 9 7950X."
+  - q: "How much RAM does the MS-A1 support?"
+    a: "Up to 96 GB of DDR5 in two SO-DIMM slots, running at up to 5200 MT/s according to Minisforum's store page."
+  - q: "Does the Minisforum MS-A1 have 10GbE?"
+    a: "No. It has two 2.5GbE ports on a Realtek RTL8125BG controller. For 10GbE, look at the Minisforum MS-01 or MS-A2, which both have two 10G SFP+ ports."
+  - q: "How much power does the MS-A1 use?"
+    a: "Notebookcheck measured 8.8 to 14 W at idle (12.6 W average) and 93.2 W average under load, with a 105.4 W peak, with a Ryzen 7 8700G. A 16-core Ryzen 9 will draw more under load."
+  - q: "Can the MS-A1 run Proxmox or ESXi?"
+    a: "It suits Proxmox as a virtualization host. VirtualizationHowTo found that ESXi does not detect its Realtek network ports, so it needed a USB network adapter, and suggested the MS-A1 has more value as a Proxmox host."
+  - q: "Does the MS-A1 have USB4?"
+    a: "Only with a Ryzen 8000-series (Phoenix) APU such as the Ryzen 7 8700G, according to Minisforum's spec sheet. Minisforum does not list USB4 for that port with other processors."
+  - q: "Is this a hands-on review?"
+    a: "No. We have not tested an MS-A1 ourselves. This page collects Minisforum's specifications and measurements from Notebookcheck and VirtualizationHowTo, and explains who the machine suits."
+sources:
+  - title: "Minisforum store: MS-A1 workstation specifications"
+    url: "https://store.minisforum.com/en-ca/products/minisforum-ms-a1-workstation"
+  - title: "Notebookcheck: Minisforum MS-A1 review (Oct 2024)"
+    url: "https://www.notebookcheck.net/Minisforum-MS-A1-review-Workstation-supports-various-AMD-CPUs-and-offers-space-for-four-SSDs.901184.0.html"
+  - title: "Notebookcheck: MS-A1 launched with support for up to Ryzen 9000 (Jul 2024)"
+    url: "https://www.notebookcheck.net/Minisforum-MS-A1-launched-with-support-for-up-to-Ryzen-9000-series-OCuLink-port-up-to-96-GB-of-memory.866197.0.html"
+  - title: "Notebookcheck: MS-A1 refresh with Ryzen 9 9950X (Dec 2024)"
+    url: "https://www.notebookcheck.net/Minisforum-MS-A1-refresh-released-with-curious-AMD-Ryzen-9-9950X-processor-change.932255.0.html"
+  - title: "Tom's Hardware: MS-A1 gets Ryzen 9 9950X upgrade (Dec 2024)"
+    url: "https://www.tomshardware.com/desktops/mini-pcs/minisforums-am5-mini-pc-gets-ryzen-9-9950x-upgrade-for-usd919-adding-64gb-ram-and-2tb-ssd-pushes-the-price-tag-to-usd1-199"
+  - title: "Liliputing: MS-A1 now available (network controller)"
+    url: "https://liliputing.com/minisforum-ms-a1-now-available-for-269-and-up-mini-pc-with-amd-a5-socket-oculink-and-2-5-gbe-lan/"
+  - title: "VirtualizationHowTo: MS-A1 review as a home server (Aug 2024)"
+    url: "https://www.virtualizationhowto.com/2024/08/minisforum-ms-a1-review-as-home-server"
+  - title: "HotHardware: Minisforum MS-A2 specifications"
+    url: "https://hothardware.com/news/minisforum-ms-a2-mini-pc-ryzen-9-9955hx-dual-10gbe-lan"
+  - title: "ServeTheHome: Minisforum MS-A2 review, power and verdict (May 2025)"
+    url: "https://servethehome.com/minisforum-ms-a2-review-an-almost-perfect-amd-ryzen-intel-10gbe-homelab-system/4"
+---
+
+## How we wrote this
+
+> We have not tested an MS-A1. Specifications come from Minisforum's store page, checked on December 4, 2026. Power and noise measurements come from Notebookcheck's review, and the virtualization notes from VirtualizationHowTo. The MS-A1 is also in our [mini PC database](/data/mini-pc-database/).
+
+## Specifications
+
+| | Minisforum MS-A1 |
+| --- | --- |
+| Processor | AMD AM5 socket. Sold with Ryzen 7 8700G or Ryzen 9 9950X, or barebones |
+| Memory | DDR5 SO-DIMM, 2 slots, up to 96 GB, up to 5200 MT/s |
+| Storage | 4 × M.2 2280 NVMe: 2 × PCIe 4.0 x4, 1 × PCIe 3.0 x4, 1 × PCIe 4.0 x1; up to 4 TB each |
+| Network | 2 × 2.5GbE (Realtek RTL8125BG), Wi-Fi 6E, Bluetooth 5.2 |
+| Expansion | OCuLink port; no PCIe slot |
+| USB | 1 × USB4 Type-C (USB4 only with a Phoenix APU), 1 × USB 3.2 Gen 2, 2 × USB 3.2 Gen 1, 2 × USB 2.0 |
+| Video | HDMI 2.1, DisplayPort 2.0, USB-C with DisplayPort |
+| Power supply | External, 19 V × 12.63 A (about 240 W) |
+| Size | 189.5 × 186 × 48 mm |
+
+The video outputs need a processor with integrated graphics. Notebookcheck notes that the Ryzen 9 9950X's Radeon 610M is much weaker than the Ryzen 7 8700G's Radeon 780M, so games need an external GPU through OCuLink.
+
+## Which processor to choose
+
+The socket is the MS-A1's main selling point: buy the barebones kit and fit an AM5 chip you already own, or upgrade later. The limit is power. Notebookcheck's launch report said the MS-A1 supports 65 W Ryzen 8000G chips, and that dual-CCD chips such as the Ryzen 9 7950X are limited to 100 W. When Minisforum added a Ryzen 9 9950X version in December 2024, it ran that 170 W chip at 100 W.
+
+| Option | Cores | Good for |
+| --- | --- | --- |
+| Ryzen 7 8700G (65 W) | 8 cores, 16 threads | Low idle power, strong integrated graphics, USB4 |
+| Ryzen 9 9950X (run at 100 W) | 16 cores, 32 threads | Many VMs; about twice the CPU performance, Minisforum claims |
+| Your own AM5 chip | Varies | Reusing a processor; check the power limit first |
+
+In its October 2024 review, Notebookcheck found that after swapping in a different processor, the firmware's power setting only went up to 75 W instead of the expected 100 W for two-CCD chips. Minisforum told Notebookcheck that a BIOS update with Ryzen 9000 support and an improved voltage regulator cooler were coming. If you plan to fit your own chip, update the BIOS first.
+
+## Power and noise
+
+Notebookcheck measured the MS-A1 with a Ryzen 7 8700G:
+
+| | Measured |
+| --- | --- |
+| Idle | 8.8–14 W (average 12.6 W) |
+| Load | 93.2 W average, 105.4 W peak |
+| Noise at idle | about 34 dB(A) |
+| Noise under load | 41.1 dB(A) average, 46.2 dB(A) peak |
+
+The 8700G stayed just under 80 °C and held its 65 W limit through 50 Cinebench runs, so the cooling kept up with that chip. A 16-core Ryzen 9 at 100 W will draw more under load; we have not found a published idle figure for that configuration.
+
+At 12.6 W around the clock and $0.20 per kWh, idling costs about $22 a year. Work out your own in the [electricity cost calculator](/tools/power-cost-calculator/).
+
+## Price
+
+Prices at launch, from Notebookcheck, Liliputing and Tom's Hardware:
+
+| Configuration | Launch price (USD) |
+| --- | --- |
+| Barebones (no CPU, RAM or SSD), July 2024 | $259 with launch discount |
+| Ryzen 7 8700G, 32 GB, 1 TB, July 2024 | $729 |
+| Barebones with Ryzen 9 9950X, December 2024 | $919 |
+| Ryzen 9 9950X, 64 GB, 2 TB, December 2024 | $1,199 |
+
+Prices have changed since, and the Minisforum Canada store listed the MS-A1 as out of stock on December 4, 2026. Check current prices before you buy.
+
+## MS-A1 vs MS-01 vs MS-A2
+
+| | MS-A1 | [MS-01](/mini-pc/minisforum-ms-01/) | MS-A2 |
+| --- | --- | --- | --- |
+| Processor | AM5 socket (your choice) | Intel Core i9-13900H, i9-12900H or i5-12450H | AMD Ryzen 9 9955HX or Ryzen 7 7945HX |
+| Max memory | 96 GB | 64 GB | 96 GB |
+| Storage | 4 × M.2 | 3 × M.2 (one can be U.2) | 3 × M.2 (U.2 support) |
+| Network | 2 × 2.5GbE | 2 × 10G SFP+, 2 × 2.5GbE | 2 × 10G SFP+, 2 × 2.5GbE |
+| PCIe slot | None (OCuLink instead) | Half-height, up to PCIe 4.0 x8 | x16 slot, up to PCIe 4.0 x8 |
+| Measured idle | 8.8–14 W (8700G, Notebookcheck) | 25–29 W (i9-13900H, ServeTheHome) | About 25 W (ServeTheHome) |
+
+ServeTheHome found the MS-A2 much faster than the MS-A1 on the processor, while the MS-A1's Ryzen 7 8700G had the faster integrated graphics. It called the MS-A2 "by far the best homelab node you can get in its class".
+
+## Who it suits
+
+- **Yes:** a quiet, low-idle Proxmox host with up to 96 GB of memory; a home server with four NVMe SSDs; someone who wants to choose or upgrade the processor; a desk machine that can take an external GPU through OCuLink.
+- **Probably not:** a 10GbE home lab or a build that needs a PCIe card. The MS-01 or MS-A2 suit those better. For a simple media or Home Assistant server, an Intel N150 mini PC uses less power and costs far less. See the [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/).
+
+## Things to check
+
+- **ESXi users:** VirtualizationHowTo found ESXi does not detect the Realtek 2.5GbE ports, so it needed a USB network adapter. It suggested the MS-A1 is better value as a Proxmox host.
+- **Getting inside:** the case is held by several screws, unlike the MS-01's tool-less latch, and Notebookcheck found maintenance harder because heatsinks are in the way.
+- **Memory pads:** VirtualizationHowTo had to remove the factory thermal pads on the memory to fit 96 GB.
+- **USB4** works only with an 8000-series APU.
+- **Weight and power brick:** Notebookcheck weighed it at 1.7 kg, with a large 240 W power supply.
+- **Memory for Proxmox:** see [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/) to plan memory for your VMs and ZFS.

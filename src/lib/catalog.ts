@@ -53,6 +53,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Best mini PC for Home Assistant', href: '/mini-pc/mini-pc-for-home-assistant/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Small, efficient picks for Home Assistant.', live: true },
   { title: 'Mini PC for emulation', href: '/mini-pc/mini-pc-for-emulation/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Mini PCs that run emulators smoothly.', live: true },
   { title: 'Minisforum MS-01 for a homelab', href: '/mini-pc/minisforum-ms-01/', hub: 'mini-pc', intent: 'learn', tag: 'Mini PC', blurb: 'Specs, measured power and who the 10GbE mini PC suits.', live: true },
+  { title: 'Minisforum MS-A1 for a homelab', href: '/mini-pc/minisforum-ms-a1/', hub: 'mini-pc', intent: 'learn', tag: 'Mini PC', blurb: 'AM5 socket, 96 GB, four M.2 slots and measured idle power.', live: true },
   // Local AI
   { title: 'Ollama vs LM Studio', href: '/local-ai/ollama-vs-lm-studio/', hub: 'local-ai', intent: 'compare', tag: 'Local AI', blurb: 'Which local AI app should you use?', live: true },
   { title: 'Install a local LLM on Windows', href: '/local-ai/install-local-llm-windows/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Run a language model on your own PC.', live: true },
