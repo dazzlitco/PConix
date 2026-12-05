@@ -48,6 +48,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'TrueNAS hardware guide', href: '/mini-pc/truenas-hardware/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'Hardware choices for a TrueNAS box.', live: true },
   { title: 'Best mini PC for a home server', href: '/mini-pc/best-mini-pc-home-server/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Our picks for a quiet, low-power server.', live: true },
   { title: 'N150 mini PC guide', href: '/mini-pc/n150-mini-pc/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'The best N150 mini PCs and what they suit.', live: true },
+  { title: 'Cheap thin clients for a homelab', href: '/mini-pc/thin-client-homelab/', hub: 'mini-pc', intent: 'buy', tag: 'Homelab', blurb: 'Five used thin clients compared by CPU, memory, drive slots, network and idle power.', live: true },
   { title: 'Mini PC for Plex', href: '/mini-pc/mini-pc-for-plex/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Mini PCs that transcode well for Plex.', live: true },
   { title: 'Mini PC for a Jellyfin server', href: '/mini-pc/mini-pc-for-jellyfin/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Mini PCs that suit a Jellyfin server.', live: true },
   { title: 'Best mini PC for Home Assistant', href: '/mini-pc/mini-pc-for-home-assistant/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Small, efficient picks for Home Assistant.', live: true },

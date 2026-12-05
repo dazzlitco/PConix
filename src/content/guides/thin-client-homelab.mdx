@@ -1,0 +1,182 @@
+---
+title: "Cheap Thin Clients for a Homelab: 5 Used Models Compared"
+description: "Used thin clients for a homelab: HP t630, t640, t740, Dell Wyse 5070 and OptiPlex 3000 Thin Client compared by CPU, RAM, drive slots, network and idle power."
+h1: "Cheap thin clients for a homelab"
+lede: "Used business thin clients make tiny, quiet, low-power home servers. For Home Assistant, Pi-hole or a few containers, the Dell Wyse 5070 and HP t640 are the safe picks. For a router with a proper network card, the HP t740 has a real PCIe slot. The HP t630 idles at about three times the Wyse 5070's listed power."
+keyword: cheap thin clients for homelabs
+hub: mini-pc
+type: buying-guide
+published: 2026-12-04
+updated: 2026-12-04
+related: ["/mini-pc/best-mini-pc-home-server/", "/mini-pc/mini-pc-for-home-assistant/", "/mini-pc/homelab-ideas/", "/mini-pc/proxmox-hardware-requirements/", "/mini-pc/n150-mini-pc/", "/tools/power-cost-calculator/"]
+faq:
+  - q: "Is a thin client good for a homelab?"
+    a: "Yes, for light, always-on jobs. A used thin client is a small x86 PC that runs Debian, Proxmox, Home Assistant or Docker like any other. Its limits are a few cores, small storage and usually one network port, so it suits one or two services, not a large lab."
+  - q: "Which thin client is best for Home Assistant or Pi-hole?"
+    a: "The Dell Wyse 5070 or HP t640. Both have four threads or more, room for a normal M.2 SSD and low idle power: Dell's datasheet lists 4 W idle for the Wyse 5070, and HP claims about 8.5 to 9.6 W for the t640."
+  - q: "Which thin client can be a router or firewall?"
+    a: "The HP t740, because it has a half-height PCIe slot for a multi-port network card. The Wyse 5070, t640 and OptiPlex 3000 Thin Client can add a second port only through limited option ports or modules."
+  - q: "What is the difference between a thin client and a zero client?"
+    a: "A thin client is a small PC with its own operating system. A zero client has no general operating system: it is an appliance built to connect to remote desktops over one protocol. Zero clients cannot be reused as home servers the way thin clients can."
+  - q: "Can I install Linux on a thin client?"
+    a: "Yes. These are standard x86-64 PCs. Replace or add an SSD, enter the BIOS, set it to boot from USB and install Debian, Ubuntu Server, Proxmox VE or another distribution as you would on any PC."
+  - q: "Do used thin clients come with storage and a power supply?"
+    a: "Not always. Many are sold without the power adapter, and the built-in flash storage is often small (16 to 64 GB). Check the listing for the adapter and plan to add an M.2 SSD."
+  - q: "Have you tested these thin clients?"
+    a: "No. This guide compares the makers' datasheets and cited measurements from ServeTheHome and ParkyTowers. Where a figure is the maker's claim rather than a measurement, the table says so."
+sources:
+  - title: "HP: t640 Thin Client datasheet (via AMD)"
+    url: "https://www.amd.com/content/dam/amd/en/documents/where-to-buy/partner-tech-docs/data-sheets/hp-t640-thin-client.pdf"
+  - title: "HP: t740 Thin Client datasheet (via AMD)"
+    url: "https://www.amd.com/content/dam/amd/en/documents/where-to-buy/partner-tech-docs/data-sheets/hp-t740-thin-client.pdf"
+  - title: "Dell: Wyse 5070 executive summary and data sheet"
+    url: "https://www.delltechnologies.com/asset/el-gr/products/thin-clients/technical-support/Wyse_5070_executive_summary_and_data_sheet.pdf"
+  - title: "Dell: OptiPlex 3000 Thin Client spec sheet"
+    url: "https://www.delltechnologies.com/asset/en-us/products/desktops-and-all-in-ones/technical-support/optiplex-3000-thin-client-spec-sheet.pdf"
+  - title: "ServeTheHome: HP t740 thin client review (power and PCIe)"
+    url: "https://www.servethehome.com/hp-t740-thin-client-review-tinyminimicro-with-pcie-slot-amd-ryzen/3/"
+  - title: "ServeTheHome: HP t740 thin client review"
+    url: "https://www.servethehome.com/hp-t740-thin-client-review/"
+  - title: "ParkyTowers: HP t630"
+    url: "https://www.parkytowers.me.uk/thin/hp/t630/"
+  - title: "ParkyTowers: HP t640"
+    url: "https://www.parkytowers.me.uk/thin/hp/t640/"
+  - title: "ParkyTowers: Dell Wyse 5070"
+    url: "https://www.parkytowers.me.uk/thin/wyse/5070/"
+  - title: "TechTarget: Zero client vs thin client computing"
+    url: "https://www.techtarget.com/enterprise-software/tip/Zero-client-vs-thin-client-computing-Why-zero-clients-are-better"
+  - title: "Hackaday: When Pi supply falls short, thin clients stand tall (2022)"
+    url: "https://hackaday.com/2022/11/25/when-pi-supply-falls-short-thin-clients-stand-tall-for-home-automation-and-low-power-computing/"
+---
+
+## How we picked
+
+> We have not tested these thin clients. Every spec comes from the maker's datasheet, and every power figure from a cited measurement or a maker's claim, labeled as such. We picked five models that are widely sold as office surplus, run standard x86-64 operating systems and take a normal SSD.
+
+## Why a thin client for a homelab
+
+Thin clients are small office PCs built to connect to remote desktops. Companies buy them in bulk and replace them in batches, so used units are common and cheap. Inside, they are ordinary x86 computers: a low-power processor, laptop-style memory slots and an M.2 slot. That makes them good small home servers:
+
+- **Low power.** The most efficient models here idle at 4 to 10 W, so they cost little to leave on all year.
+- **x86, not ARM.** They run the same Debian, Proxmox and Docker images as a desktop PC. In 2022, when Raspberry Pis were scarce, Hackaday wrote up the case for thin clients as a Pi alternative for home automation.
+- **Small and sturdy.** They are built to sit under desks for years.
+
+The trade-offs are few cores, small built-in storage and, on most models, one network port.
+
+## Five used thin clients compared
+
+### Processor, memory and storage
+
+| Model | Processor | Memory (maker max) | Drive slot |
+| --- | --- | --- | --- |
+| **Dell Wyse 5070** | Celeron J4105 or Pentium Silver J5005, 4 cores | 2 × DDR4 SODIMM, 16 GB listed (owners report 32 GB) | M.2 SATA, 2260/2280 |
+| **HP t640** | Ryzen Embedded R1505G, 2 cores / 4 threads | 2 × DDR4-2400 SODIMM, 32 GB | M.2 SATA or NVMe, 2230/2242/2280 |
+| **HP t740** | Ryzen Embedded V1756B, 4 cores / 8 threads | 2 × DDR4-3200 SODIMM, 32 GB | Flash up to 512 GB (M.2) |
+| **Dell OptiPlex 3000 Thin Client** | Celeron N5105 or Pentium Silver N6005, 4 cores, 10 W | DDR4-2933, 16 GB | 64 GB eMMC + M.2 2230 NVMe |
+| **HP t630** | AMD GX-420GI, 4 cores | 2 × DDR4 SODIMM, 32 GB (datasheet) | 2 × M.2 SATA (2280 + 2242) |
+
+### Network, expansion and power
+
+| Model | Network | Expansion | Idle power | Adapter |
+| --- | --- | --- | --- | --- |
+| **Dell Wyse 5070** | 1 GbE; option port for a 2nd RJ45 or SFP | Extended model: 1 half-height PCIe slot | 4 W (Dell datasheet, via ParkyTowers) | 65 W |
+| **HP t640** | 1 GbE; optional M.2 fiber NIC | E-key M.2 (Wi-Fi) | 8.45–9.62 W (HP claim, via ParkyTowers) | 45 W |
+| **HP t740** | 1 GbE | **1 half-height PCIe x16 slot (x8 lanes)** | 19–20 W (measured, ServeTheHome) | 90 W |
+| **Dell OptiPlex 3000 Thin Client** | 1 RJ45; optional SFP | – | Not listed in Dell's spec sheet | 65 W |
+| **HP t630** | 1 GbE | – | about 12 W (measured, ParkyTowers) | 65 W |
+
+Idle power is for the whole box at the wall with no load. Your figure will vary with memory, drives and add-in cards.
+
+## The picks
+
+### Dell Wyse 5070: lowest power, best all-rounder
+
+A 4-core Celeron J4105 or Pentium Silver J5005 with two memory slots and an M.2 SATA slot that takes 2260 or 2280 drives. Dell's datasheet lists 4 W idle, the lowest here. Dell sells it with up to 16 GB, but ParkyTowers confirmed 16 GB works and reports owners running 32 GB. A rear option port can add a second RJ45 or an SFP port, and the wider Extended model has a half-height PCIe slot.
+
+**Good for:** Home Assistant, Pi-hole or AdGuard Home, a few Docker containers, a small Proxmox node.
+**Watch for:** Units sold without the option port module or adapter; the slim model has no PCIe slot.
+
+### HP t640: most flexible storage
+
+AMD's Ryzen Embedded R1505G has only two cores, but four threads. HP lists up to 32 GB across two DDR4-2400 slots. Its main M.2 slot takes 2230, 2242 or 2280 drives, and ParkyTowers notes both SATA and NVMe work. HP claims 8.45 to 9.62 W idle.
+
+**Good for:** The same jobs as the Wyse 5070 when you want NVMe storage or 32 GB of memory without relying on unofficial reports.
+**Watch for:** The 45 W adapter is HP-specific; check it is included.
+
+### HP t740: the one with a PCIe slot
+
+The t740 is the most powerful thin client here: a 4-core, 8-thread Ryzen Embedded V1756B, DDR4-3200 memory up to 32 GB, and a half-height PCIe x16 slot wired for x8. That slot fits a multi-port or 10 GbE network card, which makes it a real candidate for a pfSense or OPNsense router or a small storage box. The cost is power: ServeTheHome measured 19 to 20 W idle and 65 to 90 W under heavy load, and advised low-power cards of 10 W or less for cooling.
+
+**Good for:** A router or firewall with a multi-port NIC, a Proxmox host running several virtual machines.
+**Watch for:** Higher idle power; it needs its 90 W adapter.
+
+### Dell OptiPlex 3000 Thin Client: NVMe and four cores
+
+It uses Intel's Celeron N5105 or Pentium Silver N6005 (4 cores, 10 W). Dell lists 8 or 16 GB of DDR4-2933, 64 GB of eMMC and an M.2 2230 NVMe slot, plus an optional SFP fiber port that replaces the Wi-Fi card. Dell's spec sheet does not list idle power.
+
+**Good for:** Light services when you can find one at a fair price, with NVMe storage.
+**Watch for:** 16 GB maximum; only the short 2230 SSD size fits.
+
+### HP t630: often cheapest, but higher power
+
+An AMD GX-420GI quad core, two M.2 SATA slots (one 2280, one 2242), and up to 32 GB according to the datasheet. ParkyTowers measured about 12 W idle and 28 W running, which is two to three times the Wyse 5070's listed idle.
+
+**Good for:** A very cheap first box to learn on.
+**Watch for:** Higher idle power; the t640 or Wyse 5070 is the better buy if prices are close.
+
+## Which one for which job
+
+| Job | Pick | Why |
+| --- | --- | --- |
+| Home Assistant | Wyse 5070 or t640 | 4 threads, low idle power, normal SSD |
+| Pi-hole / AdGuard Home / DNS | Wyse 5070 | Lowest idle power; the job needs almost no CPU |
+| Docker host with a few containers | t640 | Up to 32 GB and NVMe |
+| Router or firewall (pfSense, OPNsense) | t740 | PCIe slot for a multi-port network card |
+| Proxmox node in a small cluster | t640 or t740 | More memory; t740 for more VMs |
+| Learning Linux on a budget | t630 or Wyse 5070 | Widely available as surplus |
+
+Running Proxmox? Check our [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/) first.
+
+## What a year of idle power costs
+
+At idle, energy per year in kilowatt-hours is the watts × 8,760 hours ÷ 1,000:
+
+| Idle power | Energy per year |
+| --- | --- |
+| 4 W (Wyse 5070, Dell figure) | 35 kWh |
+| 9 W (about the t640, HP figure) | 79 kWh |
+| 12 W (t630, measured) | 105 kWh |
+| 20 W (t740, measured) | 175 kWh |
+
+Multiply by your electricity price per kWh, or use our [electricity cost calculator](/tools/power-cost-calculator/) with your own rate. Real use adds to these figures whenever the box is busy.
+
+## Buying checklist
+
+1. **Power adapter included?** Many listings leave it out. HP and Dell adapters use specific plugs, so get the right one.
+2. **Storage:** built-in flash is often 16 to 64 GB. Plan to add an M.2 SSD of the right type (SATA or NVMe) and length for the model.
+3. **Memory:** check how many slots are filled and with what size, so you know what to add.
+4. **BIOS password:** ex-office units sometimes come locked. Ask the seller, or check the listing for a BIOS reset.
+5. **Exact model and processor:** the Wyse 5070 comes with two different chips and two chassis sizes; the OptiPlex 3000 Thin Client with two chips.
+6. **Network needs:** if you need two ports, check for the option port module or plan for the t740.
+
+## Setting one up as a home server
+
+1. **Update the BIOS** from HP or Dell's support site while the original OS still works, if it is available.
+2. **Reset the BIOS to defaults**, then turn on booting from USB, and set the PC to power on after a power cut if you want it always on.
+3. **Fit the SSD and memory.**
+4. **Install your OS from a USB stick:** Debian or Ubuntu Server for Docker, Proxmox VE for virtual machines and containers, or Home Assistant OS for a dedicated smart-home box.
+5. **Give it a fixed address** on your router and run it headless over SSH or the web interface.
+
+New to self-hosting? Our [homelab ideas](/mini-pc/homelab-ideas/) list what to run first.
+
+## Thin client vs zero client
+
+A **thin client** is a small PC with a full operating system, such as HP ThinPro, Dell ThinOS or Windows IoT, so you can replace that system with Linux. A **zero client** has no general operating system at all: TechTarget describes it as a lightweight appliance optimized for one remote desktop protocol. Zero clients cannot become home servers. When buying, make sure the listing is a thin client with an x86 processor and memory slots.
+
+## Thin client, used mini PC or new N150 mini PC?
+
+- **Thin client:** cheapest and lowest power, but few cores, small storage and usually one network port.
+- **Used business mini PC** (Dell OptiPlex Micro, HP EliteDesk Mini, Lenovo ThinkCentre Tiny): laptop- or desktop-class processors with more cores and memory. Check each model's idle power before buying.
+- **New Intel N150 mini PC:** a warranty and a current chip, and some, such as the Beelink EQ14, have two 2.5GbE ports. See our [N150 mini PC guide](/mini-pc/n150-mini-pc/) and [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/).
+
+If you want one box to learn on for very little money, a thin client is hard to beat. If you plan several virtual machines or fast networking, look at the other two.

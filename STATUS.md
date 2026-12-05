@@ -1,6 +1,6 @@
 # PConix Status
 
-**Last updated:** 2026-12-04 (session R-039)
+**Last updated:** 2026-12-04 (session R-043)
 **Phase:** 3 · Scale. **All 55 pages live.** Phases 1–3 content done except Roblox to Valorant live with a cm/360 matching tool (D-027); an exact converter follows the measurement test. Aimlabs how-to page live (D-026). Bottleneck calculator live as a checker (D-025). **Launched 2026-12-01:** indexing on, demo pages removed. **pconix.com is live on Cloudflare (R-036)** and indexable. **Full-site audit done (R-035):** SEO audit 0 errors, mobile Lighthouse 99–100 with CLS 0, 0 device issues at 5 widths.
 **History:** see [RECORD_REGISTER.md](RECORD_REGISTER.md)
 
@@ -69,6 +69,7 @@ This file shows where the project stands right now. It is rewritten at the end o
 - [ ] Ongoing: refresh top pages; more sensitivity pairs; outreach (Anjam)
 - [x] Keyword research for the next batch (R-038): plan in `docs/PLAN_BATCH_4.md`
 - [x] Competitor research (R-039): 10 competitors; Batch 4 remapped to KD ≤ 20 (D-031)
+- [ ] #56–#59 drafted on branches `draft/56-…` to `draft/59-…` (R-040–R-043). Publishing on hold until Anjam says so
 - [ ] Next: draft Batch 4 Priority A one page at a time for Anjam's review: mouse DPI test, headphone test, ghosting test, thin clients for homelab, mouse button test, llama.cpp vs Ollama, HexOS, Proxmox Backup Server, Minisforum MS-A1, mouse scroll test
 - [ ] Apply the 11 quick wins on existing pages (FPS calculator first) — see `docs/PLAN_BATCH_4.md`
 - [ ] Decide how scheduled publishing works (publish date in front matter + daily Cloudflare rebuild)

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-043 | 2026-12-04 | Draft page #59: Cheap thin clients for a homelab | Competitor review; 5-model buying guide on branch draft/59-thin-client-homelab; awaiting Anjam's review |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-043 · 2026-12-04 · Draft: page #59 Cheap thin clients for a homelab
+
+**Asked:** draft page #59 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing is on hold until Anjam says so.
+
+**Competitor review** (SERPs for "cheap thin clients for homelabs", "hp t740 vs t640", "optiplex 3000 thin client", "zero client vs thin client")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| computingforgeeks.com best used thin client | ~3,500–4,000 | 5 product photos | Five models, measured idle with sources, dated prices | No FAQ; table inconsistencies; heavy Amazon CTAs; one owner-estimate verdict |
+| dev.to / selfhosting.sh refurbished thin clients | ~2,000 | none | Four models, price bands (Feb 2026), 4-question FAQ | Prices and watts contradict each other; no sources; no photos |
+| minilabhq HP t620/t630/t640 | ~2,300 | 1 hero | HP QuickSpecs idle figures, BIOS tips | HP only; dated sources; split domain |
+| virtualizationhowto top 5 mini PCs (2024) | – | – | Ranks for the head term | Two years old |
+
+Gap PConix fills: five models with every spec from the maker's datasheet. Idle power is labeled as either measured (ServeTheHome, ParkyTowers) or maker's claim. The guide adds a job-to-model table, yearly kWh worked out from watts, a buying checklist (adapter, storage, BIOS password), setup steps, thin vs zero client (TechTarget), and thin client vs used mini PC vs N150. No invented prices or power figures: OptiPlex 3000 TC idle is shown as "not listed".
+
+**Built** (branch `draft/59-thin-client-homelab`, not merged)
+- `src/content/guides/thin-client-homelab.mdx`: buying guide, about 1,620 words of body text, two spec tables, a job table, a kWh table and a 7-question FAQ (about 1,960 in all); 11 cited sources.
+- Catalog entry (Homelab tag); added to the related lists of best-mini-pc-home-server, mini-pc-for-home-assistant, homelab-ideas, proxmox-hardware-requirements and n150-mini-pc.
+- The spec table was split in two so idle power stays visible on desktop. No overflow at 375 or 1,280 px.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review and photos.
+- Optional: current used price ranges from eBay sold listings, dated, if Anjam wants prices on the page.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
