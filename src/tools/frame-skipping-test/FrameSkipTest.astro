@@ -1,0 +1,129 @@
+---
+/**
+ * Frame skipping test: (1) times every animation frame in the browser and counts dropped frames,
+ * (2) lights one square per frame so a long-exposure camera photo shows physical skipping as gaps.
+ */
+---
+<div class="tool-shell fst">
+  <div class="tool-inputs">
+    <div class="stage" data-stage>
+      <div class="cells" data-cells aria-label="Camera pattern: one square lights up per screen refresh" role="img"></div>
+      <span class="status" data-out="status">Measuring…</span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" data-full>Full screen</button>
+      <button type="button" class="btn btn-secondary" data-reset>Reset count</button>
+    </div>
+    <p class="small muted">Keep this tab in front and the mouse still. For the camera check, wait for <strong>Ready</strong>, then photograph the squares at a 1/10 second shutter speed.</p>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Dropped frames in the browser</span>
+    <span class="result" data-out="dropped">…</span>
+    <span class="label" data-out="verdict">Counting…</span>
+    <div class="divider"></div>
+    <ul class="checks">
+      <li><span class="name">Refresh rate</span><span class="val" data-out="hz">—</span></li>
+      <li><span class="name">Frame time</span><span class="val" data-out="ms">—</span></li>
+      <li><span class="name">Frames timed</span><span class="val" data-out="frames">0</span></li>
+      <li><span class="name">Drop rate</span><span class="val" data-out="rate">—</span></li>
+      <li><span class="name">Longest frame</span><span class="val" data-out="longest">—</span></li>
+    </ul>
+    <span class="tip">This counts frames the browser missed. A monitor that skips refreshes on its own (often when overclocked) can only be caught with the camera check.</span>
+  </div>
+</div>
+
+<script>
+  import { frameStats, cellCount, litCell, PAUSE_MS } from './logic';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.fst')) {
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const grid = root.querySelector<HTMLElement>('[data-cells]')!;
+    const status = root.querySelector<HTMLElement>('[data-out="status"]')!;
+    let cells: HTMLElement[] = [];
+    let intervals: number[] = [];
+    let last = 0;
+    let frame = 0;
+    let lit = -1;
+    let sized = false;
+    let lastPaint = 0;
+
+    const build = (n: number) => {
+      grid.replaceChildren();
+      grid.style.setProperty('--n', String(Math.min(n, 16)));
+      cells = Array.from({ length: n }, (_, i) => {
+        const c = document.createElement('span');
+        c.className = 'cell';
+        c.textContent = String(i + 1);
+        grid.append(c);
+        return c;
+      });
+      lit = -1;
+    };
+
+    const reset = () => {
+      intervals = []; last = 0; sized = false;
+      build(12);
+      status.textContent = 'Measuring…'; status.removeAttribute('data-ready');
+      out('dropped', '…'); out('verdict', 'Counting…');
+    };
+
+    const paint = () => {
+      const s = frameStats(intervals);
+      if (s.hz === null) return;
+      out('hz', `${Math.round(s.hz)} Hz`);
+      out('ms', `${s.periodMs!.toFixed(2)} ms`);
+      out('frames', s.frames.toLocaleString());
+      out('dropped', s.dropped.toLocaleString());
+      out('rate', `${(s.dropRate * 100).toFixed(2)}%`);
+      out('longest', `${s.longestMs!.toFixed(1)} ms`);
+      out('verdict', s.dropped === 0 ? 'No dropped frames so far' : `${s.dropped === 1 ? 'Frame' : 'Frames'} dropped: see the fixes below`);
+      if (!sized && s.frames >= 120) {
+        sized = true;
+        build(cellCount(s.hz));
+        status.textContent = 'Ready: take the photo';
+        status.setAttribute('data-ready', '');
+      }
+    };
+
+    const step = (t: number) => {
+      if (last) {
+        const d = t - last;
+        if (d < PAUSE_MS) intervals.push(d);
+        if (intervals.length > 20000) intervals = intervals.slice(-10000);
+      }
+      last = t;
+      frame++;
+      const next = litCell(frame, cells.length);
+      if (lit >= 0) cells[lit]?.classList.remove('on');
+      cells[next]?.classList.add('on');
+      lit = next;
+      if (t - lastPaint > 250) { lastPaint = t; paint(); }
+      requestAnimationFrame(step);
+    };
+
+    document.addEventListener('visibilitychange', () => { last = 0; });
+    root.querySelector('[data-reset]')!.addEventListener('click', reset);
+    root.querySelector('[data-full]')!.addEventListener('click', () => {
+      root.querySelector<HTMLElement>('[data-stage]')!.requestFullscreen?.().catch(() => {});
+    });
+    reset();
+    requestAnimationFrame(step);
+  }
+</script>
+
+<style>
+  .stage { background: var(--color-footer); border-radius: var(--radius-md); padding: 16px; display: grid; gap: 12px; }
+  .stage:fullscreen { align-content: center; padding: 4vw; }
+  .cells { display: grid; grid-template-columns: repeat(var(--n, 12), minmax(0, 1fr)); gap: 4px; }
+  .cells :global(.cell) { aspect-ratio: 1; display: grid; place-items: center; background: var(--color-dark); color: var(--color-text-on-dark-faint); font: 600 11px/1 var(--font-mono); border-radius: 2px; min-width: 0; overflow: hidden; }
+  .cells :global(.cell.on) { background: var(--color-surface); color: var(--color-dark); }
+  .status { font: 600 14px/1.4 var(--font-mono); color: var(--color-text-on-dark-muted); }
+  .status[data-ready] { color: var(--color-primary-on-dark); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .checks li { display: flex; justify-content: space-between; gap: 12px; color: var(--color-text-on-dark-muted); }
+  .checks .val { color: var(--color-text-on-dark); font-weight: 600; white-space: nowrap; }
+  .tip { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--color-text-on-dark-muted); }
+  @media (max-width: 560px) { .cells { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+</style>

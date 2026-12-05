@@ -1,0 +1,88 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import FrameSkipTest from '@/tools/frame-skipping-test/FrameSkipTest.astro';
+import { liveLinks } from '@/lib/catalog';
+import { frameTimeMs, cellCount, SHUTTER_S } from '@/tools/frame-skipping-test/logic';
+const rates = [60, 75, 120, 144, 165, 240, 360];
+---
+<ToolLayout
+  title="Frame Skipping Test: Check Your Monitor for Skipped Frames"
+  description="Free frame skipping test: count dropped frames in your browser and use the camera pattern to check whether an overclocked monitor really shows every refresh."
+  h1="Frame skipping test"
+  intro="Check whether your screen shows every frame. The counter times each frame in your browser, and the squares give you a camera check for skipping inside the monitor, which matters most after overclocking a monitor's refresh rate."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Frame skipping test' }]}
+  relatedTools={liveLinks(['/tools/refresh-rate-test/', '/tools/dead-pixel-test/', '/tools/fps-calculator/'])}
+  faq={[
+    { q: 'What is frame skipping?', a: 'It is when a monitor accepts a refresh rate but does not show every frame it is sent. It happens most often after overclocking: the screen reports the new rate and looks fine on the desktop, but it quietly drops frames, so motion is no smoother than before, or worse.' },
+    { q: 'Can a screenshot or screen recording show frame skipping?', a: 'No. Screenshots and recordings capture what the computer sends, not what the panel shows. You need a photo of the screen taken with a camera at a slow shutter speed, about 1/10 of a second.' },
+    { q: 'What shutter speed should I use?', a: 'About 1/10 of a second, as TestUFO and Corsair suggest. Many phone camera apps have a manual or pro mode for this. If the photo is too bright, lower the ISO or the monitor brightness.' },
+    { q: 'The browser counter shows dropped frames. Is my monitor broken?', a: 'Probably not. The counter sees frames the browser missed, which usually come from other apps, browser tabs, power saving or a busy graphics card. Close other apps and tabs, plug in a laptop, then run it again. Only the camera check shows skipping inside the monitor.' },
+    { q: 'Can frame skipping happen at the normal refresh rate?', a: 'It is less common, but a faulty cable, an adapter or a driver setting can cause it. If the camera check shows gaps at the stock rate, try another cable and port, and update the graphics driver.' },
+    { q: 'Will overclocking damage my monitor?', a: 'Corsair warns that running a monitor outside its specifications can shorten its life or cause it to fail, and can void the warranty. Raise the rate in small steps and go back to the last setting that passes this test.' },
+    { q: 'Does this test record anything?', a: 'No. Everything runs in your browser and nothing is sent or stored.' },
+  ]}
+>
+  <FrameSkipTest slot="tool" />
+
+  <h2 style="margin-top:0">How to use the frame skipping test</h2>
+  <p>The tool does two checks at once.</p>
+  <ol>
+    <li><strong>Browser check:</strong> leave the page open in front for 20 to 30 seconds with the mouse still. The panel counts frames your browser missed.</li>
+    <li><strong>Camera check:</strong> wait until the pattern says <strong>Ready</strong>. One square lights up per screen refresh, and the number of squares is set from your refresh rate. Press <strong>Full screen</strong> if you like.</li>
+    <li>Set your camera or phone to a <strong>1/10 second</strong> shutter speed (manual or pro mode) and take a photo of the squares. A screenshot will not work.</li>
+    <li>Look at the photo. A <strong>solid run of lit squares with no gaps</strong> means every refresh was shown. <strong>Gaps</strong> in the run mean frames were skipped.</li>
+    <li>If the photo is too bright to see the squares, lower the camera's ISO or the monitor's brightness. If only one or two squares are lit, the shutter was too fast: take it again.</li>
+  </ol>
+
+  <h2>Reading the results</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:520px">
+      <caption class="sr-only">Frame skipping test results and what they mean</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Photo: an unbroken run of lit squares</td><td>The monitor shows every frame. If you overclocked, the overclock works.</td></tr>
+        <tr><td>Photo: gaps between lit squares, repeating</td><td>The monitor is skipping frames. Lower the refresh rate.</td></tr>
+        <tr><td>Panel: 0 dropped frames</td><td>The browser kept up with every refresh.</td></tr>
+        <tr><td>Panel: a few dropped frames, photo has no gaps</td><td>The browser or PC missed frames, not the monitor. Close other apps and tabs.</td></tr>
+        <tr><td>Panel: refresh rate lower than you set</td><td>Windows or the browser is not running at that rate. Check with the <a href="/tools/refresh-rate-test/">refresh rate test</a>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What frame skipping is</h2>
+  <p>When you overclock a monitor, it may accept the higher refresh rate without showing every frame. TFTCentral calls frame dropping one of the main problems with overclocked refresh rates: the screen looks fine in Windows, but some frames are thrown away, so the higher rate gains you nothing. Corsair adds that two units of the same monitor can overclock differently, so another owner's result does not guarantee yours.</p>
+  <p>That is why the camera check matters. Windows, your graphics driver and this page all see the refresh rate the computer <em>sends</em>. Only a photo of the panel shows what it <em>displays</em>.</p>
+
+  <h2>Browser dropped frames vs monitor frame skipping</h2>
+  <p>Browsers run page animations once per screen refresh, so MDN says the animation rate will generally match the display's refresh rate. The panel times each frame and, when a gap lasts about two or more frame times, counts the refreshes that passed with no new frame. Gaps over 250 ms count as a pause, not drops, because browsers pause animations in background tabs.</p>
+  <p>A dropped frame in the browser can come from other apps, tabs, extensions, power saving or the graphics card. A skipped frame in the monitor shows up as gaps in the photo even when the browser counter reads zero. Use both together.</p>
+
+  <h2>Frame time at common refresh rates</h2>
+  <p>Each refresh lasts 1,000 ms divided by the refresh rate. The camera pattern uses enough squares for a 1/10 second photo with room to spare.</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:420px">
+      <caption class="sr-only">Frame time and camera pattern size at common refresh rates</caption>
+      <thead><tr><th scope="col">Refresh rate</th><th scope="col">Frame time</th><th scope="col">Squares lit in a 1/10 s photo</th></tr></thead>
+      <tbody>
+        {rates.map((hz) => (
+          <tr><td>{hz} Hz</td><td class="num">{frameTimeMs(hz).toFixed(2)} ms</td><td class="num">{Math.round(hz * SHUTTER_S)} of {cellCount(hz)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Frame skipping? Try these fixes</h2>
+  <ol>
+    <li><strong>Lower the overclock.</strong> Go back down in small steps (Corsair suggests about 5 Hz at a time) until the photo has no gaps.</li>
+    <li><strong>Change it where you set it.</strong> NVIDIA: NVIDIA Control Panel → Display → Change Resolution, then your custom resolution. AMD: AMD Software: Adrenalin Edition → Gaming tab, then your custom resolution. Or the Custom Resolution Utility (CRU) if you used that; it needs a restart after changes.</li>
+    <li><strong>Check the cable and port.</strong> Try a different cable or port, and avoid adapters while testing.</li>
+    <li><strong>Close other apps and tabs</strong> if only the browser counter shows drops, and plug in a laptop so power saving does not slow the browser.</li>
+    <li><strong>Update your graphics driver,</strong> then test again.</li>
+    <li><strong>Test in a game too.</strong> Corsair suggests checking a new overclock in a game you play as well.</li>
+  </ol>
+
+  <h2>Before you overclock a monitor</h2>
+  <p>Corsair warns that running a monitor outside its specifications can wear it faster or cause it to fail, and can void the warranty. Some monitors show a blank screen or an error for custom settings; if that happens, wait for the previous setting to come back. Only keep an overclock that passes this test.</p>
+
+  <p class="small muted">Sources: <a href="https://www.testufo.com/frameskip" rel="nofollow">Blur Busters TestUFO, frame skipping check</a>; <a href="https://tftcentral.co.uk/articles/overclocked_refresh" rel="nofollow">TFTCentral, overclocked refresh rates</a>; <a href="https://corsair.com/explorer/gamer/monitors/how-to-overclock-a-monitor" rel="nofollow">Corsair, how to overclock a monitor</a>; <a href="https://developer.mozilla.org/docs/Web/API/Window/requestAnimationFrame" rel="nofollow">MDN, requestAnimationFrame</a>. Checked December 5, 2026.</p>
+</ToolLayout>

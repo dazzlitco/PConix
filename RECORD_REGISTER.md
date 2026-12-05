@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-059 | 2026-12-05 | Draft: page #75 Frame skipping test | Browser dropped-frame counter plus a camera check pattern sized to the refresh rate; branch `draft/75-frame-skipping-test`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,35 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-059 · 2026-12-05 · Draft: page #75 Frame skipping test
+
+**Asked:** after #74, build page #75 without waiting, with a competitor review, review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "frame skipping", "frameskip test")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| testufo.com/frameskip | ~350 | Example photos (linked) | The original camera test; strong brand | Short help; no browser drop count; no fixes |
+| codeitbro.com frame skipping test | ~1,300–1,500 | Badges only, no test screenshots | Browser drop counter; 11 FAQs | Browser timing only, cannot see monitor skipping; unsourced "under 3%" rule |
+| keyboardtester.click (dev.to post) | ~1,000 | Cover image | Two-step browser + camera method | Promotional post; few sources |
+| digitaltrends.com overclock guide (2022) | ~1,200–1,400 | 5 photos | Overclock steps with TestUFO | Old; not a tool |
+| corsair.com overclock guide | ~950 | – | NVIDIA, AMD and CRU steps; risks | Not a tool; no date shown |
+
+Gap PConix fills: both checks in one tool (browser drop counter from frame timing, and a camera pattern sized to the measured refresh rate so a 1/10 s photo shows a run of squares without wrapping), a results table, a frame time table computed from the logic, fixes with menu paths from Corsair, overclocking risks, and TFTCentral's explanation of why skipping happens. 7-question FAQ.
+
+**Built** (branch `draft/75-frame-skipping-test`, not merged)
+- `src/tools/frame-skipping-test/logic.ts`: dropped-frame counting (gaps over 1.5 frame times; pauses over 250 ms ignored), pattern size and lit-square functions; reuses `median` and `estimateRefreshRate` from the screen tests. `tests/frame-skipping-test.test.ts` (5 tests).
+- `src/tools/frame-skipping-test/FrameSkipTest.astro` and `src/pages/tools/frame-skipping-test.astro`: about 1,250 words on the page. Colors from tokens only.
+- Catalog entry (Monitor tag); related link and an inline link from the refresh rate test.
+- Checks: build 0 errors; 77 tests; 0 broken links; SEO audit 0 errors; 0 dropped frames and "Ready" at 60 Hz in Chromium; no overflow at 1280 or 375 px; no console errors.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam to try the camera check on a high-refresh monitor with a phone in pro mode, and send a photo if we want our own example images (a pass photo and, if possible, a skipping one).
+- On merge, link #75 with #74 HDR test and the other screen tests (#58, #67, #71). Publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
