@@ -9,7 +9,7 @@ import { liveLinks } from '@/lib/catalog';
   h1="Double click test"
   intro="Click at a normal pace. If the test counts two clicks when you pressed once, your mouse switch may be faulty. Every gap shorter than the limit you set is flagged."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Double click test' }]}
-  relatedTools={liveLinks(['/tools/edpi-calculator/', '/tools/sens-converter/'])}
+  relatedTools={liveLinks(['/tools/mouse-scroll-test/', '/tools/edpi-calculator/', '/tools/sens-converter/'])}
   faq={[
     { q: 'Why does my mouse double click on its own?', a: 'The most common cause is a worn mouse switch. Inside the button, metal contacts wear over time, and a worn switch can make and break contact more than once in a single press. The computer reads that as two clicks.' },
     { q: 'Why does the test flag gaps under 80 ms?', a: 'It is a starting point, not a standard. Very few people can deliberately click twice that fast, so gaps that short usually come from the switch, not your finger. Change the limit if your results look off.' },
@@ -42,4 +42,5 @@ import { liveLinks } from '@/lib/catalog';
     <li><strong>Try another computer or USB port</strong> to rule out a software or driver issue.</li>
     <li><strong>Replace the switch</strong> if you are comfortable with soldering, or replace the mouse.</li>
   </ol>
+  <p>Scroll wheel acting up too? Check it with the <a href="/tools/mouse-scroll-test/">mouse scroll wheel test</a>.</p>
 </ToolLayout>

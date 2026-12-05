@@ -1,0 +1,155 @@
+---
+/**
+ * Mouse scroll wheel test: scroll inside the box. Each wheel step is counted by
+ * direction, drawn on a strip, and checked against the rest of its scroll so a
+ * step that jumps the wrong way is flagged.
+ */
+---
+<div class="tool-shell mst">
+  <div class="tool-inputs">
+    <div class="pad" data-pad tabindex="0" role="application" aria-label="Scroll test area: scroll the mouse wheel here" aria-describedby="mst-help">
+      <svg class="wheel" viewBox="0 0 80 160" aria-hidden="true">
+        <defs><clipPath id="mst-clip"><rect x="10" y="10" width="60" height="140" rx="30" /></clipPath></defs>
+        <rect class="tyre" x="10" y="10" width="60" height="140" rx="30" />
+        <g clip-path="url(#mst-clip)"><g class="ribs" data-ribs>
+          {Array.from({ length: 24 }, (_, i) => <rect x="14" y={i * 12 - 12} width="52" height="5" rx="2" />)}
+        </g></g>
+        <path class="arrow" data-arrow="up" d="M40 0 L50 8 L30 8 Z" />
+        <path class="arrow" data-arrow="down" d="M40 160 L50 152 L30 152 Z" />
+      </svg>
+      <div class="strip" data-strip aria-hidden="true"><span class="small muted" data-empty>Each step you scroll appears here</span></div>
+      <span class="small muted" id="mst-help">Hover here and scroll slowly down, one notch at a time, then up. The page will not scroll while the pointer is in this box. Tilt the wheel or hold Shift to test sideways scrolling.</span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-secondary" data-reset>Reset</button>
+      <span class="small muted" data-last aria-live="polite"></span>
+    </div>
+    <div class="legend small muted" aria-hidden="true"><span><i class="k down"></i>Down</span><span><i class="k up"></i>Up</span><span><i class="k bad"></i>Jumped the wrong way</span></div>
+  </div>
+
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Wrong-way steps</span>
+    <span class="result" data-out="reversed">0</span>
+    <span class="label verdict" data-out="verdict">Scroll the wheel inside the box</span>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="stack" style="gap:4px"><span class="label">Scroll up</span><span class="stat" data-out="up">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Scroll down</span><span class="stat" data-out="down">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Left (tilt / Shift)</span><span class="stat" data-out="left">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Right (tilt / Shift)</span><span class="stat" data-out="right">0</span></div>
+    </div>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="stack" style="gap:4px"><span class="label">Last scroll</span><span class="stat sm" data-out="lastg">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Peak steps per second</span><span class="stat sm" data-out="peak">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Usual step size</span><span class="stat sm" data-out="size">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Unit reported</span><span class="stat sm" data-out="unit">—</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { commonStep, peakRate, reversedFlags, sign, summarize, unitFor, verdict, type WheelStep } from './logic';
+
+  const STRIP_MAX = 60;
+
+  for (const root of document.querySelectorAll<HTMLElement>('.mst')) {
+    const pad = root.querySelector<HTMLElement>('[data-pad]')!;
+    const ribs = root.querySelector<SVGGElement>('[data-ribs]')!;
+    const strip = root.querySelector<HTMLElement>('[data-strip]')!;
+    const lastEl = root.querySelector<HTMLElement>('[data-last]')!;
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const emptyNote = strip.querySelector('[data-empty]')!;
+    const arrow = (d: string) => root.querySelector<SVGElement>(`[data-arrow="${d}"]`)!;
+
+    let steps: WheelStep[] = [];
+    let unit = '';
+    let offset = 0;
+
+    const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+
+    const render = () => {
+      const s = summarize(steps);
+      const v = verdict(s);
+      out('reversed', String(s.reversed));
+      out('verdict', v.text);
+      root.querySelector('[data-out="verdict"]')!.setAttribute('data-level', v.level);
+      root.querySelector('[data-out="reversed"]')!.classList.toggle('bad', s.reversed > 0);
+      out('up', String(s.up)); out('down', String(s.down)); out('left', String(s.left)); out('right', String(s.right));
+      const g = s.gestures[s.gestures.length - 1];
+      out('lastg', g ? `${g.steps} ${g.dir < 0 ? 'up' : 'down'}${g.reversed ? `, ${g.reversed} back` : ''}` : '—');
+      out('peak', String(peakRate(steps.map((x) => x.t))));
+      const size = commonStep(steps.map((x) => x.dy));
+      out('size', size === null ? (steps.length > 2 ? 'varies' : '—') : `${fmt(size)} ${unit}`);
+      out('unit', unit || '—');
+
+      const vertical = steps.filter((x) => sign(x.dy) !== 0);
+      const flags = reversedFlags(steps);
+      const from = Math.max(0, vertical.length - STRIP_MAX);
+      if (!vertical.length) { strip.replaceChildren(emptyNote); return; }
+      strip.replaceChildren(...vertical.slice(from).map((x, i) => {
+        const b = document.createElement('i');
+        b.className = flags[from + i] ? 'bad' : sign(x.dy) < 0 ? 'up' : 'down';
+        return b;
+      }));
+    };
+
+    pad.addEventListener('wheel', (e) => {
+      if (e.ctrlKey) return; // leave pinch and Ctrl+wheel zoom alone
+      e.preventDefault();
+      let dx = e.deltaX;
+      let dy = e.deltaY;
+      // Some browsers report Shift+wheel as vertical; count it as sideways.
+      if (e.shiftKey && dx === 0) { dx = dy; dy = 0; }
+      if (dx === 0 && dy === 0) return;
+      unit = unitFor(e.deltaMode);
+      steps.push({ t: e.timeStamp, dy, dx });
+      if (steps.length > 5000) steps = steps.slice(-5000);
+      const vs = sign(dy);
+      if (vs) {
+        offset = (offset + vs * 6) % 12;
+        ribs.setAttribute('transform', `translate(0 ${-offset})`);
+        const a = arrow(vs < 0 ? 'up' : 'down');
+        a.classList.add('active'); setTimeout(() => a.classList.remove('active'), 120);
+      }
+      lastEl.textContent = `Last step: ${dy ? `${dy < 0 ? 'up' : 'down'} ${fmt(Math.abs(dy))}` : `${dx < 0 ? 'left' : 'right'} ${fmt(Math.abs(dx))}`} ${unit}`;
+      render();
+    }, { passive: false });
+
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      steps = []; unit = ''; offset = 0; lastEl.textContent = '';
+      ribs.removeAttribute('transform');
+      render();
+    });
+    render();
+  }
+</script>
+
+<style>
+  .pad { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 20px; border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg); user-select: none; cursor: ns-resize; outline: none; overscroll-behavior: contain; }
+  .pad:focus-visible { border-color: var(--color-primary); }
+  .pad .small { text-align: center; max-width: 440px; }
+  .wheel { width: 64px; height: auto; }
+  .tyre { fill: var(--color-surface-sunken); stroke: var(--color-border-strong); stroke-width: 3; }
+  .ribs rect { fill: var(--color-border-strong); }
+  .arrow { fill: var(--color-border-strong); transition: fill 0.08s; }
+  .arrow.active { fill: var(--color-primary); }
+  .strip { display: flex; gap: 3px; align-items: center; min-height: 28px; width: 100%; max-width: 440px; overflow: hidden; justify-content: flex-end; }
+  .strip :global(i), .legend .k { display: block; width: 5px; height: 22px; border-radius: 2px; flex: none; }
+  .strip :global(i.down), .legend .k.down { background: var(--color-text-muted); }
+  .strip :global(i.up), .legend .k.up { background: var(--color-border-strong); }
+  .strip :global(i.bad), .legend .k.bad { background: var(--color-bad); height: 28px; }
+  .strip:has([data-empty]) { justify-content: center; }
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend .k { height: 14px; }
+  .legend .k.bad { height: 14px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stat { font-size: 22px; font-weight: 600; }
+  .stat.sm { font-size: 17px; }
+  .result.bad { color: var(--color-primary-on-dark); }
+  .verdict { color: var(--color-text-on-dark-muted); }
+  @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+</style>

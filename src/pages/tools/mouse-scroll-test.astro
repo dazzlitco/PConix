@@ -1,0 +1,77 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import MouseScrollTest from '@/tools/mouse-scroll-test/MouseScrollTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Mouse Scroll Wheel Test: Find Skips and Wrong-Way Jumps"
+  description="Test your mouse scroll wheel online. Count steps up, down and sideways, and catch steps that jump the wrong way, a common sign of a worn wheel. Free."
+  h1="Mouse scroll wheel test"
+  intro="Scroll your mouse wheel inside the box below. The test counts every step up, down and sideways, and flags any step that jumps the wrong way while you scroll in one direction, a common sign of a faulty wheel."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Mouse scroll wheel test' }]}
+  relatedTools={liveLinks(['/tools/mouse-button-test/', '/tools/double-click-test/', '/tools/edpi-calculator/'])}
+  faq={[
+    { q: 'How do I test my mouse scroll wheel?', a: 'Move the pointer into the test box and scroll down slowly, one notch at a time, for 20 or more notches. Pause, then scroll up the same way. If Wrong-way steps stays at 0 and the counts go up in both directions, the wheel works.' },
+    { q: 'Why does my scroll wheel jump up when I scroll down?', a: 'The wheel sensor sent a step in the wrong direction. Dust or wear in the wheel encoder is a common cause, but mouse software settings, a low wireless battery or a weak receiver signal can cause similar behaviour. The test shows whether the wrong-way steps reach your computer; the fixes on this page help narrow down why.' },
+    { q: 'What is a wrong-way step?', a: 'A step that goes against the rest of a scroll. The test groups steps that come less than 300 ms apart into one scroll and takes the direction most of them went. Any step the other way is counted. Pause for a moment before you change direction on purpose, or that change may be counted too.' },
+    { q: 'Why does one notch show several steps or an odd step size?', a: 'Browsers report wheel movement in pixels, lines or pages, and the size depends on your operating system settings, your browser and your mouse. Smooth or free-spinning wheels and high-resolution wheels send many small steps instead of one per notch. That is normal; only wrong-way steps and missing steps point to a fault.' },
+    { q: 'Can I test horizontal scrolling or wheel tilt?', a: 'Yes. Tilt the wheel left and right, or hold Shift while scrolling. Those steps are counted under Left and Right. Mice without a tilt wheel will only show Shift scrolling there.' },
+    { q: 'Up and down are swapped. Is my mouse broken?', a: 'Probably not. Windows has a Scrolling direction setting, macOS has natural scrolling, and mouse software can reverse the wheel. Check those first. The test reports the direction your browser receives.' },
+    { q: 'Does this test record anything?', a: 'No. It reads wheel events on this page only. Nothing is sent or stored.' },
+  ]}
+>
+  <MouseScrollTest slot="tool" />
+
+  <h2 style="margin-top:0">How to test your scroll wheel</h2>
+  <ol>
+    <li><strong>Move the pointer into the test box.</strong> The page will not scroll while you are inside it.</li>
+    <li><strong>Scroll down slowly, one notch at a time,</strong> for 20 or more notches. Each step adds a dark bar to the strip.</li>
+    <li><strong>Pause for a second, then scroll up</strong> the same way. Up steps add light bars.</li>
+    <li><strong>Watch Wrong-way steps.</strong> Any step that jumps against the direction you are scrolling shows as a red bar and is counted.</li>
+    <li><strong>Scroll fast</strong> in each direction too. Some worn wheels only skip at speed.</li>
+    <li><strong>Tilt the wheel or hold Shift</strong> and scroll to test sideways scrolling.</li>
+  </ol>
+
+  <h2>Reading the results</h2>
+  <ul>
+    <li><strong>Wrong-way steps at 0 after 40 or more steps both ways:</strong> the wheel is reporting cleanly.</li>
+    <li><strong>Red bars while scrolling steadily:</strong> the wheel is jumping back. This often points to dust or wear in the wheel. Check the settings in the fixes below first.</li>
+    <li><strong>Fewer steps than notches you felt:</strong> the wheel may be skipping. Count 20 slow notches and compare with <strong>Last scroll</strong>. A smooth or high-resolution wheel can report more steps than notches, so this check works best on a notched wheel.</li>
+    <li><strong>Nothing counted in one direction:</strong> check your mouse software for a remapped wheel, then try another USB port or computer.</li>
+    <li><strong>Usual step size says "varies":</strong> normal for smooth, free-spinning and high-resolution wheels, and for trackpads.</li>
+  </ul>
+
+  <h2>What the numbers mean</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:480px">
+      <caption class="sr-only">Readings shown by the scroll wheel test</caption>
+      <thead><tr><th scope="col">Reading</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Wrong-way steps</td><td>Steps that went against the rest of their scroll. The main sign of a faulty wheel.</td></tr>
+        <tr><td>Scroll up / down</td><td>Wheel steps received in each direction.</td></tr>
+        <tr><td>Left / Right</td><td>Sideways steps from wheel tilt or Shift + scroll.</td></tr>
+        <tr><td>Last scroll</td><td>Steps in your most recent scroll and how many went back.</td></tr>
+        <tr><td>Peak steps per second</td><td>The most steps received in any one second. It depends mostly on how fast you spin the wheel.</td></tr>
+        <tr><td>Usual step size</td><td>The size that repeats most often, in the unit your browser reports.</td></tr>
+        <tr><td>Unit reported</td><td>Pixels, lines or pages: the unit your browser uses for wheel movement.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Scroll wheel jumping or skipping? Try these fixes</h2>
+  <ol>
+    <li><strong>Check Windows scroll settings.</strong> Open Settings → Bluetooth &amp; devices → Mouse. Under Scrolling, check <strong>Roll the mouse wheel to scroll</strong> (multiple lines or one screen at a time), <strong>Lines to scroll at a time</strong> and <strong>Scrolling direction</strong>.</li>
+    <li><strong>Check your mouse software.</strong> Gaming mouse software can change wheel speed, direction or smooth scrolling per profile. Reset the profile to default and test again.</li>
+    <li><strong>For wireless mice,</strong> charge or replace the battery and move the receiver closer, for example with a USB extension cable on the desk.</li>
+    <li><strong>Clean the wheel.</strong> With the mouse unplugged or switched off, blow compressed air into the gaps around the wheel while turning it, then test again.</li>
+    <li><strong>Try another USB port, browser or computer.</strong> If wrong-way steps appear everywhere, the fault is in the mouse.</li>
+    <li><strong>Check the warranty</strong> if the wheel still jumps. The red bars on this test are an easy way to show the fault.</li>
+  </ol>
+
+  <h2>How this test works</h2>
+  <p>The test listens for the browser's wheel events inside the box and blocks the page from scrolling while you are there. Each event is one step. A negative vertical value counts as up and a positive one as down, the convention browsers follow when scrolling moves the page. Steps less than 300 ms apart are treated as one scroll; the direction most of them went is taken as the direction you meant, and any step the other way is counted as a wrong-way step.</p>
+  <p>Browsers report wheel movement in <strong>pixels, lines or pages</strong>, and MDN warns against assuming pixels. The size of each step depends on your operating system's scroll settings, the browser and the mouse, so the test compares directions rather than distances. Your operating system's scrolling direction setting can also swap up and down. Nothing leaves your browser.</p>
+  <p>Testing the rest of your mouse? Try the <a href="/tools/double-click-test/">double click test</a>.</p>
+
+  <p class="small muted">Sources: <a href="https://developer.mozilla.org/docs/Web/API/WheelEvent/deltaMode" rel="nofollow">MDN, WheelEvent.deltaMode</a> (units); <a href="https://developer.mozilla.org/en-us/docs/web/events/wheel" rel="nofollow">MDN, Element wheel event</a> (wheel events and scrolling); <a href="https://w3c.github.io/uievents/split/wheel-events.html" rel="nofollow">W3C UI Events, wheel events</a> (direction convention); <a href="https://support.microsoft.com/help/4034409" rel="nofollow">Microsoft Support, Change mouse settings</a> (Windows scroll settings). Checked December 4, 2026.</p>
+</ToolLayout>

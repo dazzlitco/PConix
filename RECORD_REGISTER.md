@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-049 | 2026-12-04 | Draft: page #65 Mouse scroll wheel test | Tool with wrong-way step detection; branch `draft/65-mouse-scroll-test`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,37 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-049 · 2026-12-04 · Draft: page #65 Mouse scroll wheel test
+
+**Asked:** draft page #65 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "mouse wheel test", "mouse wheel tester", "mouse scrolling test", "test mouse wheel")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| webcammictest.com/mouse/scroll | ~1,300 | none | Backward-step count, notch size, tilt and Shift; 7-question FAQ | Overstated claims ("no OS will show you", warranty evidence); unsourced causes |
+| akkogear.eu mouse scroll test | ~650 | product photos | RPS speed modes, precision game | Store page; unsourced RPS benchmarks; claims to detect "lag" |
+| frameratetest.com | ~1,000 | OG image only | px/s speed, event rate | Unsourced "normal" ranges that conflict; speed depends on settings |
+| rapidtoolset.com | ~450 | none | Direction and delta per event | Thin; claims it can tell hardware from driver faults |
+
+Gap PConix fills: the key fault signal (wrong-way steps within one scroll) as the headline number with a visual step strip, plus up/down/left/right counts, last scroll, peak steps per second, usual step size and the reported unit, honest limits (units vary with OS/browser/mouse; direction settings can swap up and down), Windows scroll settings from Microsoft, fixes, and a 7-question FAQ. Sources: MDN (deltaMode, wheel event), W3C UI Events, Microsoft Support.
+
+**Built** (branch `draft/65-mouse-scroll-test`, not merged)
+- `src/tools/mouse-scroll-test/logic.ts`: units, gestures (300 ms gap), wrong-way flags, peak rate, common step, summary and verdict; 11 tests in `tests/mouse-scroll-test.test.ts`.
+- `MouseScrollTest.astro`: wheel graphic, step strip (red for wrong-way), counts and readings; page scrolling blocked inside the box; Shift+wheel counted as sideways; Ctrl+wheel zoom left alone.
+- `src/pages/tools/mouse-scroll-test.astro`: about 1,000 visible words with a readings table and a 7-question FAQ.
+- Catalog entry (Mouse tag) after the double click test; linked from the double click test (related + inline) and the eDPI calculator.
+- Related link to the mouse button test (#60) is listed but only shows once #60 is live (liveLinks).
+- Fixes during checks: script-created strip bars needed `:global` styles; the red count on the dark panel failed contrast, now uses the on-dark accent.
+- Checks: build 0 errors; 83 tests; 0 broken links; SEO audit 0 errors; no page overflow at 375 px.
+- Chromium simulation: 15 down, 7 up, 1 right, one injected wrong-way step caught; page did not scroll; no console errors.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; real-mouse test on his PC; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
