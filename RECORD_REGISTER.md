@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-047 | 2026-12-04 | Draft: page #63 Proxmox Backup Server | Hardware and setup guide from PBS 4.2 docs; branch `draft/63-proxmox-backup-server`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-047 · 2026-12-04 · Draft: page #63 Proxmox Backup Server
+
+**Asked:** draft page #63 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "proxmox backup server", "proxmox backup server hardware requirements", "proxmox backup server setup")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| pbs.proxmox.com docs | many pages | few | The authority: requirements, commands | Spread over many pages; no sizing examples or home-lab advice |
+| IONOS Digital Guide (Apr 2026) | ~1,100 | AI hero + promo banners | 8-step setup | No FAQ; promotional; malformed cron line; no version named |
+| Zmanda blog | ~2,100 | none | Ports, sizing tables, 7-question FAQ | Sells Zmanda Pro; storage table maths wrong; unsourced ratios |
+| hakedev Substack (Nov 2025) | ~1,500 | none | Full CLI walkthrough, retention plan | Smart quotes break commands; passwords on the command line |
+
+Gap PConix fills: official 4.2 requirements in one table, a RAM sizing table from the 1 GiB per TiB rule, storage advice, where to run it, mini PC fit (N150), a 6-step setup from install to first backup with the Trixie repository, subscriptions in EUR, common mistakes and a 7-question FAQ.
+
+**Built** (branch `draft/63-proxmox-backup-server`, not merged)
+- `src/content/guides/proxmox-backup-server.mdx`: guide, Mini PC & Homelab hub; about 1426 words, 5 tables, 11 sources. No own benchmark claimed.
+- Catalog entry after TrueNAS hardware; related links from Proxmox hardware requirements, Proxmox vs Unraid, homelab ideas (plus an inline link) and N150 mini PC.
+- Long inline file paths shortened so nothing overflows at 375 px.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

@@ -1,0 +1,203 @@
+---
+title: "Proxmox Backup Server: Hardware Requirements and Setup"
+description: "Proxmox Backup Server explained: what it does, official hardware requirements, RAM and storage sizing, mini PC fit, and setup from install to first backup."
+h1: "Proxmox Backup Server: hardware and setup"
+lede: "Proxmox Backup Server (PBS) is Proxmox's free, open-source backup server for virtual machines, containers and Linux hosts. It stores incremental, deduplicated and optionally encrypted backups. Proxmox recommends a 4-core 64-bit CPU, 4 GiB of RAM plus 1 GiB per TiB of backup storage, a 32 GiB system disk and fast backup storage, on dedicated hardware."
+keyword: proxmox backup server
+hub: mini-pc
+type: guide
+published: 2026-12-04
+updated: 2026-12-04
+related: ["/mini-pc/proxmox-hardware-requirements/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/mini-pc/n150-mini-pc/", "/tools/raid-calculator/", "/mini-pc/homelab-ideas/"]
+faq:
+  - q: "Is Proxmox Backup Server free?"
+    a: "Yes. Proxmox says it is free and open-source software under the GNU AGPL v3. Paid subscriptions, from €560 a year per server, add the enterprise update repository and, on Basic and above, support tickets. Every feature works without one."
+  - q: "What are the minimum requirements for Proxmox Backup Server?"
+    a: "For evaluation only: a 64-bit CPU with 2 or more cores, 2 GB of RAM, more than 8 GB of disk and a network card. For real use, Proxmox recommends at least 4 cores, 4 GiB of RAM plus 1 GiB per TiB of storage, 32 GiB or more for the OS and redundant multi-gigabit networking."
+  - q: "How much RAM does Proxmox Backup Server need?"
+    a: "At least 4 GiB for the OS, filesystem cache and PBS services, plus at least 1 GiB per TiB of backup storage. A 4 TiB datastore therefore needs about 8 GiB."
+  - q: "Can I install Proxmox Backup Server on my Proxmox VE host?"
+    a: "It is possible, but Proxmox does not recommend it. If the backups live on the same machine as the VMs, one hardware failure can take out both. Proxmox recommends dedicated hardware for production."
+  - q: "What port does Proxmox Backup Server use?"
+    a: "Port 8007. The web interface is at https://your-server-ip:8007, and Proxmox VE connects to the same port by default."
+  - q: "Can Proxmox Backup Server back up to S3 or cloud storage?"
+    a: "Yes. Since version 4.2 (April 2026), S3-compatible object stores are officially supported as a datastore backend. They need a local cache; Proxmox suggests 64 to 128 GiB."
+  - q: "Should I encrypt my backups?"
+    a: "Encrypt them if they leave your control, such as off-site or in the cloud. Without the key, backups cannot be restored, so keep copies in a password manager and offline. The Proxmox wiki advises against encryption when it adds no benefit, such as on a trusted local network, and backups made with different keys cannot be deduplicated against each other."
+sources:
+  - title: "Proxmox Backup Server docs: System requirements (docs 4.2)"
+    url: "https://pbs.proxmox.com/docs/system-requirements.html"
+  - title: "Proxmox Backup Server docs: Installation"
+    url: "https://pbs.proxmox.com/docs/installation.html"
+  - title: "Proxmox Backup Server docs: Introduction (features)"
+    url: "https://pbs.proxmox.com/docs/introduction.html"
+  - title: "Proxmox Backup Server docs: Backup storage"
+    url: "https://pbs.proxmox.com/docs/storage.html"
+  - title: "Proxmox Backup Server docs: Proxmox VE integration"
+    url: "https://pbs.proxmox.com/docs/pve-integration.html"
+  - title: "Proxmox VE wiki: Storage, Proxmox Backup Server"
+    url: "https://pve.proxmox.com/wiki/Storage:_Proxmox_Backup_Server"
+  - title: "Proxmox: Proxmox Backup Server requirements"
+    url: "https://proxmox.com/en/products/proxmox-backup-server/requirements"
+  - title: "Proxmox: Proxmox Backup Server subscriptions (checked 4 Dec 2026)"
+    url: "https://proxmox.com/en/products/proxmox-backup-server/pricing"
+  - title: "Proxmox: Proxmox Backup Server 4.2 press release (29 Apr 2026)"
+    url: "https://proxmox.com/en/about/company-details/press-releases/proxmox-backup-server-4-2"
+  - title: "Thomas-Krenn wiki: PBS no-subscription update repository (PBS 4.x)"
+    url: "https://www.thomas-krenn.com/en/wiki/Proxmox_Backup_Server_No_Subscription_Update_Repository"
+  - title: "Intel: Intel Processor N150 specifications"
+    url: "https://www.intel.com/content/www/us/en/products/sku/241636/intel-processor-n150-6m-cache-up-to-3-60-ghz/specifications.html"
+---
+
+## How we wrote this
+
+> We have not run our own PBS benchmarks. Requirements, commands and features come from the official Proxmox Backup Server documentation (version 4.2), the Proxmox VE wiki and Proxmox's website, checked on December 4, 2026.
+
+## What Proxmox Backup Server does
+
+Proxmox VE has its own backup tool, which writes a complete backup file to a disk or network share every time. Proxmox Backup Server is a separate server built for the job. From its documentation:
+
+- **Incremental backups:** after the first backup, only the changes are read and sent.
+- **Deduplication:** identical data is stored once, across all backups and all VMs on a datastore.
+- **Compression:** Zstandard (zstd).
+- **Client-side encryption:** AES-256 in GCM mode, so the server never sees your data unencrypted if you turn it on.
+- **Integrity:** SHA-256 checksums, with scheduled verify jobs to check backups still match.
+- **What it backs up:** virtual machines, containers and physical Linux hosts (with `proxmox-backup-client`).
+- **Copies elsewhere:** sync to a second PBS at another site, tape drives and libraries, removable USB datastores and, since 4.2, S3-compatible object storage.
+
+The current release is **4.2**, out April 29, 2026, based on Debian 13.4 "Trixie" with Linux kernel 7.0 and ZFS 2.4.
+
+## Hardware requirements
+
+From the official system requirements:
+
+| | Minimum (evaluation only) | Recommended |
+| --- | --- | --- |
+| Processor | 64-bit x86-64, 2+ cores | Modern AMD or Intel 64-bit, 4+ cores |
+| Memory | 2 GB | 4 GiB, plus at least 1 GiB per TiB of backup storage |
+| System disk | More than 8 GB | 32 GiB or more, redundant (ZFS mirror or hardware RAID with battery-backed cache) |
+| Backup storage | Any | Fast, high-IOPS storage; enterprise SSDs for best results |
+| Network | One network card | Redundant multi-gigabit NICs |
+
+Proxmox is clear that the minimum is for trying PBS out and "should never be used in production", and it recommends dedicated hardware for a production setup.
+
+### How much RAM you need
+
+Take 4 GiB and add 1 GiB for every TiB of backup storage:
+
+| Backup storage | Recommended RAM |
+| --- | --- |
+| 2 TiB | 6 GiB |
+| 4 TiB | 8 GiB |
+| 8 TiB | 12 GiB |
+| 16 TiB | 20 GiB |
+
+### Choosing backup storage
+
+- **SSDs are best.** PBS stores backups as many small chunks and reads them randomly, so Proxmox recommends fast, high-IOPS storage and enterprise SSDs.
+- **Hard drives work** for bigger, cheaper capacity, but Proxmox strongly recommends a metadata cache with them, such as a mirrored ZFS special device on SSDs.
+- **Redundancy:** PBS can create a ZFS mirror or RAIDZ pool from its own web interface. ZFS does not work with a hardware RAID controller. To see how much space a mirror or RAIDZ layout leaves you, use our [RAID calculator](/tools/raid-calculator/).
+- **Keep backups off the system disk** so you can reinstall PBS without touching them.
+
+## Where to run it
+
+| Option | Proxmox's position | Good for |
+| --- | --- | --- |
+| Dedicated machine | Recommended for production | Any setup where the backups matter |
+| On top of Debian 64-bit | Supported | Custom partition layouts, existing Debian servers |
+| On the Proxmox VE host | Possible, not recommended | Testing only |
+
+The reason to keep PBS on separate hardware is simple: if the server running your VMs fails, its backups should not fail with it.
+
+### Can a mini PC run Proxmox Backup Server?
+
+Yes, for a home lab. An Intel N150 mini PC has **4 cores**, which meets the recommended core count, and takes up to 16 GB of memory. By the 1 GiB per TiB rule, 16 GB covers the 4 GiB base plus up to about 12 TiB of backup storage. The limits are storage and networking, not the processor:
+
+- Many mini PCs hold only one or two internal drives, so a large hard drive datastore usually means a USB enclosure. PBS supports **removable datastores** for USB disks that you plug in, back up to and take away.
+- A 2.5GbE port is faster than Gigabit for the first full backup. Later backups are incremental, so they move far less data.
+
+See our [N150 mini PC guide](/mini-pc/n150-mini-pc/) and [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/) for models and their drive slots.
+
+## How to set up Proxmox Backup Server
+
+### 1. Install PBS
+
+1. Download the ISO from Proxmox's downloads page and write it to a USB stick of at least 2 GB. On Linux, `dd` works; Proxmox says not to use UNetbootin.
+2. Boot the server from the USB stick and choose the graphical installer.
+3. Pick the target disk (the system disk, not your backup disks), set the country and time zone, a root password of at least 8 characters, an email address and the network settings.
+4. After the reboot, open `https://<server-ip>:8007` in a browser and log in as `root` with the **Linux PAM** realm.
+
+Already have Debian 13? Add the Proxmox repository and run `apt install proxmox-backup-server` instead.
+
+### 2. Set the update repository
+
+Without a subscription, switch to the free **pbs-no-subscription** repository so updates work. In PBS 4.x on Debian Trixie, put this in a file named `proxmox.sources` in the `/etc/apt/sources.list.d/` folder:
+
+```
+Types: deb
+URIs: http://download.proxmox.com/debian/pbs
+Suites: trixie
+Components: pbs-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+```
+
+Disable the enterprise repository by adding `Enabled: false` to `pbs-enterprise.sources` in the same folder, then run `apt update`.
+
+### 3. Create a datastore
+
+A datastore is where backups live. In the web interface, go to **Administration → Storage / Disks**, select your backup disk or disks and create a directory or ZFS pool with **Add as Datastore** ticked. From the shell, the same can be done with:
+
+```
+proxmox-backup-manager disk zpool create zpool1 --devices sdX,sdY --raidlevel mirror --add-datastore true
+```
+
+When you create the datastore, set a **garbage collection schedule** (frees space from deleted backups) and **prune options** (how many hourly, daily, weekly, monthly and yearly backups to keep).
+
+### 4. Create a backup user
+
+Rather than letting Proxmox VE log in as root, create a user in the **Proxmox Backup authentication server** realm (for example `pve@pbs`) under **Configuration → Access Control**, and give it permissions on the datastore. A role that can create backups but not delete them limits the damage if a Proxmox VE node is compromised.
+
+### 5. Add PBS to Proxmox VE
+
+1. On the PBS dashboard, copy the server's **fingerprint** (or run `proxmox-backup-manager cert info`). It is needed because PBS uses a self-signed certificate.
+2. In Proxmox VE, go to **Datacenter → Storage → Add → Proxmox Backup Server**.
+3. Enter an ID, the PBS address as **Server**, the **Username** (with realm, such as `pve@pbs`), **Password**, **Datastore** and **Fingerprint**.
+4. Optionally, set an **encryption key** (`autogen` creates one). Save a copy somewhere safe: without it, encrypted backups cannot be restored.
+
+The command-line equivalent on a Proxmox VE node:
+
+```
+pvesm add pbs pbs1 --server 192.168.1.50 --datastore store1 --username pve@pbs --password
+pvesm set pbs1 --fingerprint <fingerprint>
+pvesm status --storage pbs1
+```
+
+Leaving `--password` empty makes `pvesm` ask for it, so it does not end up in your shell history.
+
+### 6. Schedule backups and checks
+
+In Proxmox VE, go to **Datacenter → Backup → Add**, choose the PBS storage, the VMs and containers, and a schedule. Then, on PBS, add a **verify job** so backups are checked regularly. Finally, restore one VM as a test: a backup you have never restored is a backup you have not tested.
+
+## Subscriptions
+
+All PBS features, unlimited storage and unlimited clients are included on every option. Subscriptions are per server, per year, excluding VAT, from the Proxmox pricing page on December 4, 2026:
+
+| Plan | Price per year | Support |
+| --- | --- | --- |
+| No subscription | Free | No support from Proxmox; no-subscription updates |
+| Community | €560 | Enterprise repository; no tickets |
+| Basic | €1,120 | 5 tickets a year, 1 business day response |
+| Standard | €2,240 | 15 tickets a year, 4-hour response |
+| Premium | €4,480 | Unlimited tickets, 2-hour response |
+
+For a home lab, the free no-subscription repository is the usual choice.
+
+## Common mistakes
+
+- **Running PBS on the same host as the VMs** and calling it a backup.
+- **Using the evaluation minimum** (2 GB RAM) for a real datastore.
+- **Losing the encryption key.** Encrypted backups cannot be restored without it.
+- **Never running garbage collection,** so deleted backups never free their space.
+- **Never testing a restore.**
+
+Planning the rest of the lab? See [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/) for the host itself and [homelab ideas](/mini-pc/homelab-ideas/) for what to run on it.
