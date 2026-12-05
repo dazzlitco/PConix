@@ -67,10 +67,10 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | Page | Words | Images | Strength | Weakness |
 | --- | --- | --- | --- | --- |
-| Hostinger | ~3,000 | screenshots | Broad setup coverage | Promotional; no FAQ; no own numbers |
-| ComputingForGeeks | ~4,000 | charts | Strong 3-GPU benchmark incl. concurrency and MTP | Long; no FAQ; no plain answer up top |
-| AgenticWire | ~2,000 | few | Clear verdict | One small model on an M1; date conflict |
-| dev.to (tildalice) | truncated | none | Ranks for the keyword | Mislabels "Llama 3.2 7B" |
+| Hostinger | ~3,000 | not counted | Broad setup coverage | Promotional; no FAQ; no own numbers |
+| ComputingForGeeks | ~4,000 | not counted | Strong 3-GPU benchmark incl. concurrency and MTP | Long; no FAQ; no plain answer up top |
+| AgenticWire | ~2,000 | not counted | Clear verdict | One small model on an M1; date conflict |
+| dev.to (tildalice) | truncated | not counted | Ranks for the keyword | Mislabels "Llama 3.2 7B" |
 
 Gap PConix fills: one page that brings four dated benchmarks together, states each one's hardware, model and versions, separates single-user, prompt processing and many-user speed, explains when Ollama won (speculative decoding) and why speeds differ, with a features table and a 7-question FAQ. No own benchmark is claimed.
 
