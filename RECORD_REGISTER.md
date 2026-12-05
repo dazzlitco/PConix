@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
 | R-036 | 2026-12-02 | Domain live on Cloudflare | pconix.com serves the new site; indexing confirmed on (no noindex) |
@@ -56,6 +57,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
+
+**Asked:** research the top 10 competitors in Semrush (organic keywords, rankings, pages) and find low-difficulty keywords for PConix. Then remap Batch 4. Anjam set the limit at KD 20.
+
+**Done**
+- Semrush's own competitor list for pconix.com comes from the old WordPress site's leftover rankings (Amazon, eBay, YouTube), so it was not used.
+- Picked the real competitors from who ranks in the top 10 for PConix target keywords:
+  - PC tools: testufo.com, webcammictest.com, mouse-sensitivity.com, pc-builds.com
+  - Local AI: hardware-corner.net, apxml.com, computingforgeeks.com
+  - Mini PC and homelab: virtualizationhowto.com, starryhope.com, smarthomescene.com
+  - minipclab.com was checked first and dropped: it ranks for only 11 keywords.
+- Semrush Organic Rankings: read the top 100 keywords by traffic for each competitor and kept those at KD 20 or below. The keyword clusters were then checked in Keyword Magic.
+- `docs/PLAN_BATCH_4.md` rewritten:
+  - 25 pages (56–80) in three tiers. Every lead and cluster keyword is KD 20 or below.
+  - About 71,700 US searches a month across the clusters; totals checked by script.
+  - 11 quick wins on existing pages, worth about 39,800 searches. The largest: fps calculator 12,100 searches at KD 20, refresh rate test and hz test, "sense converter" 4,400 at KD 16, edpi calculator 2,900 at KD 18.
+  - 5 extra sensitivity pairs (2 ready with current data), a backlog, and the dropped pages with their KD.
+- Biggest changes from R-038:
+  - New pages: mouse DPI test (cluster 9,300), headphone test (8,260), monitor ghosting test (7,600), cheap thin clients for homelabs (6,930), HexOS (3,600 at KD 7), Minisforum MS-A1 (2,490).
+  - Dropped for KD above 20: proxmox helper scripts (30), mouse polling rate test (34), DGX Spark price and specs (30–32), N100 mini PC (28), local llm (44).
+
+**Open**
+- Draft the Priority A pages one at a time for Anjam to review. Order: mouse DPI test, headphone test, ghosting test, thin clients, mouse button test, llama.cpp vs Ollama, HexOS, Proxmox Backup Server, MS-A1, scroll test.
+- Apply the quick wins, starting with the FPS calculator and the refresh rate test.
+- Publishing schedule: decide how scheduled publishing should work. Options: a publish date in front matter plus a daily Cloudflare rebuild.
+
+---
 
 ### R-038 · 2026-12-04 · Keyword research for Batch 4
 
@@ -972,6 +1001,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-031 | 2026-12-04 | Batch 4 keywords capped at KD 20 (lead and cluster); Batch 4 remapped from 10-competitor research; supersedes D-030's list | R-039 |
 | D-030 | 2026-12-04 | Batch 4 = 25 pages (56–80) from Semrush data; build Priority A first; no tool that cannot measure honestly (mouse latency left out) | R-038 |
 | D-029 | 2026-12-04 | Disavow all 2,030 spam referring domains (domain-level); keep appleworld.today; re-check monthly | R-037 |
 | D-028 | 2026-12-02 | Titles stay within 60 characters; " \| PConix" is added only when it fits | R-035 |
