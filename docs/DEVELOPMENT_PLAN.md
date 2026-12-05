@@ -127,6 +127,10 @@ These 40 pages target about 160,000 combined US monthly searches, and 27 of them
 
 Each page also targets its close variants. For example, the bottleneck calculator page also ranks for "pc bottleneck calculator" (3,600, KD 30) and "cpu bottleneck calculator" (1,300, KD 34). The keyword for #27 includes a year in most searches, so refresh its title every January.
 
+## Batch 4 (pages 56–80)
+
+The next 25 pages, chosen from Semrush data checked on 2026-12-04, are in [PLAN_BATCH_4.md](PLAN_BATCH_4.md).
+
 ## Hubs, data and core pages (41–55)
 
 The full launch site is 55 pages: the 40 above, 4 hubs, 4 data pages, the home page and 6 trust pages. Hubs are the pillar pages; the data pages earn links and power the tools, not search traffic.

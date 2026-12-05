@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
 | R-036 | 2026-12-02 | Domain live on Cloudflare | pconix.com serves the new site; indexing confirmed on (no noindex) |
 | R-035 | 2026-12-02 | Full-site SEO, speed and device audit | og image added, titles ≤ 60 chars (D-028), internal links, tap targets, font CLS fix; new `check:seo` script |
@@ -55,6 +56,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-038 · 2026-12-04 · Keyword research for Batch 4
+
+**Asked:** run the pending keyword research for the next article batch, now that Semrush works in the built-in browser.
+
+**Done**
+- Semrush Keyword Magic Tool, US database. Seeds: local llm, ollama, dgx spark, mini pc, homelab, proxmox, monitor test, mouse test, gpu tier list. The top 100 rows of each seed were read.
+- The bulk Keyword Overview box would not accept a pasted list, so the research used one Keyword Magic search per seed.
+- The link to Anjam's computer dropped twice. The data was re-read once it was back.
+- `docs/PLAN_BATCH_4.md`: 25 pages (56–80) in three priority tiers, with URL, lead keyword, cluster keywords, searches and KD for each.
+  - The clusters add up to about 106,000 US searches a month.
+  - 20 of the 25 lead keywords are KD 30 or below.
+  - The plan also lists 6 quick wins on existing pages and the keywords left out, with reasons.
+- Biggest openings found:
+  - proxmox helper scripts: 12,100 searches, KD 30
+  - mouse polling rate test: 5,400, KD 34
+  - the mouse click and button test cluster: about 11,000, KD 5–37
+  - is llama.cpp faster than ollama: 3,600, KD 20
+  - dgx spark price: 3,600, KD 30
+  - proxmox backup server: 2,900, KD 20
+  - n100 mini pc: 2,900, KD 28
+- `docs/DEVELOPMENT_PLAN.md` now links the batch.
+
+**Open**
+- Build Priority A (pages 56–65) first: 4 mouse tools, the Proxmox scripts and PBS guides, llama.cpp vs Ollama, the DGX Spark guide, the N100 guide and Best Ollama models.
+- Apply the 6 quick wins to existing pages.
+
+---
 
 ### R-037 · 2026-12-04 · Backlink audit and disavow file
 
@@ -943,6 +972,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-030 | 2026-12-04 | Batch 4 = 25 pages (56–80) from Semrush data; build Priority A first; no tool that cannot measure honestly (mouse latency left out) | R-038 |
 | D-029 | 2026-12-04 | Disavow all 2,030 spam referring domains (domain-level); keep appleworld.today; re-check monthly | R-037 |
 | D-028 | 2026-12-02 | Titles stay within 60 characters; " \| PConix" is added only when it fits | R-035 |
 | D-027 | 2026-12-02 | Roblox page live with a cm/360 matching tool; exact converter only after a controlled measurement | R-033 |
