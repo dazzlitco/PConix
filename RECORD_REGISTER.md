@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-054 | 2026-12-05 | Draft: page #70 pfSense vs OPNsense | Comparison covering the announced one-edition pfSense 26.10; branch `draft/70-pfsense-vs-opnsense`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-054 · 2026-12-05 · Draft: page #70 pfSense vs OPNsense
+
+**Asked:** draft page #70 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "pfsense vs opnsense")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| wundertech.net (updated Aug 2026) | ~2,900 | ~10 screenshots | Real UI screenshots, feature table, FAQ, author runs pfSense | Still describes CE vs paid Plus; no 26.10 change |
+| tech-insider.org (updated Nov 2026) | ~2,700 | chart + hero | Release-cadence data, costs over 3–5 years, decision table | No mention of the 26.10 merge; byline date confusing; third-party sources |
+| dev.to, stationx, others | varies | few | Quick comparisons | Older pricing and editions |
+
+Gap PConix fills: the first comparison here built around Netgate's 29 Oct 2026 announcement that pfSense 26.10 becomes one free edition (former Plus features free on amd64; paid online upgrades and support), stated as announced and not yet released (redmine: open on 5 Dec), plus current versions, release rhythm, features, costs (OPNsense BE €149/yr), official hardware minimums and who should choose which.
+
+**Built** (branch `draft/70-pfsense-vs-opnsense`, not merged)
+- `src/content/guides/pfsense-vs-opnsense.mdx`: comparison, Mini PC & Homelab hub; about 1,680 words, 5 tables, 13 sources, 7-question FAQ.
+- Netgate's announcement read in the built-in browser (netgate.com blog not fetchable otherwise).
+- Unsourced claims removed during checks (who makes OPNsense appliances, tutorial popularity, snapshot and 2FA rows).
+- Catalog entry; related links from N150 mini PC (plus an inline link), homelab ideas, best mini PC for a home server, Proxmox vs Unraid.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Update when pfSense 26.10 ships (version, date, any subscription price). Anjam's review; screenshots; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

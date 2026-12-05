@@ -1,0 +1,161 @@
+---
+title: "pfSense vs OPNsense: Which Free Firewall to Run in 2026"
+description: "pfSense vs OPNsense compared: the new free pfSense 26.10, update speed, features, costs, hardware and which to run on a home or small-business firewall."
+h1: "pfSense vs OPNsense: which firewall should you run?"
+lede: "Both are free, FreeBSD-based firewalls that run on a small PC. Choose OPNsense for frequent updates, a built-in API and a simple BSD license. Choose pfSense for its long history and package ecosystem, especially now that Netgate has announced that pfSense 26.10 makes every former Plus feature free on your own hardware."
+keyword: pfsense vs opnsense
+hub: mini-pc
+type: comparison
+published: 2026-12-05
+updated: 2026-12-05
+related: ["/mini-pc/n150-mini-pc/", "/mini-pc/best-mini-pc-home-server/", "/mini-pc/homelab-ideas/", "/mini-pc/proxmox-hardware-requirements/", "/tools/power-cost-calculator/"]
+faq:
+  - q: "Is pfSense still free?"
+    a: "Yes. pfSense CE 2.9 is free today, and Netgate has announced that from release 26.10 there will be one edition with the full feature set free on any amd64 hardware, including free security fixes. What stays paid is online upgrades to new major versions, fleet management and support; without a subscription you upgrade by reinstalling, and the installer saves and restores your configuration."
+  - q: "Has pfSense 26.10 been released?"
+    a: "Not when we checked on December 5, 2026. Netgate announced it on October 29, 2026 for release before the end of November, and its issue tracker still listed 26.10 as open. The current releases were pfSense Plus 26.07.2 and pfSense CE 2.9.2."
+  - q: "Is OPNsense better than pfSense?"
+    a: "Neither is better for everyone. OPNsense ships two major releases a year plus frequent updates, has its API built in and uses the BSD 2-Clause license. pfSense has the longer history and, from 26.10, gives free users ZFS boot environments, Snort 3, VPN acceleration and the new GUI and API. Pick by the features and update style you want."
+  - q: "Is OPNsense a fork of pfSense?"
+    a: "Yes. OPNsense says it started as a fork of pfSense and m0n0wall in 2014, with its first official release in January 2015. The two have developed separately since."
+  - q: "Can I run pfSense or OPNsense on a mini PC?"
+    a: "Yes, if it has a 64-bit x86 (amd64) processor and at least two network ports. OPNsense recommends 8 GB of RAM and a 120 GB SSD, and Intel network cards. Fanless mini PCs with Intel N100 or N150 processors and several 2.5GbE ports are one option."
+  - q: "How much does OPNsense Business Edition cost?"
+    a: "€149 a year for one installation on the OPNsense shop when we checked. It adds a commercial update track that lags behind the community edition, the GeoIP database and some professional plugins. The community edition is free."
+  - q: "Can pfSense or OPNsense replace my Wi-Fi router?"
+    a: "They replace the routing and firewall part. For Wi-Fi, use a separate access point, or keep your current router in access-point mode."
+sources:
+  - title: "Netgate: pfSense at 20 (one edition from 26.10), 29 Oct 2026"
+    url: "https://www.netgate.com/blog/pfsense-at-20"
+  - title: "Netgate forum: staff announcement thread for 26.10"
+    url: "https://forum.netgate.com/post/1250940"
+  - title: "pfSense redmine: Plus versions (26.10 status)"
+    url: "https://redmine.pfsense.org/projects/pfsense-plus/versions.html"
+  - title: "Netgate docs: pfSense releases (Plus 26.07.2, CE 2.9.2)"
+    url: "https://docs.netgate.com/pfsense/en/latest/releases/index.html"
+  - title: "Netgate: pfSense CE 2.9.0 released (20 Aug 2026)"
+    url: "https://www.netgate.com/blog/netgate-releases-pfsense-community-edition-version-2.9.0"
+  - title: "Netgate docs: pfSense minimum hardware requirements"
+    url: "https://docs.netgate.com/pfsense/en/latest/hardware/minimum-requirements.html"
+  - title: "Cybernews: pfSense merges paid and community editions"
+    url: "https://cybernews.com/security/pfsense-merges-ce-plus-editions-and-announce-changes/"
+  - title: "OPNsense docs: 26.7 release notes (26.7.10, 24 Nov 2026)"
+    url: "https://docs.opnsense.org/releases/CE_26.7.html"
+  - title: "OPNsense: About OPNsense (fork history, release cycle)"
+    url: "https://opnsense.org/about/about-opnsense"
+  - title: "OPNsense docs: Legal (BSD 2-Clause license)"
+    url: "https://docs.opnsense.org/legal.html"
+  - title: "OPNsense docs: Hardware sizing and setup"
+    url: "https://docs.opnsense.org/manual/hardware.html"
+  - title: "OPNsense docs: Business Edition 26.10"
+    url: "https://docs.opnsense.org/releases/BE_26.10.html"
+  - title: "OPNsense shop: Business Edition (checked 5 Dec 2026)"
+    url: "https://shop.opnsense.com/product/opnsense-business-edition/"
+---
+
+## How we compared them
+
+> We have not run our own firewall benchmarks. Facts on this page come from Netgate's and OPNsense's own announcements, release notes and documentation, checked on December 5, 2026. pfSense is changing fast: its 26.10 release was announced but not yet out on that date.
+
+## The short answer
+
+| If you want | Choose |
+| --- | --- |
+| Frequent updates on a fixed schedule | **OPNsense** |
+| A built-in REST API today | **OPNsense** (pfSense adds its full API in 26.10) |
+| A simple permissive license | **OPNsense** (BSD 2-Clause) |
+| The longer-established project (since 2006) | **pfSense** |
+| Former paid features for free on your own PC | **pfSense 26.10**, once released |
+| Lifetime upgrades on a ready-made box | **pfSense on Netgate hardware** |
+| A paid, slower and more conservative update track | **OPNsense Business Edition** |
+
+## pfSense vs OPNsense at a glance
+
+| | pfSense | OPNsense |
+| --- | --- | --- |
+| Made by | Netgate | The OPNsense project |
+| Started | 2006 (version 1.0) | Forked from pfSense and m0n0wall in 2014; first release January 2015 |
+| Current version (Dec 5, 2026) | CE 2.9.2 and Plus 26.07.2; 26.10 announced | 26.7.10 (November 24, 2026) |
+| Base system | FreeBSD | FreeBSD 15.1 (in 26.7) |
+| Free edition | CE today; one free edition from 26.10 | Community Edition |
+| Paid option | Subscription for online upgrades and support | Business Edition, €149 a year |
+| Release rhythm | A few releases a year | 2 major releases a year plus frequent updates |
+| License | Open source; Netgate says it will publish the 26.10 source on GitHub | BSD 2-Clause |
+| Minimum hardware | 64-bit amd64 CPU, 1 GB RAM, 8 GB disk | 64-bit, dual-core 1 GHz, 3 GB RAM |
+
+## The big change: pfSense 26.10 becomes one free edition
+
+On October 29, 2026, for pfSense's 20th anniversary, Netgate announced that **from release 26.10 there is one edition of pfSense**. The separate CE (free) and Plus (paid on your own hardware) editions merge. According to Netgate:
+
+- **The full feature set is free on any amd64 hardware**, with no account or registration. That includes Snort 3 with Intel Hyperscan and ThreatGate with Zero Trust Egress.
+- **The new GUI and the full API** are for everyone. The old PHP-based GUI will be retired, with notice, once the new one covers everything.
+- **Security updates and bug fixes are free and online**, now delivered as packages so a single component can be fixed without a full release.
+- **The air-gapped installer is back**, for networks that never touch the internet.
+- **What you can pay for:** online upgrades to new versions, fleet management and support. Without a subscription you move to a new version by reinstalling; the installer saves and restores your configuration. Netgate appliances keep online upgrades for their lifetime.
+
+For people on pfSense CE today, Netgate lists former Plus features that become free, including:
+
+- OpenVPN data channel offload and Intel IPsec Multi-Buffer for faster VPNs.
+- Intel QuickAssist crypto acceleration on hardware that has it.
+- ZFS boot environments, to roll back a bad upgrade.
+- Unicast CARP for high availability.
+- Layer 2 filtering rules.
+- 802.1X bridging for ISP gateways such as AT&T fiber.
+- Native NetFlow and IPFIX export.
+
+**Upgrading from CE 2.9 to 26.10 is free and in place.** Popular packages such as HAProxy, FRR and ACME keep working. pfBlockerNG keeps working in the old GUI until it is retired, and Netgate positions the built-in ThreatGate as its successor for DNS-based blocking.
+
+Netgate said 26.10 would be released before the end of November. On December 5, 2026, its issue tracker still listed 26.10 as open, and the latest releases were Plus 26.07.2 and CE 2.9.2.
+
+## Updates and releases
+
+**OPNsense** says it follows a fixed cycle of two major releases a year plus weekly security updates. The 26.7 series came out on July 15, 2026, and had reached 26.7.10 by November 24, 2026. Versions are named after the year and month, so you always know how current you are.
+
+**pfSense CE** has had fewer releases. CE 2.9.0 came out on August 20, 2026, followed by 2.9.1 and 2.9.2. Netgate's 26.10 plan is meant to close the gap: security fixes delivered online as packages, without waiting for the next release.
+
+If you want frequent, predictable updates today, OPNsense has the edge. If Netgate delivers on 26.10, the difference in security fixes should narrow.
+
+## Features compared
+
+| Feature | pfSense | OPNsense |
+| --- | --- | --- |
+| Intrusion detection and prevention | Snort 3 built in from 26.10; packages before that | Built in |
+| DNS and ad blocking | pfBlockerNG package; ThreatGate built in from 26.10 | Unbound blocklists built in; plugins such as AdGuard Home |
+| Next-gen filtering | ThreatGate (26.10) | Zenarmor plugin |
+| VPN | IPsec, OpenVPN, WireGuard; DCO and IIMB acceleration free from 26.10 | IPsec, OpenVPN, WireGuard |
+| API | Full built-in API from 26.10 | Built in; firewall rules default to the API-based pages in 26.7 |
+| High availability | CARP, plus unicast CARP free from 26.10 | CARP |
+
+Both can be extended with add-ons. Check that the ones you rely on are available before you switch.
+
+## What they cost
+
+| | pfSense | OPNsense |
+| --- | --- | --- |
+| Software on your own PC | Free (CE today; one free edition from 26.10) | Free (Community Edition) |
+| Paid tier | Subscriptions for online upgrades and support; Cybernews reported the cheapest at $129 a year | Business Edition, €149 a year per installation |
+
+For a home network, both cost nothing beyond the hardware and electricity. A small firewall PC runs all day, so check its running cost with our [electricity cost calculator](/tools/power-cost-calculator/).
+
+## Hardware requirements
+
+| | pfSense (minimum) | OPNsense (minimum) | OPNsense (recommended) |
+| --- | --- | --- | --- |
+| Processor | 64-bit amd64 (x86-64) | 64-bit, 1 GHz dual-core | 64-bit, 1.5 GHz multi-core |
+| Memory | 1 GB | 3 GB | 8 GB |
+| Storage | 8 GB disk | 4 GB (nano image) | 120 GB SSD |
+
+Both need a 64-bit x86 (amd64) processor, so ARM boards such as a Raspberry Pi are out. Netgate appliances include online upgrades for their lifetime. OPNsense's documentation recommends Intel network cards as reliable, fast and light on the CPU, and Netgate wrote the FreeBSD `igc` driver used by Intel's 2.5GbE cards.
+
+You need at least two network ports: one for the internet (WAN) and one for your home network (LAN). One option is a fanless mini PC with an Intel N100 or N150 and several 2.5GbE ports. See our [N150 mini PC guide](/mini-pc/n150-mini-pc/) and [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/). Either firewall can also run as a virtual machine; see [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/).
+
+## Which should you choose?
+
+- **Choose OPNsense** if you want frequent updates on a known schedule, a built-in API today, and a BSD license.
+- **Choose pfSense** if you already know it, rely on packages such as pfBlockerNG, or want the former Plus features for free once 26.10 ships.
+- **Choose a Netgate appliance** if you want a ready-made box with online upgrades included for its life.
+- **For a business that needs a slower, supported track,** compare pfSense subscriptions with OPNsense Business Edition.
+
+Either way, keep a backup of the configuration file before every upgrade.
+
+Planning the rest of your network? See [homelab ideas](/mini-pc/homelab-ideas/).
