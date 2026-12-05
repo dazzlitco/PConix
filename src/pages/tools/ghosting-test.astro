@@ -1,0 +1,85 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import GhostingTest from '@/tools/ghosting-test/GhostingTest.astro';
+import { ARTIFACT_HELP } from '@/tools/ghosting-test/logic';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Monitor Ghosting Test: Trails, Overshoot and Smearing"
+  description="Free monitor ghosting test: watch a moving object on dark, gray and light rows to spot ghosting, overdrive overshoot and VA black smearing, then fix them."
+  h1="Monitor ghosting test"
+  intro="Watch the moving object below. Trails behind it are ghosting, bright or dark outlines are overdrive overshoot, and trails mostly in the dark row are black smearing. Use full screen and your monitor's native refresh rate."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Monitor ghosting test' }]}
+  relatedTools={liveLinks(['/tools/refresh-rate-test/', '/tools/dead-pixel-test/', '/tools/ppi-calculator/'])}
+  faq={[
+    { q: 'How do I test my monitor for ghosting?', a: 'Open this test in full screen at your monitor\'s native refresh rate and watch the moving object in each row at 960 pixels per second. A faint trail following the object is ghosting. Change your monitor\'s overdrive setting one step at a time and compare.' },
+    { q: 'What is monitor ghosting?', a: 'Ghosting is a trail behind moving objects. It happens when the screen\'s pixels change color too slowly, and more slowly in one direction than the other, so part of the previous image is still visible as the object moves on.' },
+    { q: 'What is inverse ghosting or overshoot?', a: 'It is the opposite problem. When overdrive is set too high, pixels overshoot the target color before settling, which shows as a bright or dark halo around moving objects. Lower the overdrive setting until the halo goes away.' },
+    { q: 'What is black smearing?', a: 'Black smearing is ghosting that is worst in dark scenes, typical of VA panels. Transitions between very dark shades are much slower than bright ones on these panels, so dark objects leave long trails. In this test it shows mostly in the dark row.' },
+    { q: 'Is some blur normal?', a: 'Yes. Every LCD and OLED that holds each frame on screen until the next one looks a little soft in motion, because your eyes follow the object while the image stays still for a whole frame. That blur affects both edges evenly. Ghosting is a trail on the trailing edge only.' },
+    { q: 'Does ghosting damage my monitor?', a: 'No. Ghosting is how the panel\'s pixels respond to changes, not a fault that gets worse. It is also different from burn-in or image retention, where a static image stays visible after it is gone.' },
+    { q: 'Can a higher refresh rate reduce ghosting?', a: 'A higher refresh rate shortens each frame and reduces motion blur. Ghosting depends on pixel response time, which is a separate property, but on some VA panels a slightly lower refresh rate gives slow pixels more time to finish each change.' },
+    { q: 'Can I use this to test a TV?', a: 'Yes. Open the page in the TV\'s browser or show it from a computer. Turn off motion smoothing or interpolation while you test, so you judge the panel itself rather than the TV\'s processing.' },
+  ]}
+>
+  <GhostingTest slot="tool" />
+
+  <h2 style="margin-top:0">How to use the ghosting test</h2>
+  <ol>
+    <li><strong>Set your monitor to its native refresh rate</strong> (for example 144 Hz or 240 Hz) in your system's display settings. The test shows the rate it measures; check it matches.</li>
+    <li><strong>Press Full screen</strong> and let the monitor warm up for a while if it was just switched on. Cold panels can respond more slowly.</li>
+    <li><strong>Follow the moving object with your eyes</strong> at 960 pixels per second, the standard speed used by the classic UFO test.</li>
+    <li><strong>Check each row.</strong> The dark row shows black smearing, the gray row shows typical gray-to-gray ghosting, and the light row shows dark trails on bright scenes.</li>
+    <li><strong>Change one monitor setting at a time</strong>, usually overdrive, and compare again.</li>
+  </ol>
+  <p>The object moves a fixed number of pixels every frame (speed ÷ refresh rate) so the motion stays perfectly even. At 960 pixels per second it moves 16 pixels per frame at 60 Hz, 6.7 at 144 Hz and 4 at 240 Hz.</p>
+
+  <h2>What to look for</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:560px">
+      <caption class="sr-only">Motion artifacts, what they look like and what helps</caption>
+      <thead><tr><th scope="col">Artifact</th><th scope="col">What it looks like</th><th scope="col">What usually helps</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Ghosting</th><td>{ARTIFACT_HELP.ghosting.looks}</td><td>{ARTIFACT_HELP.ghosting.fix}</td></tr>
+        <tr><th scope="row">Overshoot (inverse ghosting)</th><td>{ARTIFACT_HELP.overshoot.looks}</td><td>{ARTIFACT_HELP.overshoot.fix}</td></tr>
+        <tr><th scope="row">Black smearing</th><td>{ARTIFACT_HELP.smearing.looks}</td><td>{ARTIFACT_HELP.smearing.fix}</td></tr>
+        <tr><th scope="row">Motion blur</th><td>{ARTIFACT_HELP.blur.looks}</td><td>{ARTIFACT_HELP.blur.fix}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What causes ghosting on an LCD</h2>
+  <p>Every pixel on an LCD has to physically change from one shade to the next each time the image changes. That takes time, called the pixel response time or gray-to-gray (GtG) time. Blur Busters, who created the widely used UFO motion tests, describes ghosting as a trailing artifact caused by <strong>pixel transitions that are faster in one direction than the other</strong>. A moving object leaves part of itself behind on the pixels it has just left.</p>
+  <p>Monitors speed pixels up with <strong>overdrive</strong> (also called response time or trace free settings): the monitor briefly applies a higher voltage to push each pixel to its new shade faster. Too little overdrive leaves ghosting. Too much makes pixels overshoot the target shade and ripple back, which shows as bright or dark outlines called coronas or inverse ghosting. The best setting is the strongest one that does not create visible halos.</p>
+
+  <h2>How to fix monitor ghosting</h2>
+  <ol>
+    <li><strong>Adjust overdrive in the monitor menu.</strong> Look for Overdrive, Response Time, OD or Trace Free in the on-screen menu (OSD). Levels are often named Off, Normal and Extreme, or Weak, Medium and Strong. Try each one with this test and keep the strongest level without halos.</li>
+    <li><strong>Test with variable refresh rate on and off.</strong> FreeSync or G-SYNC change the refresh rate as you play, and some monitors use different overdrive behavior at different rates, so check that the setting you pick looks good both ways.</li>
+    <li><strong>Make sure you run the native refresh rate.</strong> A 144 Hz monitor left at 60 Hz shows more motion blur. Check Settings → System → Display → Advanced display on Windows 11, and your graphics driver's control panel.</li>
+    <li><strong>Turn off extra image processing</strong> such as dynamic contrast, noise reduction or motion smoothing while you judge the result, then turn back on only what you want.</li>
+    <li><strong>Try a motion blur reduction mode</strong> if your monitor has one (often a strobe or backlight strobing setting). Blur Busters notes that strobe backlights can make both ghosting and overshoot far less visible, though these modes usually cannot run together with variable refresh rate and can add flicker.</li>
+  </ol>
+
+  <h2>Black smearing on VA monitors</h2>
+  <p>VA panels have deep blacks, but their darkest transitions are slow. In DisplayNinja's measurements, transitions from black to dark gray took around 20 ms, while brighter transitions finished in about 2 ms. That is why a dark object on a dark background smears, while the same panel looks sharp in bright scenes.</p>
+  <ul>
+    <li>Try each <strong>overdrive</strong> level; some VA monitors handle dark transitions better at a specific level.</li>
+    <li>Raise dark shades slightly with a <strong>black equalizer</strong> or a lower gamma setting, if the monitor has one. Dark pixels then never have to go fully black, which speeds them up, at the cost of slightly less deep blacks.</li>
+    <li>Try a <strong>slightly lower refresh rate</strong>, such as 120 Hz instead of 144 Hz. Slow pixels then have more time to finish each change.</li>
+    <li>If smearing still bothers you, an IPS, TN or OLED panel avoids the problem.</li>
+  </ul>
+
+  <h2>Ghosting, motion blur and burn-in: not the same thing</h2>
+  <ul>
+    <li><strong>Ghosting</strong> is a trail behind moving objects, caused by slow pixel transitions.</li>
+    <li><strong>Motion blur</strong> softens both edges of a moving object on every screen that holds each frame until the next. Higher refresh rates and strobe modes reduce it.</li>
+    <li><strong>Burn-in or image retention</strong> is a still image that stays visible after it has gone, mostly on OLED and plasma screens. It is not caused by motion. If you see a fixed shape, use our <a href="/tools/dead-pixel-test/">dead pixel test</a> colors to check the panel instead.</li>
+  </ul>
+  <p>Not sure your refresh rate is set right? Check it with the <a href="/tools/refresh-rate-test/">refresh rate test</a> first, then come back.</p>
+
+  <h2>How this test works</h2>
+  <p>The page measures your refresh rate from the browser's frame timing, then moves the object a whole number of device pixels each frame at the chosen speed, so you see the panel's own behavior rather than animation stutter. The object has light and dark bars so both rising and falling pixel transitions are on screen at once. Everything runs in your browser; nothing is recorded. If the motion stutters, close other tabs and programs and turn off battery saver.</p>
+
+  <p class="small muted">Sources: <a href="https://www.blurbusters.com/faq/lcd-overdrive-artifact" rel="nofollow">Blur Busters, LCD Motion Artifacts: Overdrive</a> (overdrive, coronas, strobe backlights); <a href="https://www.blurbusters.com/faq/lcd-motion-artifacts" rel="nofollow">Blur Busters, LCD Motion Artifacts 101</a> (ghosting as asymmetric transitions); <a href="https://www.testufo.com/ghosting" rel="nofollow">TestUFO ghosting test</a> (960 px/s classic speed); <a href="https://www.displayninja.com/what-is-va-smearing/" rel="nofollow">DisplayNinja, What Is VA Smearing</a> (dark transition times, warm-up, fixes). Checked December 4, 2026.</p>
+</ToolLayout>

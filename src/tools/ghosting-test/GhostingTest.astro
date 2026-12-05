@@ -1,0 +1,145 @@
+---
+/**
+ * Monitor ghosting test: an object moves across three background rows at a fixed
+ * number of pixels per frame (speed ÷ measured refresh rate), so trails, halos and
+ * dark smearing can be judged by eye. Drawn on canvas, nothing leaves the browser.
+ */
+import { ROWS, SPEEDS } from './logic';
+---
+<div class="ght">
+  <div class="stage" data-stage>
+    {ROWS.map((r) => (
+      <div class="row" style={`background:${r.bg}`}>
+        <canvas data-row={r.id} data-bg={r.bg} data-fg={r.fg} data-accent={r.accent} aria-label={`${r.label}: moving test object`} role="img"></canvas>
+        <span class="row-label" style={`color:${r.id === 'light' ? '#333' : '#ddd'}`}>{r.label}</span>
+      </div>
+    ))}
+    <button type="button" class="exit-fs" data-exit hidden>Exit full screen (Esc)</button>
+  </div>
+
+  <div class="bar">
+    <div class="field">
+      <label for="ght-speed">Speed</label>
+      <select id="ght-speed" class="input" data-speed>
+        {SPEEDS.map((s) => <option value={s} selected={s === 960}>{s.toLocaleString('en-US')} pixels/second</option>)}
+      </select>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" data-pause>Pause</button>
+      <button type="button" class="btn btn-primary" data-fs>Full screen</button>
+    </div>
+    <dl class="readout" aria-live="polite">
+      <div><dt>Refresh rate</dt><dd data-out="hz">measuring…</dd></div>
+      <div><dt>Pixels per frame</dt><dd data-out="ppf">—</dd></div>
+    </dl>
+  </div>
+</div>
+
+<script>
+  import { nextX, pixelsPerFrame } from './logic';
+  import { estimateRefreshRate } from '../screen-tests/logic';
+
+  const OBJ = 96; // object size in CSS pixels
+
+  for (const root of document.querySelectorAll<HTMLElement>('.ght')) {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const canvases = [...root.querySelectorAll<HTMLCanvasElement>('canvas[data-row]')];
+    const speedEl = root.querySelector<HTMLSelectElement>('[data-speed]')!;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+    const fsBtn = root.querySelector<HTMLButtonElement>('[data-fs]')!;
+    const exitBtn = root.querySelector<HTMLButtonElement>('[data-exit]')!;
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let hz = 60;
+    let measured = false;
+    const intervals: number[] = [];
+    let last = 0;
+    let x = 0;
+    let paused = reduce;
+    let width = 0;
+    let dpr = 1;
+
+    const resize = () => {
+      dpr = window.devicePixelRatio || 1;
+      for (const c of canvases) {
+        const w = c.clientWidth; const h = c.clientHeight;
+        c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+      }
+      width = canvases[0]!.clientWidth;
+    };
+
+    const drawObject = (ctx: CanvasRenderingContext2D, px: number, h: number, fg: string, accent: string) => {
+      const y = Math.round((h - OBJ) / 2);
+      ctx.fillStyle = fg;
+      ctx.fillRect(px, y, OBJ, OBJ);
+      // Inner bars in the accent shade: they show both rising and falling transitions.
+      ctx.fillStyle = accent;
+      for (let i = 0; i < 3; i++) ctx.fillRect(px + 14 + i * 26, y + 14, 12, OBJ - 28);
+    };
+
+    const draw = () => {
+      const px = Math.round(x * dpr) / dpr; // whole device pixels: no sub-pixel blur
+      for (const c of canvases) {
+        const ctx = c.getContext('2d')!;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const h = c.clientHeight;
+        ctx.fillStyle = c.dataset.bg!; ctx.fillRect(0, 0, c.clientWidth, h);
+        drawObject(ctx, px, h, c.dataset.fg!, c.dataset.accent!);
+      }
+    };
+
+    const update = () => {
+      const ppf = pixelsPerFrame(Number(speedEl.value), hz);
+      out('ppf', ppf === null ? '—' : `${ppf.toFixed(ppf < 10 ? 1 : 0)} px`);
+      return ppf ?? 0;
+    };
+
+    const frame = (t: number) => {
+      if (last) {
+        const dt = t - last;
+        if (!measured) {
+          intervals.push(dt);
+          if (intervals.length >= 90) {
+            const est = estimateRefreshRate(intervals.slice(10));
+            if (est) { hz = est.nearest ?? est.hz; measured = true; out('hz', `${Math.round(hz)} Hz`); update(); }
+          }
+        }
+      }
+      last = t;
+      if (!paused) x = nextX(x, update(), width, OBJ);
+      draw();
+      requestAnimationFrame(frame);
+    };
+
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.textContent = paused ? 'Play' : 'Pause'; });
+    if (paused) pauseBtn.textContent = 'Play';
+    speedEl.addEventListener('change', update);
+    fsBtn.addEventListener('click', () => { void stage.requestFullscreen?.().catch(() => {}); });
+    exitBtn.addEventListener('click', () => { void document.exitFullscreen?.(); });
+    document.addEventListener('fullscreenchange', () => { exitBtn.hidden = document.fullscreenElement !== stage; setTimeout(resize, 50); });
+    new ResizeObserver(resize).observe(stage);
+    document.addEventListener('visibilitychange', () => { last = 0; });
+
+    resize();
+    update();
+    requestAnimationFrame(frame);
+  }
+</script>
+
+<style>
+  .ght { display: flex; flex-direction: column; gap: 16px; }
+  .stage { position: relative; display: flex; flex-direction: column; border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--color-border); background: #000; }
+  .stage:fullscreen { border-radius: 0; border: 0; justify-content: center; }
+  .row { position: relative; height: 150px; }
+  .stage:fullscreen .row { flex: 1; height: auto; }
+  .row canvas { display: block; width: 100%; height: 100%; }
+  .row-label { position: absolute; left: 12px; top: 8px; font-size: 13px; font-family: var(--font-mono); pointer-events: none; }
+  .exit-fs { position: absolute; right: 12px; top: 12px; z-index: 2; background: rgba(0, 0, 0, 0.6); color: #fff; border: 1px solid #fff; border-radius: var(--radius-sm); padding: 8px 12px; font: inherit; cursor: pointer; }
+  .bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; }
+  .bar .field { flex: 1 1 220px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .readout { display: flex; gap: 24px; margin: 0; font-family: var(--font-mono); }
+  .readout dt { font-size: 13px; color: var(--color-text-muted); }
+  .readout dd { margin: 0; font-size: 20px; font-weight: 600; }
+</style>

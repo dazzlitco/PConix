@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-042 | 2026-12-04 | Draft page #58: Monitor ghosting test | Competitor review; moving-object test + guide on branch draft/58-ghosting-test; awaiting Anjam's review |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,36 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-042 · 2026-12-04 · Draft: page #58 Monitor ghosting test
+
+**Asked:** draft page #58 with a competitor review, a review link, image keywords and anything needed from Anjam.
+
+**Competitor review** (SERPs for "monitor ghosting test", "ghosting on lcd", "black smearing test")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| testufo.com/ghosting | ~650 (mostly menus) | UFO graphics | The reference test (960 and 1,920 px/s), pursuit camera | Almost no explanation; no FAQ |
+| webcammictest.com/screen/ghosting | ~900 | none found | Black, gray and white backgrounds; 6-question FAQ | Speeds not in px/s; subjective only; FAQ repeats the body |
+| hp.com Tech Takes | ~1,200 | 1 | Brand authority | 2021 byline; blames cables and wireless devices; no overshoot section; product promotion |
+| blog.acer.com | ~1,150 | ~4 | Six numbered fixes | Says overdrive "speeds up the refresh rate" (wrong); off-topic sidebar; product pitch |
+| displayninja.com VA smearing | ~1,300 | ~7 | Measured dark transitions, practical fixes | Covers only VA smearing |
+
+Gap PConix fills: a test and a correct guide on one page. Speed is set in px/s and the object moves a fixed number of pixels per frame based on the measured refresh rate. Dark, gray and light rows show ghosting, overshoot and black smearing. The guide has an artifact table, the overdrive trade-off explained correctly (Blur Busters), a VA smearing section with figures (DisplayNinja), and ghosting vs motion blur vs burn-in. No made-up causes such as cables or wireless interference.
+
+**Built** (branch `draft/58-ghosting-test`, not merged)
+- `src/tools/ghosting-test/logic.ts`: speeds, pixels per frame, wrap, row palette and artifact guide; 6 tests.
+- `GhostingTest.astro`: canvas with three rows. Refresh rate measured with the shared `estimateRefreshRate`; whole-device-pixel stepping; pause; full screen with an exit button; honors reduced motion.
+- `src/pages/tools/ghosting-test.astro`: about 1,000 words of body text, a table and an 8-question FAQ (about 1,370 in all).
+- Catalog entry with the Monitor tag; linked from the refresh rate test, dead pixel test and PPI calculator.
+- Checks: build 0 errors; 78 tests on this branch; 0 broken links; SEO audit 0 errors.
+- Chromium check: measured 60 Hz, 16 px per frame at 960 px/s, 32 px at 1,920; the object moved about 70 px in 100 ms. No overflow at 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review, images and the publishing decision.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
