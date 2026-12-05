@@ -1,0 +1,105 @@
+---
+/** Screen resolution checker: physical resolution from CSS screen size × devicePixelRatio, plus scaling, window size and more. */
+---
+<div class="tool-shell srx">
+  <div class="tool-inputs">
+    <div class="shape-wrap" aria-hidden="true">
+      <div class="shape" data-shape><span data-out="shape">…</span></div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" data-copy>Copy results</button>
+      <button type="button" class="btn btn-secondary" data-recheck>Check again</button>
+    </div>
+    <p class="small muted">Zoomed in or out on this page? Press <strong>Ctrl + 0</strong> (<strong>Cmd + 0</strong> on a Mac) to reset the zoom first, because browser zoom changes the numbers. With more than one monitor, drag this window to the screen you want to check, then press <strong>Check again</strong>.</p>
+    <p class="small muted" data-copied hidden>Copied to the clipboard.</p>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Your screen resolution</span>
+    <span class="result res" data-out="phys">…</span>
+    <span class="label" data-out="name"></span>
+    <div class="divider"></div>
+    <ul class="checks">
+      <li><span class="name">Aspect ratio</span><span class="val" data-out="aspect">—</span></li>
+      <li><span class="name">Display scaling</span><span class="val" data-out="scale">—</span></li>
+      <li><span class="name">Browser reports (CSS pixels)</span><span class="val" data-out="css">—</span></li>
+      <li><span class="name">Browser window</span><span class="val" data-out="win">—</span></li>
+      <li><span class="name">Usable screen area</span><span class="val" data-out="avail">—</span></li>
+      <li><span class="name">Color depth</span><span class="val" data-out="depth">—</span></li>
+      <li><span class="name">Orientation</span><span class="val" data-out="orient">—</span></li>
+    </ul>
+    <span class="tip">Screen resolution = what the browser reports × your display scaling. On phones and tablets, it is the screen's full pixel count.</span>
+  </div>
+</div>
+
+<script>
+  import { physicalResolution, resolutionName, aspectRatio, scalingPercent } from './logic';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.srx')) {
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const shape = root.querySelector<HTMLElement>('[data-shape]')!;
+    const x = (w: number, h: number) => `${Math.round(w)} × ${Math.round(h)}`;
+    let summary = '';
+
+    const check = () => {
+      const s = window.screen;
+      const dpr = window.devicePixelRatio || 1;
+      const phys = physicalResolution(s.width, s.height, dpr);
+      const portrait = s.height > s.width;
+      if (phys) {
+        out('phys', x(phys.w, phys.h));
+        const name = resolutionName(phys.w, phys.h);
+        out('name', name ?? 'Not a standard monitor size (normal for phones and many laptops)');
+        const ar = aspectRatio(phys.w, phys.h);
+        out('aspect', ar ?? '—');
+        out('shape', ar ?? '');
+        const ratio = portrait ? phys.h / phys.w : phys.w / phys.h;
+        const wrap = shape.parentElement!;
+        const bw = wrap.clientWidth - 32;
+        const bh = wrap.clientHeight - 32;
+        let w = bw;
+        let h = w / ratio;
+        if (h > bh) { h = bh; w = h * ratio; }
+        shape.style.width = `${Math.floor(w)}px`;
+        shape.style.height = `${Math.floor(h)}px`;
+      }
+      const sc = scalingPercent(dpr);
+      out('scale', sc ? `${sc}%` : '—');
+      out('css', x(s.width, s.height));
+      out('win', x(window.innerWidth, window.innerHeight));
+      out('avail', x(s.availWidth, s.availHeight));
+      out('depth', s.colorDepth ? `${s.colorDepth}-bit` : 'Not reported');
+      out('orient', portrait ? 'Portrait' : 'Landscape');
+      summary = [
+        `Screen resolution: ${phys ? x(phys.w, phys.h) : 'unknown'}`,
+        `Display scaling: ${sc ?? '?'}%`,
+        `Browser reports: ${x(s.width, s.height)} CSS pixels`,
+        `Browser window: ${x(window.innerWidth, window.innerHeight)}`,
+        `Color depth: ${s.colorDepth}-bit`,
+      ].join('\n');
+    };
+
+    let t = 0;
+    window.addEventListener('resize', () => { clearTimeout(t); t = window.setTimeout(check, 150); });
+    root.querySelector('[data-recheck]')!.addEventListener('click', check);
+    root.querySelector('[data-copy]')!.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(summary);
+        const n = root.querySelector<HTMLElement>('[data-copied]')!;
+        n.hidden = false; setTimeout(() => (n.hidden = true), 2000);
+      } catch { /* clipboard not available */ }
+    });
+    check();
+  }
+</script>
+
+<style>
+  .shape-wrap { height: 180px; display: grid; place-items: center; background: var(--color-surface-sunken); border-radius: var(--radius-md); padding: 16px; }
+  .res { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; white-space: nowrap; }
+  .shape { box-sizing: border-box; border: 3px solid var(--color-text); border-radius: 6px; display: grid; place-items: center; background: var(--color-surface); font: 600 clamp(12px, 3vw, 18px)/1 var(--font-mono); overflow: hidden; color: var(--color-text); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .checks li { display: flex; justify-content: space-between; gap: 12px; color: var(--color-text-on-dark-muted); }
+  .checks .val { color: var(--color-text-on-dark); font-weight: 600; white-space: nowrap; }
+  .tip { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--color-text-on-dark-muted); }
+</style>

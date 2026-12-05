@@ -16,7 +16,7 @@ const ex = rows[2]!;
   h1="PPI calculator"
   intro="Enter a screen's resolution and diagonal size to get its pixel density in pixels per inch (PPI), plus its physical size and the viewing distance at which single pixels stop being visible."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'PPI calculator' }]}
-  relatedTools={liveLinks(['/tools/dead-pixel-test/', '/tools/refresh-rate-test/', '/tools/fps-calculator/'])}
+  relatedTools={liveLinks(['/tools/screen-resolution/', '/tools/dead-pixel-test/', '/tools/refresh-rate-test/', '/tools/fps-calculator/'])}
   faq={[
     { q: 'What is a good PPI for a monitor?', a: 'It depends on how far you sit. Higher PPI looks sharper up close, but beyond the distance where pixels blend together, extra density adds little. Compare the "pixels blend together beyond" figure with your usual distance from the screen.' },
     { q: 'Is PPI the same as DPI?', a: 'Not quite. PPI counts the pixels on a screen. DPI originally means printed dots per inch, and for mice it means sensor counts per inch. People often say DPI when they mean screen PPI.' },
@@ -27,7 +27,7 @@ const ex = rows[2]!;
   <PpiCalculator slot="tool" />
 
   <h2 style="margin-top:0">How PPI is calculated</h2>
-  <p>PPI divides the number of pixels along the screen's diagonal by the diagonal's length in inches.</p>
+  <p>PPI divides the number of pixels along the screen's diagonal by the diagonal's length in inches. Not sure of your resolution? Our <a href="/tools/screen-resolution/">screen resolution checker</a> shows it.</p>
   <div class="formula">PPI = √(width² + height²) ÷ diagonal size</div>
   <p>Example: a {ex.size}-inch {ex.w} × {ex.h} monitor has √({ex.w}² + {ex.h}²) ≈ {Math.hypot(ex.w, ex.h).toFixed(0)} pixels on its diagonal, so its density is {ex.p.toFixed(1)} PPI.</p>
 

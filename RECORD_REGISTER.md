@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-063 | 2026-12-05 | Draft: page #79 Screen resolution checker | Checker that corrects for display scaling (CSS pixels × devicePixelRatio), plus how-to steps for Windows, Mac, Chromebook and phones; branch `draft/79-screen-resolution`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-063 · 2026-12-05 · Draft: page #79 Screen resolution checker
+
+**Asked:** draft page #79 with a competitor review, review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "how to check resolution", "what is my screen resolution")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| hp.com Tech Takes (Oct/Nov 2026) | ~1,400–1,600 | 1 hero | Windows 11 and ChromeOS steps; 7 FAQs | No Mac or phone steps despite its own description; no tool; HP product promotion |
+| whatismyip.com/screen-resolution | ~680 | – | Simple checker | Shows scaled CSS pixels; no scaling or DPR explanation; outdated macOS steps |
+| displayninja.com/screen-resolution | ~350–400 | 1 screenshot | Checker with a common name | Viewport only on phones; no scaling; no FAQ |
+| websiteplanet, testsigma, showmyip, others | short | – | Checkers | Same scaled-pixel problem; thin text |
+
+Gap PConix fills: a checker that multiplies the browser's CSS screen size by devicePixelRatio, so Windows scaling and Retina screens show the real resolution (most checkers show 1536 × 864 on a 1920 × 1080 laptop at 125%); scaling, window, usable area, colour depth, orientation and aspect ratio; copy button; steps for Windows 11/10 (Microsoft), Mac (Apple), Chromebook (Google) and phones; a common resolutions table generated from the logic; resolution vs scaling advice; troubleshooting; 7-question FAQ.
+
+**Built** (branch `draft/79-screen-resolution`, not merged)
+- `src/tools/screen-resolution/logic.ts`: physical resolution, common names, aspect ratio (with phone ratios 19.5:9 and 20:9) and scaling percentage; `tests/screen-resolution.test.ts` (4 tests).
+- `src/tools/screen-resolution/ScreenResolution.astro` and `src/pages/tools/screen-resolution.astro`: about 1,220 words on the page. Colours from tokens only.
+- Catalog entry (Monitor tag); related links from the PPI calculator (plus an inline link) and the dead pixel test.
+- Checks: build 0 errors; 76 tests; 0 broken links; SEO audit 0 errors. Simulated screens in Chromium gave the right answers: 125% scaling → 1920 × 1080; Retina Mac (2×) → 2880 × 1800; iPhone 14 → 2532 × 1170 (19.5:9). Layout fixes made during checks (screen outline overflow, result wrapping, label overflow in portrait). No page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots (Windows Display settings, Mac Displays); publishing on hold. On merge, link #79 with the other screen tests (#58, #67, #71, #74, #75).
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

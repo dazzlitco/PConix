@@ -1,0 +1,84 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import ScreenResolution from '@/tools/screen-resolution/ScreenResolution.astro';
+import { liveLinks } from '@/lib/catalog';
+import { COMMON_RESOLUTIONS, aspectRatio } from '@/tools/screen-resolution/logic';
+---
+<ToolLayout
+  title="What Is My Screen Resolution? How to Check Resolution"
+  description="Check your screen resolution instantly, including display scaling, plus how to check resolution in Windows 11, on a Mac, a Chromebook and a phone."
+  h1="Screen resolution checker"
+  intro="See your screen's real resolution in pixels, its aspect ratio and your display scaling. Unlike most checkers, this one corrects for Windows scaling and Retina screens, so a 1920 × 1080 laptop set to 125% shows 1920 × 1080, not 1536 × 864."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Screen resolution checker' }]}
+  relatedTools={liveLinks(['/tools/ppi-calculator/', '/tools/dead-pixel-test/', '/tools/refresh-rate-test/'])}
+  faq={[
+    { q: 'What is my screen resolution?', a: 'The checker at the top of this page shows it: the number of pixels across and down your screen, such as 1920 × 1080. It multiplies what the browser reports by your display scaling to get the real pixel count.' },
+    { q: 'Why do other sites show a smaller resolution, like 1536 × 864?', a: 'Browsers report screen size in CSS pixels, which are scaled. A 1920 × 1080 screen at 125% scaling reports 1536 × 864. MDN describes devicePixelRatio as the ratio of physical pixels to CSS pixels, so multiplying the two gives the real resolution.' },
+    { q: 'How do I check my resolution in Windows 11?', a: 'Open Settings, then System, then Display, and look at Display resolution. Microsoft says it is usually best to keep the option marked (Recommended), which is your screen\'s native resolution.' },
+    { q: 'How do I check my resolution on a Mac?', a: 'Choose Apple menu, System Settings, then Displays. Apple says your Mac uses the best resolution by default. The options there are scaled sizes; this page shows the full pixel count of the screen.' },
+    { q: 'What is native resolution?', a: 'The number of physical pixels the screen actually has. Images look sharpest at native resolution; lower settings are stretched across the pixels and look softer. In Windows it is the option marked (Recommended).' },
+    { q: 'Does browser zoom change the result?', a: 'Yes. MDN notes that page zoom changes devicePixelRatio, so a zoomed page gives a wrong result. Press Ctrl + 0 (Cmd + 0 on a Mac) to reset zoom, then press Check again.' },
+    { q: 'Does this checker store my results?', a: 'No. Everything runs in your browser and nothing is sent or stored.' },
+  ]}
+>
+  <ScreenResolution slot="tool" />
+
+  <h2 style="margin-top:0">How to read the results</h2>
+  <ul>
+    <li><strong>Your screen resolution</strong> is the real pixel count of the screen this window is on, such as 1920 × 1080 or 2560 × 1440.</li>
+    <li><strong>Display scaling</strong> is how much your system enlarges text and apps. Windows calls it Scale (100%, 125%, 150% and so on). Retina Macs report 200%, and phones often 200% or more.</li>
+    <li><strong>Browser reports</strong> is the scaled size in CSS pixels that websites see. Most online checkers stop here, which is why they show odd numbers like 1536 × 864.</li>
+    <li><strong>Browser window</strong> is the space inside this browser window, in CSS pixels. Web designers call it the viewport.</li>
+    <li><strong>Usable screen area</strong> is the screen minus the taskbar or dock.</li>
+  </ul>
+  <p>The maths is simple: <strong>screen resolution = browser-reported size × display scaling</strong>. MDN defines the browser's <code>devicePixelRatio</code> as the ratio of physical pixels to CSS pixels, and a value of 1 means a classic 96 DPI display.</p>
+
+  <h2>How to check resolution in Windows 11 and 10</h2>
+  <ol>
+    <li>Right-click the desktop and choose <strong>Display settings</strong>, or open <strong>Settings → System → Display</strong>.</li>
+    <li>If you have more than one monitor, select the one you want at the top.</li>
+    <li>Look at <strong>Display resolution</strong>. The option marked <strong>(Recommended)</strong> is your screen's native resolution, and Microsoft says it is usually best to keep it.</li>
+    <li>Under <strong>Scale</strong> you will see your scaling, also usually marked (Recommended).</li>
+  </ol>
+
+  <h2>How to check resolution on a Mac</h2>
+  <ol>
+    <li>Choose <strong>Apple menu → System Settings</strong>, then click <strong>Displays</strong> in the sidebar.</li>
+    <li>Hover over the resolution thumbnails to see each size, or click <strong>Advanced</strong> and turn on <strong>Show resolutions as list</strong>.</li>
+    <li>For an external monitor, select it first. You may need to turn on <strong>Show all resolutions</strong> to see more options.</li>
+  </ol>
+  <p>Apple says your Mac uses the best resolution by default. On Retina screens the sizes listed are scaled ("looks like") sizes; the checker above shows the screen's full pixel count.</p>
+
+  <h2>How to check resolution on a Chromebook, iPhone or Android</h2>
+  <p><strong>Chromebook:</strong> use the checker above. To make things bigger or smaller, Google's help says to press <strong>Ctrl + Shift + plus</strong> or <strong>Ctrl + Shift + minus</strong>, and <strong>Ctrl + Shift + 0</strong> to reset.</p>
+  <p><strong>iPhone, iPad and Android:</strong> phones do not show the resolution in Settings. Open this page on the phone: the checker multiplies the screen size by the phone's scaling (usually 2× or 3×) to give the full resolution. Rotate the phone and it still reports the same pixel count.</p>
+
+  <h2>Resolution or scaling: which should you change?</h2>
+  <p>If text and icons are too small or too big, change <strong>scaling</strong>, not resolution. Keep the resolution at the (Recommended) native setting so every pixel on the screen is used, and pick a Scale percentage that makes text comfortable to read. Microsoft's own guidance follows this pattern: it suggests the (Recommended) option for both resolution and scale.</p>
+  <p>Lowering the resolution instead does make things bigger, but the image has to be stretched across more physical pixels than it contains, so text looks soft or blurry. The main reasons to run below native resolution are older games or apps that do not scale well, or a weak graphics card that cannot keep up at full resolution in games.</p>
+
+  <h2>Common screen resolutions</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:420px">
+      <caption class="sr-only">Common screen resolutions, names and aspect ratios</caption>
+      <thead><tr><th scope="col">Name</th><th scope="col">Resolution</th><th scope="col">Aspect ratio</th></tr></thead>
+      <tbody>
+        {COMMON_RESOLUTIONS.map((r) => (
+          <tr><td>{r.name}</td><td class="num">{r.w} × {r.h}</td><td class="num">{aspectRatio(r.w, r.h)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>Resolution alone does not tell you how sharp a screen looks; that depends on its size too. Enter your resolution and screen size in our <a href="/tools/ppi-calculator/">PPI calculator</a> to get pixel density.</p>
+
+  <h2>Resolution looks wrong? Check these</h2>
+  <ul>
+    <li><strong>Browser zoom:</strong> MDN notes that page zoom changes <code>devicePixelRatio</code>. Reset zoom with Ctrl + 0 and check again.</li>
+    <li><strong>Wrong monitor:</strong> the checker reads the screen this window is on. Move the window, then press Check again.</li>
+    <li><strong>Blurry screen:</strong> if Windows is not set to the (Recommended) resolution, change it back. Anything lower is stretched and looks soft.</li>
+    <li><strong>Recommended resolution is too low:</strong> update your graphics driver and check the cable. An adapter or old cable can limit the resolution a monitor offers.</li>
+    <li><strong>Odd numbers like 2556 × 1179:</strong> phones and some laptops use resolutions that do not match monitor standards. That is normal.</li>
+  </ul>
+
+  <p class="small muted">Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio" rel="nofollow">MDN, Window.devicePixelRatio</a>; <a href="https://support.microsoft.com/help/14108" rel="nofollow">Microsoft, Change your screen resolution and layout in Windows</a>; <a href="https://support.apple.com/guide/mac-help/mchl86d72b76/mac" rel="nofollow">Apple, Change your Mac display's resolution</a>; <a href="https://support.google.com/chromebook/answer/6320705?hl=en" rel="nofollow">Google, Zoom in or magnify your Chromebook screen</a>. Checked December 5, 2026.</p>
+</ToolLayout>
