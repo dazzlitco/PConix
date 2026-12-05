@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-057 | 2026-12-05 | Draft: page #73 Best 2-bay NAS | Buying guide, 5 picks with makers' specs and store prices; branch `draft/73-best-2-bay-nas`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-057 · 2026-12-05 · Draft: page #73 Best 2-bay NAS
+
+**Asked:** draft page #73 with a competitor review, a review link, image keywords and anything needed from Anjam; then continue to #74 and #75 without waiting. Publishing stays on hold.
+
+**Competitor review** (SERPs for "2 bay nas", "best 2 bay nas")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| starryhope.com (Oct 2026) | ~3,000 | 2 product photos + 2 RAID diagrams | Six picks, RAID and CMR sections, mini PC alternative | Not tested; DS725+ unpriced; TerraMaster price unexplained; no FAQ |
+| computingforgeeks.com (Oct 2026) | ~4,000–4,500 | 6 product photos | Amazon prices on one date, Quick Sync column, cost maths | Not tested; no FAQ; seller criteria broken |
+| androidcentral.com (Aug 2026) | ~2,300 | ~9 own photos | Long hands-on experience (author) | Prices from Amazon; mixes 2-bay with others |
+| acfc.org, ofzenandcomputing, others | varies | stock | – | Templated "expert reviews" |
+
+Gap PConix fills: five picks by job with specs from each maker's page and prices from the makers' own US stores on one date (sources stated for the two Synology prices), the DSM 7.3 third-party drive change (Synology press release), measured DXP2800 GT power (Notebookcheck), how to choose (RAID 1, CMR drives, network arithmetic, transcoding, running cost) and a 7-question FAQ. No hands-on claim.
+
+**Built** (branch `draft/73-best-2-bay-nas`, not merged)
+- `src/content/guides/best-2-bay-nas.mdx`: buying guide, Mini PC & Homelab hub; about 1,900 words, 1 table, 11 sources.
+- Unsourced claims removed during checks (network speeds now theoretical maximums; software quality attributed to Android Central; Plex on DS225+ caveat added).
+- The comparison table was transposed to 5 columns so it fits at 1280 px (6 columns cannot fit the 140 px cell minimum).
+- Catalog entry (buy intent); related links from TrueNAS hardware (plus an inline link), best mini PC for a home server, mini PC for Plex and homelab ideas.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Prices change: recheck before publishing (DXP2800 GT was sold out). Anjam's review; photos; affiliate links if wanted; publishing on hold. On merge, link HexOS (#62) and Proxmox pages where useful.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
