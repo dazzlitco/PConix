@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-051 | 2026-12-05 | Draft: page #67 Touch screen test | Tool: coverage grid, multi-touch, ghost touch check; branch `draft/67-touch-screen-test`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,36 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-051 · 2026-12-05 · Draft: page #67 Touch screen test
+
+**Asked:** draft page #67 with a competitor review, a review link, image keywords and anything needed from Anjam; confirm whether our word counts match competitors. Publishing stays on hold.
+
+**Competitor review** (SERPs for "touch screen test")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| webcammictest.com/touch | ~800 | none | Dead zone grid, multi-touch, ghost-touch count; 8-question FAQ | Unsourced claims (finger counts by device, chargers); no fixes |
+| onlinemictest.com | ~300 | logo only | Simple full-screen square test, screenshot button | Thin; overstated "every touch screen" |
+| dev.to ghost touch article | ~1,200 | 4 graphics + video | Good test/fix sequence | Cross-post promoting own tool; sources not linked |
+| freetoolonline / codeitbro / others | short | few | Basic draw tests | Thin |
+
+Gap PConix fills: one tool with a coverage grid (with fast-swipe fill and "highlight gaps"), multi-touch count against navigator.maxTouchPoints, a 15-second hands-off ghost touch check, pen pressure, full screen for edges, plus a used-device checklist and Windows fixes from ASUS's guide. Sources: MDN Pointer events, MDN maxTouchPoints, ASUS support.
+
+**Built** (branch `draft/67-touch-screen-test`, not merged)
+- `src/tools/touch-screen-test/logic.ts`: grid size, cell lookup, cells along a swipe, coverage, support text, ghost and multi-touch verdicts; 8 tests.
+- `TouchScreenTest.astro`: canvas grid and finger trails (token colours), Pointer Events with touch-action none, full screen, highlight gaps, ghost check counting touch/pen contacts page-wide.
+- `src/pages/tools/touch-screen-test.astro`: about 1,200 visible words, readings table, 7-question FAQ.
+- Catalog entry (Monitor tag); linked from the dead pixel test (related + inline) and the refresh rate test.
+- Fix during checks: the ghost check first counted only touches on the test area, and tapping its button scrolled the area away; it now counts touches anywhere on the page.
+- Checks: build 0 errors; 80 tests; 0 broken links; SEO audit 0 errors; no page overflow on Pixel 7 emulation or at 1280 px.
+- Chromium (Pixel 7) simulation: 3 fingers at once, 25% coverage from one 3-finger swipe, page did not scroll, ghost touch counted; no console errors.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; real-device test on a phone and a touchscreen laptop; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

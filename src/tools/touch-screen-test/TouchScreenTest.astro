@@ -1,0 +1,222 @@
+---
+/**
+ * Touch screen test: draw on the area to fill a grid (dead zones stay empty),
+ * see how many fingers register at once, and run a hands-off watch that counts
+ * touches nobody made (ghost touches). Uses Pointer Events with touch-action: none.
+ */
+---
+<div class="tool-shell tst">
+  <div class="tool-inputs">
+    <div class="area" data-area role="application" aria-label="Touch test area: swipe across every part of it with your finger" aria-describedby="tst-help">
+      <canvas data-canvas></canvas>
+      <div class="overlay" data-overlay hidden><span data-overlay-text></span></div>
+      <button type="button" class="btn btn-secondary exit" data-exit hidden>Exit full screen</button>
+    </div>
+    <span class="small muted" id="tst-help">Swipe slowly over the whole area until every square is filled. Squares that stay empty after several passes may be dead zones. Use full screen to test the edges and corners.</span>
+    <div class="row">
+      <button type="button" class="btn btn-primary" data-full>Full screen</button>
+      <button type="button" class="btn btn-secondary" data-gaps aria-pressed="false">Highlight gaps</button>
+      <button type="button" class="btn btn-secondary" data-ghost>Ghost touch check (15 s)</button>
+      <button type="button" class="btn btn-secondary" data-reset>Reset</button>
+    </div>
+  </div>
+
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Screen covered</span>
+    <span class="result" data-out="coverage">0%</span>
+    <span class="label" data-out="cells">0 of 0 squares</span>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="stack" style="gap:4px"><span class="label">Touches now</span><span class="stat" data-out="now">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Most at once</span><span class="stat" data-out="peak">0</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Device reports</span><span class="stat sm" data-out="max">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Last input</span><span class="stat sm" data-out="type">—</span></div>
+    </div>
+    <span class="label" data-out="multi">Put fingers on the test area</span>
+    <div class="divider"></div>
+    <div class="stack" style="gap:4px"><span class="label">Ghost touch check</span><span class="stat sm" data-out="ghost">Not run yet</span></div>
+    <div class="stack" style="gap:4px" data-penbox hidden><span class="label">Pen pressure</span><span class="stat sm" data-out="pressure">—</span></div>
+  </div>
+</div>
+
+<script>
+  import { cellsAlong, coveragePct, ghostVerdict, gridSize, multiVerdict, touchSupportText } from './logic';
+
+  const GHOST_SECONDS = 15;
+
+  for (const root of document.querySelectorAll<HTMLElement>('.tst')) {
+    const area = root.querySelector<HTMLElement>('[data-area]')!;
+    const canvas = root.querySelector<HTMLCanvasElement>('[data-canvas]')!;
+    const ctx = canvas.getContext('2d')!;
+    const overlay = root.querySelector<HTMLElement>('[data-overlay]')!;
+    const overlayText = root.querySelector<HTMLElement>('[data-overlay-text]')!;
+    const exitBtn = root.querySelector<HTMLButtonElement>('[data-exit]')!;
+    const gapsBtn = root.querySelector<HTMLButtonElement>('[data-gaps]')!;
+    const ghostBtn = root.querySelector<HTMLButtonElement>('[data-ghost]')!;
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+
+    const css = getComputedStyle(document.documentElement);
+    const tok = (n: string) => css.getPropertyValue(n).trim();
+    const C = {
+      tile: tok('--color-primary-tint'), line: tok('--color-border'), gap: tok('--color-bad'),
+      fingers: [tok('--color-primary'), tok('--color-good'), tok('--color-tier-c'), tok('--color-text-muted'), tok('--color-dark')],
+    };
+
+    const maxTouch = typeof navigator.maxTouchPoints === 'number' ? navigator.maxTouchPoints : undefined;
+    out('max', touchSupportText(maxTouch));
+
+    let w = 0, h = 0, cols = 1, rows = 1;
+    let covered = new Set<number>();
+    let showGaps = false;
+    const active = new Map<number, { x: number; y: number; color: string }>();
+    let peak = 0;
+    let colorIdx = 0;
+    let ghostUntil = 0, ghostCount = 0, ghostTimer = 0;
+
+    const paintGrid = () => {
+      ctx.clearRect(0, 0, w, h);
+      const cw = w / cols, ch = h / rows;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const i = r * cols + c;
+        if (covered.has(i)) { ctx.fillStyle = C.tile; ctx.fillRect(c * cw, r * ch, cw, ch); }
+        else if (showGaps) { ctx.strokeStyle = C.gap; ctx.lineWidth = 2; ctx.strokeRect(c * cw + 2, r * ch + 2, cw - 4, ch - 4); }
+      }
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let c = 1; c < cols; c++) { ctx.moveTo(Math.round(c * cw) + 0.5, 0); ctx.lineTo(Math.round(c * cw) + 0.5, h); }
+      for (let r = 1; r < rows; r++) { ctx.moveTo(0, Math.round(r * ch) + 0.5); ctx.lineTo(w, Math.round(r * ch) + 0.5); }
+      ctx.stroke();
+    };
+
+    // Ink (finger trails) lives on top of the grid; keep it in a buffer so the grid can repaint.
+    const inkCanvas = document.createElement('canvas');
+    const ictx = inkCanvas.getContext('2d')!;
+    const compose = () => { paintGrid(); ctx.drawImage(inkCanvas, 0, 0, w, h); };
+
+    const stats = () => {
+      const total = cols * rows;
+      out('coverage', `${coveragePct(covered.size, total)}%`);
+      out('cells', `${covered.size} of ${total} squares`);
+      out('now', String(active.size));
+      out('peak', String(peak));
+      out('multi', multiVerdict(peak, maxTouch));
+    };
+
+    const resize = () => {
+      const rect = area.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      w = rect.width; h = rect.height;
+      for (const cv of [canvas, inkCanvas]) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ({ cols, rows } = gridSize(w, h));
+      covered = new Set();
+      compose(); stats();
+    };
+
+    const pos = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+
+    const mark = (x0: number, y0: number, x1: number, y1: number) => {
+      for (const c of cellsAlong(x0, y0, x1, y1, w, h, cols, rows)) covered.add(c);
+    };
+
+    area.addEventListener('pointerdown', (e) => {
+      if ((e.target as HTMLElement).closest('button')) return;
+      e.preventDefault();
+      area.setPointerCapture?.(e.pointerId);
+      const p = pos(e);
+      if (performance.now() < ghostUntil) return; // counted by the page-wide listener below
+      const color = C.fingers[colorIdx++ % C.fingers.length];
+      active.set(e.pointerId, { ...p, color });
+      peak = Math.max(peak, active.size);
+      out('type', e.pointerType === 'pen' ? 'Pen' : e.pointerType === 'touch' ? 'Touch' : 'Mouse');
+      if (e.pointerType === 'pen') { root.querySelector<HTMLElement>('[data-penbox]')!.hidden = false; out('pressure', e.pressure.toFixed(2)); }
+      ictx.fillStyle = color; ictx.beginPath(); ictx.arc(p.x, p.y, 6, 0, Math.PI * 2); ictx.fill();
+      mark(p.x, p.y, p.x, p.y);
+      compose(); stats();
+    });
+
+    area.addEventListener('pointermove', (e) => {
+      const a = active.get(e.pointerId);
+      if (!a) return;
+      e.preventDefault();
+      const p = pos(e);
+      ictx.strokeStyle = a.color; ictx.lineWidth = 4; ictx.lineCap = 'round';
+      ictx.beginPath(); ictx.moveTo(a.x, a.y); ictx.lineTo(p.x, p.y); ictx.stroke();
+      mark(a.x, a.y, p.x, p.y);
+      a.x = p.x; a.y = p.y;
+      if (e.pointerType === 'pen') out('pressure', e.pressure.toFixed(2));
+      compose(); stats();
+    });
+
+    const end = (e: PointerEvent) => { if (active.delete(e.pointerId)) stats(); };
+    area.addEventListener('pointerup', end);
+    area.addEventListener('pointercancel', end);
+    area.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    // During the ghost check, count touch and pen contacts anywhere on the page.
+    document.addEventListener('pointerdown', (e) => {
+      if (performance.now() < ghostUntil && e.pointerType !== 'mouse') ghostCount++;
+    }, true);
+
+    gapsBtn.addEventListener('click', () => {
+      showGaps = !showGaps;
+      gapsBtn.setAttribute('aria-pressed', String(showGaps));
+      gapsBtn.textContent = showGaps ? 'Hide gaps' : 'Highlight gaps';
+      compose();
+    });
+
+    ghostBtn.addEventListener('click', () => {
+      clearInterval(ghostTimer);
+      ghostCount = 0;
+      ghostUntil = performance.now() + GHOST_SECONDS * 1000;
+      overlay.hidden = false;
+      ghostBtn.disabled = true;
+      const tick = () => {
+        const left = Math.ceil((ghostUntil - performance.now()) / 1000);
+        if (left > 0) { overlayText.textContent = `Hands off the screen: ${left} s`; out('ghost', `Watching… ${ghostCount} so far`); return; }
+        clearInterval(ghostTimer);
+        overlay.hidden = true; ghostBtn.disabled = false;
+        const v = ghostVerdict(ghostCount, GHOST_SECONDS);
+        out('ghost', v.text);
+        root.querySelector('[data-out="ghost"]')!.classList.toggle('bad', !v.ok);
+      };
+      tick();
+      ghostTimer = window.setInterval(tick, 250);
+    });
+
+    root.querySelector('[data-full]')!.addEventListener('click', () => {
+      area.requestFullscreen?.().catch(() => {});
+    });
+    exitBtn.addEventListener('click', () => document.exitFullscreen?.());
+    document.addEventListener('fullscreenchange', () => {
+      exitBtn.hidden = document.fullscreenElement !== area;
+      requestAnimationFrame(resize);
+    });
+
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      active.clear(); peak = 0; colorIdx = 0;
+      ictx.clearRect(0, 0, w, h);
+      out('type', '—'); out('ghost', 'Not run yet');
+      root.querySelector('[data-out="ghost"]')!.classList.remove('bad');
+      resize();
+    });
+
+    let raf = 0;
+    new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(resize); }).observe(area);
+  }
+</script>
+
+<style>
+  .area { position: relative; width: 100%; height: clamp(320px, 55vh, 560px); border: 2px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+  .area:fullscreen { width: 100vw; height: 100vh; border: 0; border-radius: 0; }
+  .area canvas { display: block; }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--color-surface) 80%, transparent); font: 600 20px var(--font-body); color: var(--color-text); text-align: center; padding: 16px; pointer-events: none; }
+  .exit { position: absolute; top: 12px; right: 12px; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stat { font-size: 22px; font-weight: 600; }
+  .stat.sm { font-size: 16px; }
+  .stat.bad { color: var(--color-primary-on-dark); }
+</style>

@@ -23,6 +23,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'eDPI calculator', href: '/tools/edpi-calculator/', hub: 'tools', intent: 'tool', tag: 'Gaming', blurb: 'Your effective sensitivity and cm/360 in one number.', live: true },
   { title: 'Dead pixel test', href: '/tools/dead-pixel-test/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Full-screen solid colors to spot dead and stuck pixels.', live: true },
   { title: 'Refresh rate test', href: '/tools/refresh-rate-test/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Check the refresh rate your browser is actually getting.', live: true },
+  { title: 'Touch screen test', href: '/tools/touch-screen-test/', hub: 'tools', intent: 'tool', tag: 'Monitor', blurb: 'Find dead zones and ghost touches, and check multi-touch.', live: true },
   { title: 'Double click test', href: '/tools/double-click-test/', hub: 'tools', intent: 'tool', tag: 'Mouse', blurb: 'Catch a mouse that double clicks when you click once.', live: true },
   { title: 'FPS calculator', href: '/tools/fps-calculator/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: 'Measured average FPS for 48 graphics cards at 1080p, 1440p and 4K.', live: true },
   { title: 'Bottleneck calculator', href: '/tools/bottleneck-calculator/', hub: 'tools', intent: 'tool', tag: 'Build', blurb: 'Check whether your CPU or GPU limits your FPS, measured on your own PC.', live: true },

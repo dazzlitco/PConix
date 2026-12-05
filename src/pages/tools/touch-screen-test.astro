@@ -1,0 +1,81 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import TouchScreenTest from '@/tools/touch-screen-test/TouchScreenTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Touch Screen Test: Find Dead Zones and Ghost Touches"
+  description="Test your touch screen online: fill a grid to find dead zones, count how many fingers register at once, and run a hands-off check for ghost touches. Free."
+  h1="Touch screen test"
+  intro="Swipe your finger over the area below until every square is filled. Squares that never fill are dead zones. The panel also shows how many fingers your screen registers at once, and a 15-second hands-off check catches ghost touches. Works on phones, tablets, Chromebooks and touchscreen laptops."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Touch screen test' }]}
+  relatedTools={liveLinks(['/tools/dead-pixel-test/', '/tools/refresh-rate-test/', '/tools/ppi-calculator/'])}
+  faq={[
+    { q: 'How do I test my touch screen?', a: 'Open this page on the device, tap Full screen, and swipe slowly across the whole screen in rows, then in columns, until every square is filled. Any square that stays empty after several careful passes is a likely dead zone. Then put several fingers down at once, and run the ghost touch check.' },
+    { q: 'What is a dead zone on a touch screen?', a: 'An area that does not respond to touch. On this test it shows as a square that never fills, however many times you swipe over it. Test the edges and corners in full screen too.' },
+    { q: 'What is a ghost touch?', a: 'A touch the screen registers when nobody is touching it, which can make apps open or text type on their own. Start the ghost touch check, keep your hands and anything else off the screen for 15 seconds, and see whether any touches were counted.' },
+    { q: 'How many fingers should my touch screen detect?', a: 'The panel shows the number your device reports through the browser (Navigator.maxTouchPoints, the maximum number of simultaneous touch points). Put that many fingers down at once: if Most at once reaches it, multi-touch works. Different devices report different numbers.' },
+    { q: 'Does this work with a stylus or pen?', a: 'Yes. A pen draws like a finger, the panel shows Pen as the input type, and it shows the pressure the pen reports from 0 to 1. A passive (rubber-tip) stylus usually registers as a finger touch.' },
+    { q: 'Why does the page scroll or zoom instead of drawing?', a: 'It should not inside the test area, which turns off the browser\'s own panning and zooming there. If it still happens, use Full screen, or try another browser.' },
+    { q: 'Does this test record anything?', a: 'No. It reads touch events on this page only. Nothing is sent or stored.' },
+  ]}
+>
+  <TouchScreenTest slot="tool" />
+
+  <h2 style="margin-top:0">How to test your touch screen</h2>
+  <ol>
+    <li><strong>Open this page on the device you want to test</strong> and tap <strong>Full screen</strong>, so the test covers the edges and corners.</li>
+    <li><strong>Swipe slowly in rows</strong> from one side to the other, top to bottom, then <strong>in columns</strong>. Every square you cover fills in.</li>
+    <li><strong>Tap Highlight gaps.</strong> Empty squares get a red outline. Swipe over each one again, slowly.</li>
+    <li><strong>Test multi-touch.</strong> Put two, then five, then all your fingers down together and watch <strong>Most at once</strong>.</li>
+    <li><strong>Run the ghost touch check.</strong> Tap it, then keep your hands off the screen for 15 seconds.</li>
+    <li><strong>Draw long, slow diagonal lines.</strong> A line that breaks or jumps in the same place every time points to a faulty spot.</li>
+  </ol>
+
+  <h2>Reading the results</h2>
+  <ul>
+    <li><strong>100% covered:</strong> every part of the area responded to touch.</li>
+    <li><strong>The same squares stay empty after several slow passes:</strong> a likely dead zone. Note where it is, so you can show a repair shop.</li>
+    <li><strong>Most at once matches Device reports:</strong> multi-touch works. If it stops short, try again with fingers spread apart; fingers held very close together may register as one.</li>
+    <li><strong>Ghost touch check counts any touches:</strong> the screen is registering touches nobody made. Clean the screen, unplug the charger and run it again before you assume a fault.</li>
+    <li><strong>Lines break or jump:</strong> touches are being dropped or misplaced in that spot.</li>
+  </ul>
+
+  <h2>What the panel shows</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:480px">
+      <caption class="sr-only">Readings shown by the touch screen test</caption>
+      <thead><tr><th scope="col">Reading</th><th scope="col">What it is</th></tr></thead>
+      <tbody>
+        <tr><td>Screen covered</td><td>Share of grid squares you have touched at least once.</td></tr>
+        <tr><td>Touches now</td><td>Fingers or pens on the area right now.</td></tr>
+        <tr><td>Most at once</td><td>The most simultaneous touches seen since you started.</td></tr>
+        <tr><td>Device reports</td><td>The maximum simultaneous touch points your device reports to the browser.</td></tr>
+        <tr><td>Last input</td><td>Touch, pen or mouse, as the browser identifies it.</td></tr>
+        <tr><td>Ghost touch check</td><td>Touches counted during 15 seconds with hands off.</td></tr>
+        <tr><td>Pen pressure</td><td>Shown for pens only: pressure from 0 (lightest) to 1 (hardest the pen detects).</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Touch screen not working properly? Try these fixes</h2>
+  <p>These steps for Windows 11 and 10 follow ASUS's touchscreen troubleshooting guide; most apply to any brand.</p>
+  <ol>
+    <li><strong>Check the device has a touch screen.</strong> Search for <strong>View pen and touch info</strong>. If it says no pen or touch input is available, the display is not a touchscreen.</li>
+    <li><strong>Clean the screen.</strong> Turn the device off and wipe it with a soft, barely damp cloth. Remove any screen protector or case edge that presses on the glass, and test again.</li>
+    <li><strong>Enable or reinstall the touch driver.</strong> In Device Manager, open <strong>Human Interface Devices</strong>, right-click <strong>HID-compliant touch screen</strong> and choose <strong>Enable device</strong> if offered. Otherwise uninstall it, choose <strong>Action → Scan for hardware changes</strong> and restart.</li>
+    <li><strong>Update Windows, drivers and the BIOS</strong> from Windows Update and your laptop maker's support tool.</li>
+    <li><strong>Calibrate the screen.</strong> Open <strong>Calibrate the screen for pen or touch input</strong> from Control Panel, choose <strong>Setup</strong>, then <strong>Touch input</strong>, and follow the prompts. If touches land in the wrong place after calibrating, use <strong>Reset</strong> in the same window.</li>
+    <li><strong>For ghost touches,</strong> unplug the charger and run the check again. If they stop, try a different charger or power outlet.</li>
+    <li><strong>Restore or reset</strong> the system if the problem started recently and nothing else helps, after backing up your files.</li>
+  </ol>
+  <p>On a phone or tablet, restart it and remove the screen protector first. If dead zones or ghost touches stay in the same place after the fixes, the screen or digitizer is likely faulty; contact the maker or a repair shop and show them the result from this test.</p>
+
+  <h2>Buying a used phone, tablet or laptop?</h2>
+  <p>Open this page on the device before you pay. A full-screen coverage pass, a multi-touch check and the 15-second ghost touch check take about two minutes and show problems a quick look can miss. While you are at it, check the display for bad pixels with the <a href="/tools/dead-pixel-test/">dead pixel test</a>.</p>
+
+  <h2>How this test works</h2>
+  <p>The test uses the browser's Pointer Events, which report touches, pens and mice with an ID for each contact. The test area turns off the browser's own touch behaviour, such as scrolling and pinch zoom, so every touch is drawn. Each finger gets its own colour, and the squares it crosses are marked, including the squares between points on a fast swipe. The <strong>Device reports</strong> figure comes from <code>navigator.maxTouchPoints</code>. During the ghost touch check, the test counts any touch or pen contact anywhere on the page and ignores the mouse. Nothing leaves your browser.</p>
+
+  <p class="small muted">Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events" rel="nofollow">MDN, Pointer events</a> (pointer types, pressure, touch-action); <a href="https://developer.mozilla.org/docs/Web/API/Navigator/maxTouchPoints" rel="nofollow">MDN, Navigator.maxTouchPoints</a>; <a href="https://www.asus.com/us/support/faq/1042685/" rel="nofollow">ASUS, Troubleshooting touchscreen problems (Windows 11/10)</a>. Checked December 5, 2026.</p>
+</ToolLayout>
