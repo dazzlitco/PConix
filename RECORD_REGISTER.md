@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-045 | 2026-12-04 | Draft: page #61 llama.cpp vs Ollama | Comparison guide from 4 dated published benchmarks; branch `draft/61-llama-cpp-vs-ollama`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-045 · 2026-12-04 · Draft: page #61 llama.cpp vs Ollama
+
+**Asked:** draft page #61 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "is llama.cpp faster than ollama", "llama.cpp vs ollama")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| Hostinger | ~3,000 | screenshots | Broad setup coverage | Promotional; no FAQ; no own numbers |
+| ComputingForGeeks | ~4,000 | charts | Strong 3-GPU benchmark incl. concurrency and MTP | Long; no FAQ; no plain answer up top |
+| AgenticWire | ~2,000 | few | Clear verdict | One small model on an M1; date conflict |
+| dev.to (tildalice) | truncated | none | Ranks for the keyword | Mislabels "Llama 3.2 7B" |
+
+Gap PConix fills: one page that brings four dated benchmarks together, states each one's hardware, model and versions, separates single-user, prompt processing and many-user speed, explains when Ollama won (speculative decoding) and why speeds differ, with a features table and a 7-question FAQ. No own benchmark is claimed.
+
+**Built** (branch `draft/61-llama-cpp-vs-ollama`, not merged)
+- `src/content/guides/llama-cpp-vs-ollama.mdx`: comparison, Local AI hub; about 1,500 words, 4 tables, 9 sources.
+- Catalog entry after Ollama vs LM Studio; related links from 5 Local AI pages.
+- Single-user table merged to 5 columns so it fits at 1280 px (`.prose td` has a 140 px minimum).
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; optional own benchmark on his PC; images; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

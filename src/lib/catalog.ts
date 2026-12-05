@@ -55,6 +55,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Minisforum MS-01 for a homelab', href: '/mini-pc/minisforum-ms-01/', hub: 'mini-pc', intent: 'learn', tag: 'Mini PC', blurb: 'Specs, measured power and who the 10GbE mini PC suits.', live: true },
   // Local AI
   { title: 'Ollama vs LM Studio', href: '/local-ai/ollama-vs-lm-studio/', hub: 'local-ai', intent: 'compare', tag: 'Local AI', blurb: 'Which local AI app should you use?', live: true },
+  { title: 'llama.cpp vs Ollama', href: '/local-ai/llama-cpp-vs-ollama/', hub: 'local-ai', intent: 'compare', tag: 'Local AI', blurb: 'Is llama.cpp faster than Ollama? Four benchmarks compared.', live: true },
   { title: 'Install a local LLM on Windows', href: '/local-ai/install-local-llm-windows/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Run a language model on your own PC.', live: true },
   { title: 'How much VRAM do I need?', href: '/local-ai/how-much-vram/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'GPU memory for local AI models, explained.', live: true },
   { title: 'Best local LLMs', href: '/local-ai/best-local-llm/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Open models worth running at home.', live: true },

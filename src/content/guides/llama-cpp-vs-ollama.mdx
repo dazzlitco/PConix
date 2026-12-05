@@ -1,0 +1,139 @@
+---
+title: "llama.cpp vs Ollama: Is llama.cpp Faster? 4 Benchmarks"
+description: "Is llama.cpp faster than Ollama? Four published benchmarks compared: speed for one user, long prompts and many users, plus setup, features and which to choose."
+h1: "llama.cpp vs Ollama: is llama.cpp faster?"
+lede: "Usually, yes, but by less than you might think. In four published benchmarks, llama.cpp generated text 1 to 36% faster than Ollama for a single user on most setups, processed long prompts much faster, and served many users at once 3 to 8 times faster. Ollama is easier to set up, and its default speculative decoding made it the fastest in one test."
+keyword: is llama.cpp faster than ollama
+hub: local-ai
+type: comparison
+published: 2026-12-04
+updated: 2026-12-04
+related: ["/local-ai/ollama-vs-lm-studio/", "/local-ai/install-local-llm-windows/", "/local-ai/how-much-vram/", "/local-ai/best-local-llm/", "/tools/llm-vram-calculator/", "/local-ai/best-gpu-for-ai/"]
+faq:
+  - q: "Is llama.cpp faster than Ollama?"
+    a: "In most published tests, yes. For one user generating text, llama.cpp was 1 to 36% faster depending on the GPU and model, and up to 96% faster in one case where Ollama's bundled llama.cpp build was the bottleneck. For long prompts and for many users at once the gap is much larger. On a small model on an M1 Mac, one test found the two practically equal."
+  - q: "Does Ollama use llama.cpp?"
+    a: "It was built on it. Ollama says it relied on the llama.cpp project for model support, and in May 2025 introduced its own engine for multimodal models, still using the GGML tensor library that llama.cpp is built on."
+  - q: "Why is Ollama slower than llama.cpp?"
+    a: "The published tests point to three reasons: Ollama ships its own, sometimes older, build of llama.cpp; it handles one request at a time by default on most systems; and its model files and default settings, such as a 4,096-token context, can differ from what you run in llama.cpp."
+  - q: "How do I make Ollama faster?"
+    a: "Update Ollama, make sure the whole model fits in your GPU's memory, set OLLAMA_NUM_PARALLEL above 1 if several apps or users send requests, and only raise the context length as far as you need."
+  - q: "Should I switch from Ollama to llama.cpp?"
+    a: "Switch if you serve several users or apps at once, work with long prompts such as documents or code, or want full control over every setting. Stay with Ollama if you run one chat at a time and value easy model downloads and updates; the single-user speed difference is often small."
+  - q: "Can both use the same model files?"
+    a: "Both run GGUF models. llama.cpp loads any GGUF file directly. Ollama pulls models from its own library, and can import a GGUF file through a Modelfile, which one benchmark did to compare the two fairly."
+  - q: "Have you benchmarked them yourself?"
+    a: "No. This page compares four published benchmarks and states each one's hardware, model and software versions so you can judge how close they are to your own setup."
+sources:
+  - title: "ComputingForGeeks: Ollama vs vLLM vs llama.cpp, tokens per second on the same GPU (tests Oct 2026)"
+    url: "https://computingforgeeks.com/ollama-vs-vllm-vs-llama-cpp/"
+  - title: "Ringarc Labs: Ollama vs llama.cpp vs vLLM on one 16GB desktop card (Aug 2026)"
+    url: "https://ringarc.ai/labs/tech/local-inference-comparison"
+  - title: "LocalLLM Lab: Ollama vs llama.cpp on the same GPU and model (Sep 2026)"
+    url: "https://note.com/localllmlab/n/n54623fb25a3a?hl=en"
+  - title: "AgenticWire: Ollama vs llama.cpp, which is faster (Jul 2026)"
+    url: "https://www.agenticwire.news/article/ollama-vs-llama-cpp"
+  - title: "Ollama: Ollama's new engine for multimodal models (May 2025)"
+    url: "https://ollama.com/blog/multimodal-models"
+  - title: "Ollama: FAQ (parallel requests, context length, port)"
+    url: "https://docs.ollama.com/faq%20%20"
+  - title: "llama.cpp: GitHub repository and README"
+    url: "https://github.com/ggml-org/llama.cpp"
+  - title: "Ollama: OpenAI compatibility"
+    url: "https://docs.ollama.com/api/openai-compatibility"
+  - title: "Ollama: Wikipedia overview (MIT license)"
+    url: "https://en.wikipedia.org/wiki/Ollama"
+---
+
+## How we compared them
+
+> We have not run our own benchmark. This page brings together four published, dated benchmarks that state their hardware, model and method, and the two projects' own documentation. Speeds are tokens per second (tok/s): how fast the model writes its answer.
+
+## The short answer
+
+| If you... | Faster choice | Why |
+| --- | --- | --- |
+| Chat with one model, one request at a time | **llama.cpp**, slightly | 1–36% faster in most tests; often too small to notice |
+| Feed long prompts (documents, code, RAG) | **llama.cpp** | Processed a 512-token prompt 45% faster in one test |
+| Serve several users or apps at once | **llama.cpp** | 3 to 8 times the total throughput of Ollama on its default settings |
+| Use Ollama's default speculative decoding on a supported model | **Ollama** | 46–67% faster than plain llama.cpp in one test |
+| Want the easiest setup | **Ollama** | One install, a model library and automatic GPU use |
+
+## Benchmark results
+
+### Single user: text generation speed
+
+| Test and GPU | Model | llama.cpp | Ollama | Gap |
+| --- | --- | --- | --- | --- |
+| ComputingForGeeks, RTX 5090 | Qwen3.8-27B Q4 | 77.8 | 76.8 | llama.cpp +1% |
+| ComputingForGeeks, RTX 4090 | Qwen3.8-27B Q4 | 49.5 | 39.9 | llama.cpp +24% |
+| ComputingForGeeks, L40S | Qwen3.8-27B Q4 | 39.1 | 20.0 | llama.cpp +96% |
+| Ringarc Labs, RTX 5070 Ti | gpt-oss-20b 4-bit | 226 | 166 | llama.cpp +36% |
+| Ringarc Labs, RTX 5070 Ti | Qwen3-Coder-30B Q4 | 71 | 67 | llama.cpp +6% |
+| Ringarc Labs, RTX 5070 Ti | Gemma 4 12B 4-bit | 91 | 87 | llama.cpp +5% |
+| LocalLLM Lab, RTX 4090 | Qwen2.5-7B Q4 | 179.8 | 167.3 | llama.cpp +7.5% |
+| AgenticWire, M1 Mac | Qwen2.5-1.5B Q4 | 47.2 | 48.1 | Ollama +2% |
+
+Speeds in tok/s, all models 4-bit. "Gap" is how much faster the named tool was. Test dates: ComputingForGeeks October 2026, Ringarc Labs August 2026, LocalLLM Lab September 2026, AgenticWire July 2026. ComputingForGeeks' Ollama figures above have speculative decoding turned off, to match llama.cpp. ComputingForGeeks traced the large L40S gap to the llama.cpp build bundled inside Ollama.
+
+### Prompt processing
+
+Before writing, a model has to read your whole prompt. LocalLLM Lab measured this "prefill" speed with a 512-token prompt on an RTX 4090: **llama.cpp 11,648 tok/s against Ollama's 8,022 tok/s, 45% faster**. The generation gap in the same test was only 7.5%, so llama.cpp's advantage is biggest when you paste in long documents or code.
+
+### Many users at once
+
+| Benchmark | Hardware | Load | llama.cpp | Ollama (defaults) |
+| --- | --- | --- | --- | --- |
+| ComputingForGeeks | RTX 4090 | 32 requests at once | 306 tok/s total | 39 tok/s total |
+| ComputingForGeeks | RTX 5090 | 32 requests at once | 369 tok/s total | 74 tok/s total |
+| Ringarc Labs | RTX 5070 Ti | 8 clients, gpt-oss-20b | 505 tok/s total | 152 tok/s total |
+
+The reason is a default, not a hard limit: Ollama's FAQ says `OLLAMA_NUM_PARALLEL` defaults to 1 on most backends, so requests queue up and run one at a time. Ringarc Labs notes that setting it higher fixes this.
+
+### When Ollama was faster
+
+ComputingForGeeks also ran Ollama with its default speculative decoding, which it labels an MTP draft: the model drafts several tokens ahead and then checks them, instead of producing one token per step. With it on, Ollama reached **76.2 tok/s on the RTX 4090, 129.7 on the RTX 5090 and 57.3 on the L40S**: 46 to 67% faster than plain llama.cpp in the same test. llama.cpp was run without speculative decoding, so this compares defaults, not each tool's best possible setup.
+
+## Why the speeds differ
+
+- **Ollama is built on llama.cpp's foundations.** Ollama says it relied on the llama.cpp project for model support, and its own newer engine, introduced in May 2025, runs on GGML, the tensor library under llama.cpp. When both run the same code, speeds are close.
+- **Ollama bundles its own build.** It ships a specific llama.cpp version, which can lag the latest optimizations. That was ComputingForGeeks' explanation for the L40S result.
+- **Different model files.** Ollama's library models and the GGUF files people download for llama.cpp can come from different quantizers, even at the same "Q4_K_M" level. LocalLLM Lab flagged this as a limit of its test.
+- **Different defaults.** Ollama runs one request at a time by default and uses a 4,096-token context window unless you change it. llama.cpp starts with whatever flags you give it.
+- **Caching.** llama.cpp's server reused a cached prompt prefix in ComputingForGeeks' concurrent test, which helped its time-to-first-token; real traffic with different prompts would see less benefit.
+
+## Features compared
+
+| | llama.cpp | Ollama |
+| --- | --- | --- |
+| What it is | C/C++ inference engine with command-line tools and a server | App and background service built on GGML that downloads and runs models |
+| Setup | Download a release or build for your GPU; pick model files yourself | Install the app; `ollama run` downloads and starts a model |
+| Models | Any GGUF file, for example from Hugging Face | Ollama's model library; GGUF import with a Modelfile |
+| API | `llama-server`: OpenAI-compatible API server | Its own API on port 11434, plus OpenAI compatibility |
+| GPU backends | CUDA, Metal, HIP (AMD), Vulkan, SYCL and more; pick one when you download or build | Included in the install; no separate build |
+| Quantization | 1.5-bit to 8-bit | Uses the quantized files in its library or imported GGUF |
+| Many users at once | Built-in parallel slots | One at a time by default; raise `OLLAMA_NUM_PARALLEL` |
+| Fine tuning of settings | Every flag exposed (GPU layers, MoE offload, cache) | Fewer settings; sensible defaults |
+| License | MIT | MIT |
+
+## Which should you use?
+
+- **Choose Ollama** if you are starting out, run one chat or one app at a time, and want models that download and update with one command. The speed difference for a single user is often 10% or less.
+- **Choose llama.cpp** if you serve a household, a team or several apps from one machine, work with long prompts, run models bigger than your GPU (Ringarc Labs found its `--n-cpu-moe` expert offload the best option for an oversized mixture-of-experts model), or want to tune everything.
+- **Use both:** start with Ollama, then move the models you use most to `llama-server` once you know what you need.
+
+Not sure your GPU can hold a model? Check with our [LLM VRAM calculator](/tools/llm-vram-calculator/) or [how much VRAM you need](/local-ai/how-much-vram/). Deciding between apps? See [Ollama vs LM Studio](/local-ai/ollama-vs-lm-studio/).
+
+## How to get more speed from each
+
+**Ollama**
+1. Update to the latest version; updates can include newer engine code, which was behind the slowest result above.
+2. Make sure the whole model fits in your GPU's memory; layers that spill into system RAM slow generation down.
+3. Set `OLLAMA_NUM_PARALLEL` above 1 if more than one app or person uses it at once.
+4. Raise the context length with `OLLAMA_CONTEXT_LENGTH` only as far as you need; a bigger context uses more memory.
+
+**llama.cpp**
+1. Use a build for your GPU (CUDA for NVIDIA, Metal for Apple, HIP or Vulkan for AMD).
+2. Offload all layers to the GPU when the model fits.
+3. For mixture-of-experts models too big for your GPU, try `--n-cpu-moe` to keep the experts in system memory.
+4. Use the server's parallel slots for several users.
