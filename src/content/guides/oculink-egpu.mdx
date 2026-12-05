@@ -1,0 +1,159 @@
+---
+title: "OCuLink eGPU on a Mini PC: Setup, Docks and Real Performance"
+description: "How to add a desktop graphics card to a mini PC with OCuLink: what you need, docks compared, OCuLink vs Thunderbolt and USB4 speed, and safe setup steps."
+h1: "OCuLink eGPU on a mini PC: what you need and how fast it is"
+lede: "OCuLink connects a full desktop graphics card to a mini PC over a direct PCIe 4.0 x4 link. It is cheaper and faster than Thunderbolt or USB4 for an external GPU, but it is not hot-pluggable, it carries no power or USB, and your mini PC needs an OCuLink port or an M.2 adapter."
+keyword: oculink egpu
+hub: mini-pc
+type: guide
+published: 2026-12-05
+updated: 2026-12-05
+related: ["/mini-pc/minisforum-ms-01/", "/local-ai/best-budget-gpu-for-ai/", "/tools/llm-vram-calculator/", "/mini-pc/mini-pc-for-emulation/"]
+faq:
+  - q: "What is an OCuLink eGPU?"
+    a: "It is a desktop graphics card in an external dock, connected to a mini PC or handheld through an OCuLink cable. OCuLink carries four lanes of PCIe directly from the processor, so the GPU works much like it would in a desktop slot with four lanes."
+  - q: "Is OCuLink faster than Thunderbolt for an eGPU?"
+    a: "Yes, in published tests. PC Gamer measured Thunderbolt about 25% slower than OCuLink in many scenarios with an RTX 4070 Ti, and a Try Some Tech test reported by Tom's Hardware found Thunderbolt 5 about 13 to 14% slower than OCuLink on average across 12 games with an RTX 5070 Ti."
+  - q: "Can I hot-plug an OCuLink eGPU?"
+    a: "No. Minisforum's own instructions say to turn off the PC and the dock before connecting or disconnecting OCuLink, and ServeTheHome found plugging in the cable while the mini PC was running did not work. Power the dock on first, then start the PC."
+  - q: "How much performance do you lose with an OCuLink eGPU?"
+    a: "It depends on the card and the game. Mid-range cards lose little; the fastest cards lose more because four PCIe lanes become the bottleneck. In one RTX 4090 test reported by Tom's Hardware, a laptop on OCuLink scored about 17% lower in 3DMark Time Spy on an external monitor than a desktop, and about 23% lower when using the laptop's own screen."
+  - q: "Should I plug my monitor into the eGPU or the mini PC?"
+    a: "Into the graphics card. Using the mini PC's own display outputs sends finished frames back over the same x4 link, which costs performance; in the RTX 4090 test above, the internal-display result was clearly lower than the external-monitor one."
+  - q: "Can I add OCuLink to a mini PC that does not have it?"
+    a: "Sometimes, with an M.2-to-OCuLink adapter in a spare PCIe 4.0 x4 M.2 SSD slot. Minisforum ships one with the UM890 Pro. Results vary between machines, and you give up that SSD slot."
+  - q: "Is an OCuLink eGPU good for local AI?"
+    a: "Yes, if the model fits in the card's VRAM. The x4 link mainly slows how fast the model loads into the GPU, not how fast it answers once loaded. Use our LLM VRAM calculator to check what fits."
+sources:
+  - title: "PC Gamer: Thunderbolt vs OCuLink external GPU tests (Oct 2024)"
+    url: "https://www.pcgamer.com/hardware/graphics-cards/state-of-play-egpus"
+  - title: "Tom's Hardware: OCuLink outpaces Thunderbolt 5 in RTX 5070 Ti tests (Oct 2025)"
+    url: "https://www.tomshardware.com/pc-components/gpus/oculink-outpaces-thunderbolt-5-in-nvidia-rtx-5070-ti-tests-latter-up-to-14-percent-slower-on-average-in-gaming-benchmarks"
+  - title: "Tom's Hardware: OCuLink tests show up to a 23% drop with an RTX 4090 (Jan 2024)"
+    url: "https://www.tomshardware.com/pc-components/gpus/high-end-external-gpus-still-suffer-a-performance-hit-oculink-tests-show-up-to-a-23-drop-with-an-rtx-4090"
+  - title: "ServeTheHome: Minisforum DEG1 OCuLink eGPU dock quick look"
+    url: "https://www.servethehome.com/minisforum-deg1-oculink-egpu-dock-quick-look-amd-nvidia/"
+  - title: "Minisforum: DEG1 eGPU dock (store page)"
+    url: "https://store.minisforum.com/products/minisforum-egpu-dock"
+  - title: "Minisforum: DEG2 OCuLink eGPU dock (store page)"
+    url: "https://store.minisforum.com/products/minisforum-deg2-oculink-egpu-dock"
+  - title: "Minisforum: UM890 Pro (store page)"
+    url: "https://store.minisforum.com/products/minisforum-um890pro"
+  - title: "Tom's Hardware: Aoostar AG02 eGPU dock announced (Dec 2024)"
+    url: "https://www.tomshardware.com/peripherals/docking-stations-hubs/aoostar-ag02-egpu-dock-with-oculink-support-and-500w-psu-announced-for-usd219"
+  - title: "Notebookcheck: GMKtec K12 released with OCuLink and USB4 (Aug 2025)"
+    url: "https://www.notebookcheck.net/GMKtec-releases-K12-mini-PC-globally-with-OCuLink-USB4-and-up-to-64-GB-of-RAM.1074950.0.html"
+  - title: "Intel: Thunderbolt 5 technology brief"
+    url: "https://intel.com/content/dam/www/central-libraries/us/en/documents/2023-09/thunderbolt-5-technology-brief.pdf"
+  - title: "Intel: What are PCIe 4.0 and 5.0?"
+    url: "https://intel.com/content/www/us/en/gaming/resources/what-is-pcie-4-and-why-does-it-matter.html"
+---
+
+## The short answer
+
+> **OCuLink** is a small cable connector that carries PCIe lanes straight from your mini PC's processor to an external dock. Put a desktop graphics card in the dock and your mini PC gets real desktop-class graphics for games, video editing or local AI.
+>
+> It beats Thunderbolt and USB4 for raw eGPU speed, and the docks are cheaper. The trade-offs: you must shut down to connect or disconnect it, it carries nothing but PCIe (no charging, USB or display), and you need a separate power supply for the card.
+
+**Get OCuLink** if your mini PC sits on a desk and you want the most graphics performance per dollar. **Stick with Thunderbolt or USB4** if you move a laptop between desk and bag and want one cable that plugs in while the computer is running.
+
+## What OCuLink is
+
+OCuLink is a cable standard for carrying PCIe outside a computer. Mini PC and handheld makers use a four-lane version: **PCIe 4.0 x4**. That is the same link an NVMe SSD uses, just brought out to a port on the back.
+
+Because it is plain PCIe, the graphics card talks to the processor directly, with no Thunderbolt or USB4 controller in between translating the signal. That is why it is faster than Thunderbolt at the same nominal bandwidth, and why the docks can be little more than a PCIe slot, a power connector and a cable socket.
+
+### How much bandwidth OCuLink has
+
+PCIe 4.0 runs at 16 GT/s per lane, as Intel explains. With four lanes and PCIe 4.0's 128b/130b encoding, that works out to about **7.9 GB/s (63 Gbps) each way**. A desktop x16 slot has four times as much.
+
+| Connection | PCIe bandwidth to the GPU | Hot plug | Also carries |
+| --- | --- | --- | --- |
+| OCuLink (PCIe 4.0 x4) | About 63 Gbps | No | PCIe only |
+| Thunderbolt 5 | Up to 64 Gbps PCIe | Yes | Power, USB, display, data |
+| Thunderbolt 4 / USB4 | Up to 32 Gbps PCIe | Yes | Power, USB, display, data |
+| Desktop PCIe 4.0 x16 slot | About 252 Gbps | – | – |
+
+Thunderbolt figures from Intel's Thunderbolt 5 technology brief. OCuLink and x16 figures are calculated from PCIe 4.0's 16 GT/s per lane.
+
+On paper, Thunderbolt 5 matches OCuLink. In tests it still falls behind, because the PCIe data passes through Thunderbolt controllers on both ends. In the Try Some Tech test reported by Tom's Hardware, OCuLink moved about 6.6 to 6.7 GB/s while Thunderbolt 5 managed 5.6 to 5.8 GB/s.
+
+## OCuLink vs Thunderbolt: real performance
+
+Published tests agree that OCuLink wins, and that the gap grows with faster cards:
+
+- **PC Gamer (October 2024), RTX 4070 Ti at 1440p:** on the same Minisforum AtomMan X7 Ti, Thunderbolt was about 25% worse than OCuLink in many scenarios, with lower 1% lows and more stutter. OCuLink landed close behind PCIe x8 and x16 desktop setups.
+- **PC Gamer, RTX 4090 in Cyberpunk 2077:** upgrading from the RTX 4070 Ti to the RTX 4090 gave 45% more frames in a desktop x16 slot, but only 22% over OCuLink and 19% over Thunderbolt. A top-end card is held back by any x4 link.
+- **Try Some Tech, reported by Tom's Hardware (October 2025), RTX 5070 Ti:** across 12 games, Thunderbolt 5 averaged about 13 to 14% fewer frames than OCuLink, and up to 23% fewer in Red Dead Redemption 2.
+- **RTX 4090 on a Core Ultra 5 125H laptop, reported by Tom's Hardware (January 2024):** 3DMark Time Spy fell about 17% versus a desktop when using an external monitor and about 23% when using the laptop's own screen. The author notes the 28 W laptop chip made the comparison unfair to the eGPU.
+
+What this means for you: a mid-range card such as an RTX 5060 Ti, RTX 5070 or RX 9060 XT is a sensible match for OCuLink. A flagship card works, but you pay for performance the x4 link can't fully deliver.
+
+## What you need
+
+1. **A mini PC with an OCuLink port.** Many recent mini PCs have one built in. Some, like the Minisforum UM890 Pro, include an adapter that fits an M.2 SSD slot instead.
+2. **An OCuLink eGPU dock.** An open frame with a PCIe x16 slot and an OCuLink socket.
+3. **A power supply for the dock**, unless the dock has one built in. Size it for your graphics card plus headroom.
+4. **A desktop graphics card** that fits the dock and the power supply.
+5. **An OCuLink cable.** Usually included with the dock or the mini PC.
+6. **A monitor cable** to connect your monitor to the graphics card.
+
+### OCuLink eGPU docks compared
+
+| Dock | Connections | Power | Price |
+| --- | --- | --- | --- |
+| Minisforum DEG1 | OCuLink (PCIe 4.0 x4) | Your own ATX or SFX power supply | $119 (sale; $149 regular) |
+| Minisforum DEG2 | OCuLink (PCIe 4.0 x4) and Thunderbolt 5, plus an M.2 slot, 2.5G LAN and USB | Your own ATX or SFX power supply | $259.90 (sale; $309 regular) |
+| Aoostar AG02 | OCuLink (PCIe 4.0 x4) and USB4 | Built-in 500 W supply (350 W for the GPU) | $219.99 launch pre-sale price, December 2024 |
+
+Minisforum prices from its US store, checked December 5, 2026. Aoostar AG02 price from its launch announcement; check current pricing before you buy.
+
+- **DEG1** is the simple, cheap option. Minisforum lists support up to an RTX 4090 or RX 7900 XTX. ServeTheHome used an 850 W power supply in testing and thought 500 W would likely be enough for their card. Budget for a power supply on top of the price.
+- **DEG2** adds Thunderbolt 5 on a switch, so the same dock works with a laptop that has no OCuLink, plus a few dock ports. Minisforum says it powers on with the host when both cables are connected.
+- **AG02** has its power supply built in, so there is less to buy and wire. Aoostar recommends cards up to an RTX 4070 Super or RX 7700 XT, per Tom's Hardware.
+
+### Mini PCs with OCuLink
+
+| Mini PC | Processor | OCuLink | Price |
+| --- | --- | --- | --- |
+| Minisforum UM890 Pro | Ryzen 9 8945HS | PCIe 4.0 x4, via the included M.2 adapter | $463 barebone (sale; $579 regular) |
+| GMKtec K12 | Ryzen 7 H 255 | PCIe 4.0 x4 port | $409.99 barebone at launch (Aug 2025) |
+
+UM890 Pro price from Minisforum's US store, checked December 5, 2026. K12 launch price from Notebookcheck. Barebone means no RAM, SSD or Windows.
+
+These are examples, not a full list: many recent mini PCs, from makers such as Minisforum and GMKtec, include OCuLink. Check the spec sheet for "OCuLink" and "PCIe 4.0 x4" before you buy, and avoid PCIe 3.0 versions if you can, since they have half the bandwidth.
+
+If you want a full-length slot instead, a mini PC such as the [Minisforum MS-01](/mini-pc/minisforum-ms-01/) has an internal half-height PCIe slot, up to PCIe 4.0 x8, for a low-profile single-slot card.
+
+## How to set up an OCuLink eGPU
+
+1. **Shut down the mini PC.** OCuLink is not hot-pluggable; Minisforum's UM890 Pro page says to turn off the PC and the dock before connecting or disconnecting it.
+2. **Build the dock.** Fit the graphics card in the slot, connect the power supply's 24-pin cable to the dock and the PCIe power cables to the card. Support a heavy card with a bracket; ServeTheHome notes the DEG1's slot has no lock.
+3. **Connect the OCuLink cable** between the dock and the mini PC. If your mini PC uses an M.2 adapter, install it in the M.2 slot first with the PC unplugged.
+4. **Connect your monitor to the graphics card**, not to the mini PC.
+5. **Power on the dock first,** wait a few seconds, then power on the mini PC. ServeTheHome found this order works reliably.
+6. **Install the graphics driver** from NVIDIA, AMD or Intel, then check the card appears in Device Manager or Task Manager.
+
+To disconnect, shut down the mini PC completely before unplugging the cable. The mini PC's own graphics take over again the next time it starts.
+
+## Limits to know before you buy
+
+- **No hot plug.** Every connect or disconnect needs a shutdown.
+- **PCIe only.** No charging, USB or display over the cable, unlike Thunderbolt.
+- **x4 bandwidth.** Flagship cards lose a noticeable share of their performance, as the tests above show.
+- **Display on the GPU.** Using the mini PC's own screen output costs more performance.
+- **Space and cables.** An open dock, a power supply and a full-size card take up much more desk space than the mini PC itself.
+- **Compatibility varies.** ServeTheHome found some network and storage cards did not work in the DEG1, and M.2 adapter results vary between machines.
+
+## OCuLink eGPU for local AI
+
+An eGPU is a cheap way to give a mini PC enough VRAM for local language models. The x4 link matters most while a model loads into the card: at OCuLink's measured 6.6 GB/s, a 20 GB model takes a few seconds to copy across. Once it is loaded and fits fully in VRAM, the link does little during answers. If a model spills out of VRAM into system memory, speed drops sharply, so pick a card with enough memory.
+
+Check what fits with our [LLM VRAM calculator](/tools/llm-vram-calculator/), and see our [best budget GPUs for AI](/local-ai/best-budget-gpu-for-ai/) for cards that suit a dock.
+
+## Should you use an OCuLink eGPU?
+
+1. **Mini PC on a desk, want gaming or AI performance cheaply:** yes. Pair a mid-range card with a DEG1-style dock.
+2. **Laptop you carry every day:** Thunderbolt or USB4 is more convenient, even though it is slower.
+3. **Both a mini PC and a laptop:** a dual-mode dock such as the DEG2 covers both.
+4. **Want flagship-level performance:** a desktop PC with a full x16 slot will get more out of the card.

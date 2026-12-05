@@ -8,7 +8,7 @@ hub: mini-pc
 type: guide
 published: 2026-12-01
 updated: 2026-12-01
-related: ["/mini-pc/best-mini-pc-home-server/", "/mini-pc/proxmox-hardware-requirements/", "/data/mini-pc-database/", "/tools/power-cost-calculator/"]
+related: ["/mini-pc/oculink-egpu/", "/mini-pc/best-mini-pc-home-server/", "/mini-pc/proxmox-hardware-requirements/", "/data/mini-pc-database/", "/tools/power-cost-calculator/"]
 faq:
   - q: "How much RAM does the Minisforum MS-01 support?"
     a: "Tom's Hardware lists a maximum of 64 GB of DDR5 SO-DIMM, in two slots on two channels."
@@ -59,6 +59,6 @@ At 27 W around the clock and $0.20 per kWh, idling costs about $47 a year. Work 
 
 ## Things to check
 
-- **The PCIe slot is half-height and single-slot only,** so most full-size graphics cards will not fit.
+- **The PCIe slot is half-height and single-slot only,** so most full-size graphics cards will not fit. For a full-size card, an [OCuLink eGPU dock](/mini-pc/oculink-egpu/) is another route on mini PCs that have the port.
 - **10G SFP+ needs SFP+ modules or cables** and a switch that supports them.
 - **Memory headroom for Proxmox:** see [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/) to plan memory for your VMs and ZFS.

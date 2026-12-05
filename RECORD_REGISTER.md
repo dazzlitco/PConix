@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-061 | 2026-12-05 | Draft: page #77 OCuLink eGPU on a mini PC | Guide with bandwidth maths, published test results, docks and mini PCs from makers' stores, setup steps; branch `draft/77-oculink-egpu`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-061 · 2026-12-05 · Draft: page #77 OCuLink eGPU on a mini PC
+
+**Asked:** draft page #77 with a competitor review, review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "oculink egpu", "oculink egpu mini pc")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| computingforgeeks.com (updated Dec 2, 2026) | ~4,000 | 7 product photos | Docks and mini PCs with prices on one date; local AI angle | No FAQ; no measured OCuLink vs x16 test; spec gaps; affiliate-heavy |
+| store.minisforum.com DEG2 blog (Nov 2026) | ~3,000 | 5 product images | Setup steps; hot-plug warning | Vendor page; "benchmarks" have no method, GPU or games |
+| pcgamer.com (Oct 2024) | ~3,000 (est.) | ~10 photos | Real tests: Thunderbolt vs OCuLink vs x8/x16 | 2024; test systems not identical |
+| tomshardware.com news (2024–2025) | short | 1–2 | Third-party test results | News only, no setup help |
+| servethehome.com DEG1 (Aug 2024) | medium | photos | Hands-on: power order, no hot plug, card compatibility | One dock only |
+
+Gap PConix fills: one page that explains OCuLink, the bandwidth maths (PCIe 4.0 x4 vs Thunderbolt 4/5 from Intel's brief), every published test result with its caveats, three docks and two mini PCs with prices from makers' stores or launch reports (dated), a 6-step safe setup, limits, a local AI section and a 7-question FAQ.
+
+**Built** (branch `draft/77-oculink-egpu`, not merged)
+- `src/content/guides/oculink-egpu.mdx`: guide, Mini PC & Homelab hub; about 2,190 words on the page, 3 tables, 11 sources.
+- Unsourced claims removed during checks (maker list cut to Minisforum and GMKtec; M.2 adapter wording softened; MS-01 slot wording matched to our MS-01 page).
+- Catalog entry (learn intent, Mini PC tag); related links from Minisforum MS-01 (plus an inline link), mini PC for emulation and best budget GPU for AI.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Prices: DEG1, DEG2 and UM890 Pro are Minisforum sale prices on 2026-12-05; AG02 and K12 are launch prices. Recheck before publishing. Anjam's review; photos; affiliate links if wanted; publishing on hold. On merge, link #77 with #64 MS-A1 (if it has OCuLink, check) and #66 GPU passthrough.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
