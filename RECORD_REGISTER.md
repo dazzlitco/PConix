@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-053 | 2026-12-05 | Draft: page #69 Proxmox port, login and network fixes | Ports, root@pam login, password reset, 6-step can't-connect checklist; branch `draft/69-proxmox-port-login`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-053 · 2026-12-05 · Draft: page #69 Proxmox default port, login and network fixes
+
+**Asked:** draft page #69 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "proxmox default port", "proxmox default username", "proxmox not showing up on network")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| vinchin.com default port (Nov 2026) | ~3,000 | 4 product screenshots | Port table, redirect and nginx methods, FAQ | Backup-product pitch; recommends editing Perl source; contradicts itself on changing the port |
+| vinchin.com username/password (Jul 2025) | ~1,200 | 4 product screenshots | Two reset methods | Mislabels init=/bin/bash as single-user mode; malformed firewall example; product pitch |
+| bobcares.com port 8006 (2023) | ~330 | 1 | Ranks for port 8006 | Archived; says the port can be changed "in the settings" (wrong) |
+| Proxmox wiki / forum threads | varies | few | Authoritative | Scattered across Ports, Firewall, Installation, Root Password Reset and forum threads |
+
+Gap PConix fills: one page answering all three searches from official sources: an at-a-glance table, the current port list (Firewall docs), why 8006 cannot be changed (staff) and the workarounds, ALLOW_FROM, the login steps, both official root password reset methods, and a 6-step can't-connect checklist (pveproxy test, ip a, interfaces, /etc/hosts, NIC renaming and pinning, cable, VPN), plus a 7-question FAQ.
+
+**Built** (branch `draft/69-proxmox-port-login`, not merged)
+- `src/content/guides/proxmox-port-login.mdx`: guide, Mini PC & Homelab hub; about 1,650 words, 2 tables, 11 sources.
+- Catalog entry; related links from Proxmox hardware requirements (plus an inline link), Proxmox vs Unraid, homelab ideas and best mini PC for a home server.
+- Fix during checks: description was 162 characters; shortened to 146.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots from a Proxmox host; publishing on hold. On merge, link with #63, #66 and the other Proxmox drafts.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
