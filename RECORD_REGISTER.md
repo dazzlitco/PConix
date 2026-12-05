@@ -1032,6 +1032,7 @@ Gap PConix fills: one tool with a coverage grid (with fast-swipe fill and "highl
 
 | ID | Date | Decision | Session |
 | --- | --- | --- | --- |
+| D-032 | 2026-12-05 | Expand #59 thin clients, #61 llama.cpp vs Ollama, #64 MS-A1 and #66 GPU passthrough about a month after they go live, guided by GSC impressions and queries; publish them at current length first | R-051 |
 | D-031 | 2026-12-04 | Batch 4 keywords capped at KD 20 (lead and cluster); Batch 4 remapped from 10-competitor research; supersedes D-030's list | R-039 |
 | D-030 | 2026-12-04 | Batch 4 = 25 pages (56–80) from Semrush data; build Priority A first; no tool that cannot measure honestly (mouse latency left out) | R-038 |
 | D-029 | 2026-12-04 | Disavow all 2,030 spam referring domains (domain-level); keep appleworld.today; re-check monthly | R-037 |
