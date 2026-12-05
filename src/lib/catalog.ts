@@ -43,6 +43,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Jellyfin vs Plex', href: '/mini-pc/jellyfin-vs-plex/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Which media server should you run?', live: true },
   { title: 'N100 vs N150', href: '/mini-pc/n100-vs-n150/', hub: 'mini-pc', intent: 'compare', tag: 'Mini PC', blurb: 'Is the newer low-power chip worth it?', live: true },
   { title: 'Proxmox vs Unraid', href: '/mini-pc/proxmox-vs-unraid/', hub: 'mini-pc', intent: 'compare', tag: 'Homelab', blurb: 'Which to run on a first home server.', live: true },
+  { title: 'Proxmox alternatives', href: '/mini-pc/proxmox-alternatives/', hub: 'mini-pc', intent: 'compare', tag: 'Homelab', blurb: 'XCP-ng, Hyper-V, free ESXi, Incus and more compared.', live: true },
   { title: 'Homelab ideas', href: '/mini-pc/homelab-ideas/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'What to run on your first home server.', live: true },
   { title: 'Proxmox hardware requirements', href: '/mini-pc/proxmox-hardware-requirements/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'What Proxmox needs to run well.', live: true },
   { title: 'TrueNAS hardware guide', href: '/mini-pc/truenas-hardware/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'Hardware choices for a TrueNAS box.', live: true },

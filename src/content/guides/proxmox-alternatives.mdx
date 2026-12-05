@@ -1,0 +1,181 @@
+---
+title: "Proxmox Alternatives: 7 Hypervisors Compared for a Homelab"
+description: "The best Proxmox alternatives for a homelab: XCP-ng, Hyper-V, free ESXi, Incus, Unraid, KVM and Harvester, with costs, limits and who each one suits."
+h1: "Proxmox alternatives: the best hypervisors for a homelab"
+lede: "XCP-ng is the closest free, open-source alternative to Proxmox. Hyper-V suits Windows users, Incus suits Linux users who want something lighter, and Unraid suits a storage-first server. Free ESXi still exists but has hard limits and no support."
+keyword: proxmox alternatives
+hub: mini-pc
+type: comparison
+published: 2026-12-05
+updated: 2026-12-05
+related: ["/mini-pc/proxmox-vs-unraid/", "/mini-pc/proxmox-hardware-requirements/", "/mini-pc/homelab-ideas/", "/mini-pc/best-mini-pc-home-server/"]
+faq:
+  - q: "What is the best alternative to Proxmox?"
+    a: "For a free, open-source hypervisor that runs on bare metal, XCP-ng is the closest match. If your server already runs Windows, Hyper-V is built into Windows 11 Pro. If you mainly want storage plus some apps and VMs, look at Unraid."
+  - q: "Is XCP-ng better than Proxmox?"
+    a: "Neither is better overall. Proxmox has built-in LXC containers, ZFS and Ceph, and a full web interface on every node. XCP-ng uses the Xen hypervisor and Xen Orchestra, which Lawrence Systems credits with stronger backup features such as S3 targets and automated restore testing. Proxmox is the easier start for most home users."
+  - q: "Is VMware ESXi still free?"
+    a: "Yes, but only one version. Broadcom offers ESXi 8.0 Update 3e as a free hypervisor, limited to 2 physical CPUs per host and 8 vCPUs per virtual machine, with no vCenter, no API management and no official support. Downloading it needs a Broadcom account."
+  - q: "Is Hyper-V free?"
+    a: "Hyper-V is included with Windows 10 and Windows 11 Pro and Enterprise, so there is no extra cost if you already have one of those editions. It is not available in Windows Home."
+  - q: "What is the best hypervisor for a homelab?"
+    a: "For most people it is Proxmox VE: free, open source, with VMs, Linux containers, backups and a web interface in one install. Choose XCP-ng if you prefer Xen and Xen Orchestra, Hyper-V if you live in Windows, and Unraid if storage comes first."
+  - q: "Can I run Harvester or Nutanix CE on a mini PC?"
+    a: "Usually not well. Harvester's own minimum for testing is 8 CPU cores, 32 GB of memory and a 250 GB SSD. Nutanix Community Edition is free for non-production labs only and needs registration; check its hardware requirements before trying it on a mini PC."
+  - q: "Can I move my virtual machines from Proxmox to another hypervisor?"
+    a: "Usually yes, by exporting or converting the VM disk to a format the other platform reads, but it takes planning. Test with one non-critical VM first and keep your Proxmox backups until the move is finished."
+sources:
+  - title: "XCP-ng docs: introduction"
+    url: "https://docs.xcp-ng.org/"
+  - title: "XCP-ng docs: releases (8.3 LTS)"
+    url: "https://docs.xcp-ng.org/releases"
+  - title: "Xen Orchestra docs: installation (XOA vs from sources)"
+    url: "https://xen-orchestra.com/docs/installation.html#from-the-sources"
+  - title: "Lawrence Systems: Proxmox vs XCP-ng 2026 comparison"
+    url: "https://forums.lawrencesystems.com/t/proxmox-vs-xcp-ng-2026-comparison/26421"
+  - title: "Broadcom KB 399823: ESXi 8.0 Update 3e free hypervisor"
+    url: "https://knowledge.broadcom.com/external/article/399823/free-version-of-vmware-esxi.html"
+  - title: "The Register: VMware revives its free ESXi hypervisor (Apr 2025)"
+    url: "https://www.theregister.com/2025/04/14/vmware_free_esxi_returns/"
+  - title: "Microsoft Learn: Hyper-V system requirements"
+    url: "https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/reference/hyper-v-requirements"
+  - title: "Linux Containers: What is Incus?"
+    url: "https://linuxcontainers.org/incus"
+  - title: "Unraid docs: Array overview"
+    url: "https://docs.unraid.net/unraid-os/using-unraid-to/manage-storage/array/overview"
+  - title: "Cockpit Project: virtual machines"
+    url: "https://cockpit-project.org/guide/195/feature-virtualmachines.html"
+  - title: "Harvester docs: hardware and network requirements (v1.9)"
+    url: "https://docs.harvesterhci.io/v1.9/install/requirements"
+  - title: "Nutanix: Community Edition 2.1 announcement"
+    url: "https://www.nutanix.com/blog/unveiling-nutanix-community-edition"
+  - title: "Proxmox: Proxmox VE 9.3 press release"
+    url: "https://proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-9-3"
+  - title: "Proxmox: Proxmox VE subscription pricing"
+    url: "https://proxmox.com/en/products/proxmox-virtual-environment/pricing"
+---
+
+## The short answer
+
+> **Proxmox VE** is still the best all-round free hypervisor for a home server. Look elsewhere if one of these fits you:
+>
+> - **XCP-ng** if you want another free, open-source bare-metal hypervisor, or you know XenServer.
+> - **Hyper-V** if the machine already runs Windows 11 Pro.
+> - **Incus** if you are comfortable with Linux and want a lighter tool for containers and VMs.
+> - **Unraid** if the server is mainly for storage and media, with some apps and VMs on the side.
+
+## Proxmox alternatives at a glance
+
+| Platform | Built on | Cost for a homelab | Best for |
+| --- | --- | --- | --- |
+| XCP-ng | Xen hypervisor | Free, open source; paid support from Vates | Closest Proxmox replacement |
+| Hyper-V | Windows | Included in Windows 10/11 Pro and Enterprise | Windows users |
+| VMware ESXi (free) | VMware ESXi 8.0 U3e | Free, with limits and no support | Learning VMware skills |
+| Incus | Linux (LXC and QEMU) | Free, open source (Apache 2.0) | Linux users, containers first |
+| Unraid | Linux, own NAS OS | Paid licence | Storage-first servers |
+| KVM + Cockpit | Any Linux distribution | Free, open source | A simple VM host you build yourself |
+| Harvester | Kubernetes (SUSE) | Free, open source | Bigger clusters, not mini PCs |
+
+For comparison, Proxmox VE is free and open source under the AGPLv3, with optional subscriptions from €120 per CPU socket per year. The current release is Proxmox VE 9.3, released November 25, 2026. Checked December 5, 2026.
+
+## Why look for a Proxmox alternative?
+
+Proxmox suits most home servers, but there are good reasons to choose something else:
+
+- **You want Windows on the host.** Proxmox replaces the operating system; Hyper-V lets you keep Windows and run VMs on top.
+- **You know another platform.** If your job uses VMware or XenServer, practising at home on the same tools makes sense.
+- **Storage matters more than VMs.** A NAS-first system like Unraid makes drive management easier.
+- **You want something lighter.** Incus or plain KVM on a normal Linux install has fewer moving parts.
+- **You want to learn Kubernetes.** Harvester runs VMs on top of Kubernetes, which Proxmox does not.
+
+## 1. XCP-ng: the closest alternative
+
+XCP-ng is "a community-driven Open Source project, backed by Vates", built around the Xen hypervisor. It began in 2010 as an open-source version of Citrix XenServer. The current version is **XCP-ng 8.3 LTS**, released October 7, 2024, and supported until November 30, 2028. The next release will be 9.0.
+
+You install it on the bare machine, like Proxmox. The big difference is management: XCP-ng is meant to be managed through **Xen Orchestra**, a separate web app. You can use Vates' ready-made appliance (XOA), which has QA, support and paid plans, or build Xen Orchestra from its source code, which Vates says comes with no pro support or QA.
+
+**Good:** free and open source, a mature enterprise hypervisor, strong backups in Xen Orchestra.
+**Not so good:** no built-in containers (run Docker in a VM), no built-in ZFS or Ceph management, and one more piece of software to set up and update.
+
+### XCP-ng vs Proxmox
+
+| | Proxmox VE | XCP-ng |
+| --- | --- | --- |
+| Hypervisor | KVM/QEMU | Xen |
+| Base system | Debian Linux | Minimal host OS controlled by Vates |
+| Management | Web interface built into every node | Xen Orchestra (separate appliance or source build) |
+| Containers | LXC built in | None built in; run Docker in a VM |
+| Storage | ZFS and Ceph built in | XOSTOR for shared storage; ZFS only at host or command-line level |
+| Backups | Built in, plus Proxmox Backup Server | Xen Orchestra: more targets including S3 and Azure, automated restore testing |
+| Licence | Open source (AGPLv3) | Open source |
+| Paid support | Proxmox subscriptions | Vates subscriptions |
+
+Architecture, storage and backup points from Lawrence Systems' 2026 comparison.
+
+For a first home server, Proxmox is simpler because everything is in one install. XCP-ng is worth choosing if you like Xen Orchestra's backup tools or want to match a work environment.
+
+## 2. Hyper-V: for Windows users
+
+Hyper-V is Microsoft's hypervisor, built into **Windows 10 and Windows 11 Pro and Enterprise**. It is not available in Windows Home. Microsoft lists the requirements as a 64-bit processor with second-level address translation (SLAT), VM Monitor Mode extensions and at least 4 GB of memory, plus enough for every VM you run at once.
+
+**Good:** no extra cost if you have Windows Pro, excellent for Windows guests, and the machine stays a normal Windows PC.
+**Not so good:** Hyper-V Manager is basic for a server, there are no Linux containers like Proxmox's LXC, and Windows updates and reboots affect every VM.
+
+It is a good fit for a desktop or mini PC that you also use as a PC, or for anyone practising Windows Server skills.
+
+## 3. VMware ESXi (free edition): for VMware skills
+
+Broadcom ended free ESXi in early 2024, then quietly brought back one version in April 2025, as The Register reported: **ESXi 8.0 Update 3e** as a free hypervisor. Its limits, from Broadcom's knowledge base:
+
+- Up to 2 physical CPUs per host and 8 vCPUs per virtual machine.
+- No vCenter Server, vMotion, HA or DRS.
+- API management not supported (read-only at best), so many backup tools will not work.
+- No official Broadcom support, and you download it through a Broadcom account.
+
+**Good:** the same ESXi used in many businesses, useful if your job is VMware.
+**Not so good:** only this one release is offered free, there is no support, and without the API many backup tools cannot protect your VMs. For a new homelab, it is hard to recommend over Proxmox or XCP-ng.
+
+## 4. Incus: lighter containers and VMs on Linux
+
+Incus is "a next-generation system container, application container, and virtual machine manager", created as a community fork of Canonical's LXD and now maintained by many of LXD's original developers. It is free software under the Apache 2.0 licence and runs on any recent Linux distribution. The current long-term release, **Incus 6.0 LTS**, is supported until June 2029.
+
+Instead of replacing your operating system, you install Incus on Debian, Ubuntu or another distribution, then create containers and VMs from the command line or its API.
+
+**Good:** very light, excellent for Linux containers, containers and VMs can share the same storage and networks, and your host stays a normal Linux system.
+**Not so good:** command line first, so it suits people already comfortable with Linux. It is less suited to Windows-heavy labs than Proxmox.
+
+## 5. Unraid: when storage comes first
+
+Unraid is a paid NAS operating system that also runs Docker apps and virtual machines. Its main array lets you mix drives of different sizes and add them one at a time, which Proxmox's ZFS does not handle as flexibly.
+
+**Good:** easy app installs, flexible storage, a friendly web interface.
+**Not so good:** a paid licence, slower main-array writes, and no clustering.
+
+We compare the two in detail in [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/).
+
+## 6. KVM with Cockpit: build your own
+
+Proxmox itself uses KVM, the virtualization built into the Linux kernel. You can use KVM directly on any Linux server with libvirt, and add **Cockpit**, a web console whose Virtual Machines page manages VMs through libvirt.
+
+**Good:** no special distribution, nothing extra to license, and you learn standard Linux tools.
+**Not so good:** no built-in backup scheduler, clustering or container manager like Proxmox's. You assemble those yourself.
+
+This suits a single machine that mainly runs a couple of VMs alongside other Linux services.
+
+## 7. Harvester (and Nutanix CE): for bigger labs
+
+**Harvester** is SUSE's open-source platform for running VMs on Kubernetes. It is interesting if you want to learn cloud-style infrastructure, but it needs serious hardware: its own minimum for testing is **8 CPU cores, 32 GB of memory and a 250 GB SSD** per node, and 16 cores and 64 GB for production. Most mini PCs fall short.
+
+**Nutanix Community Edition** is a free version of Nutanix's platform with the AHV hypervisor, for learning only: Nutanix says it cannot be used for production and needs registration to download.
+
+## Which hypervisor should you choose?
+
+1. **First home server or mini PC, want everything in one place:** stay with [Proxmox VE](/mini-pc/proxmox-hardware-requirements/).
+2. **Want a free alternative with strong backups:** XCP-ng with Xen Orchestra.
+3. **The machine is also your Windows PC:** Hyper-V.
+4. **Comfortable with Linux, mostly containers:** Incus.
+5. **Mostly storage and media:** Unraid.
+6. **Learning for a VMware job:** free ESXi, knowing its limits.
+7. **Learning Kubernetes on big hardware:** Harvester.
+
+Whatever you choose, check the hardware first. Our [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/) picks all run Proxmox and the Linux-based alternatives above, and our [homelab ideas](/mini-pc/homelab-ideas/) list covers what to run once it is set up.

@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-062 | 2026-12-05 | Draft: page #78 Proxmox alternatives | Seven hypervisors compared for a homelab, plus an XCP-ng vs Proxmox table; branch `draft/78-proxmox-alternatives`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-062 · 2026-12-05 · Draft: page #78 Proxmox alternatives
+
+**Asked:** draft page #78 with a competitor review, review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "proxmox alternatives", "xcp-ng vs proxmox", "best hypervisor")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| virtualizationhowto.com, 8 hypervisors (Aug 2026) | ~2,000 | 7 screenshots | Current; covers enterprise options | Opinion only; no FAQ; no free ESXi status; little for mini PCs |
+| virtualizationhowto.com, 10 alternatives (Jun 2024) | ~1,500–2,000 | ~10 | Wide list | Outdated; mixes in public clouds; generic pros and cons |
+| wundertech.net, XCP-ng vs Proxmox (updated Nov 2026) | ~3,000–3,500 | 5 screenshots | Detailed side-by-side | Two products only; author leans Proxmox; few sources; no FAQ |
+| Lawrence Systems forum (Jan 2026) | medium | tables | Expert XCP-ng vs Proxmox detail | Forum post, two products only |
+| Capterra, G2, AlternativeTo, TrustRadius | lists | – | – | Enterprise software lists, not homelab advice |
+
+Gap PConix fills: a homelab-focused list of seven options with cost, limits and who each suits; current facts from each maker (XCP-ng 8.3 LTS to 2028-11-30, free ESXi 8.0 U3e limits, Hyper-V editions and requirements, Incus 6.0 LTS to June 2029, Harvester minimums); an XCP-ng vs Proxmox table (targets "xcp-ng vs proxmox"); a "which hypervisor" list (targets "best hypervisor"); 7-question FAQ; 15 sources.
+
+**Built** (branch `draft/78-proxmox-alternatives`, not merged)
+- `src/content/guides/proxmox-alternatives.mdx`: comparison, Mini PC & Homelab hub; about 1,940 words on the page, 2 tables, 15 sources.
+- Unsourced claims removed during checks (ESXi network card claim; Nutanix CE hardware claim; Incus clustering wording matched to its docs). Description shortened to 149 characters after the schema check failed at 161.
+- Catalog entry (compare intent, Homelab tag); related links from Proxmox vs Unraid (plus an inline link in its "Which should you choose" list), Proxmox hardware requirements and homelab ideas.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots; publishing on hold. On merge, link #78 with #76 Proxmox vs Docker, #62 HexOS and #70 pfSense vs OPNsense where useful. Recheck free ESXi status and XCP-ng 9.0 before publishing.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
