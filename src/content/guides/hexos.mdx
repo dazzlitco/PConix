@@ -1,0 +1,201 @@
+---
+title: "HexOS Explained: Price, Requirements and TrueNAS Link"
+description: "What HexOS is, how it sits on TrueNAS, what each plan costs, the hardware it needs, how to install it, and how it compares with TrueNAS and Unraid."
+h1: "HexOS explained: the easy home server OS built on TrueNAS"
+lede: "HexOS is a paid home server operating system from Eshtek. It installs TrueNAS SCALE underneath and puts a simpler interface on top, so you can set up storage, apps, virtual machines and backups without learning TrueNAS. Version 1.0 shipped in April 2026. Plans start at $39 a year, or $299 once for Lifetime ($199 until December 31, 2026)."
+keyword: hexos
+hub: mini-pc
+type: guide
+published: 2026-12-04
+updated: 2026-12-04
+related: ["/mini-pc/truenas-hardware/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/best-mini-pc-home-server/", "/mini-pc/homelab-ideas/", "/tools/raid-calculator/", "/mini-pc/mini-pc-for-jellyfin/"]
+faq:
+  - q: "What is HexOS?"
+    a: "A home server operating system made by Eshtek. It is built on TrueNAS SCALE and OpenZFS, and replaces TrueNAS's admin screens with a simpler interface called the Command Deck for storage, folders, apps, virtual machines and backups."
+  - q: "Is HexOS free?"
+    a: "No. Every plan is paid: Personal is $39 a year for up to four drives, Home is $99 a year with no drive limit, Lifetime is $299 once ($199 until December 31, 2026), and Professional is $249 a year with priority support. HexOS also offers a 30-day refund. TrueNAS Community Edition, which HexOS is built on, is free."
+  - q: "Is HexOS just TrueNAS?"
+    a: "It runs on TrueNAS SCALE. HexOS calls itself the orchestration layer on top: it sets up pools, apps and backups for you, and the full TrueNAS interface is still there underneath if you need it."
+  - q: "What hardware does HexOS need?"
+    a: "An Intel or AMD x86 processor with at least two cores and SSE4.2 and POPCNT support (four cores for virtual machines), 8 GB of RAM, a dedicated SSD of at least 20 GB to boot from, and separate drives for your files. ARM processors are not supported."
+  - q: "Does HexOS work without the internet?"
+    a: "Since version 1.0, the management interface (HexOS Local) runs on your own server, and when you are on the same network the browser is redirected to it. You still sign in through deck.hexos.com. HexOS does not say on its pricing or FAQ pages exactly what works with no internet at all."
+  - q: "What happens if my HexOS subscription ends?"
+    a: "HexOS says your data stays where it is. Installing apps and VMs, Buddy Backup, alerts and support pause until you renew, and the TrueNAS interface is still available underneath."
+  - q: "Can I install HexOS on my existing TrueNAS server?"
+    a: "Yes. HexOS says every plan can be installed from its ISO or as an app on an existing TrueNAS system."
+sources:
+  - title: "HexOS: Pricing (checked 4 Dec 2026)"
+    url: "https://hexos.com/pricing"
+  - title: "HexOS: Your hardware (requirements)"
+    url: "https://hexos.com/hardware"
+  - title: "HexOS: FAQ"
+    url: "https://hexos.com/faq"
+  - title: "HexOS: Features"
+    url: "https://hexos.com/features"
+  - title: "HexOS: Apps catalog"
+    url: "https://hexos.com/apps"
+  - title: "HexOS: Anywhere remote access"
+    url: "https://hexos.com/anywhere"
+  - title: "HexOS: Terms of Service (refunds, transfers)"
+    url: "https://hexos.com/terms"
+  - title: "HexOS Docs: Install HexOS"
+    url: "https://docs.hexos.com/getting-started/installation/InstallGuide"
+  - title: "HexOS Docs blog: HexOS 1.0 Has Arrived (2 Apr 2026)"
+    url: "https://docs.hexos.com/blog/2026-04-02"
+  - title: "TrueNAS: Powered by TrueNAS launches with HexOS (31 Jul 2024)"
+    url: "https://truenas.com/blog/powered-by-truenas-hexos"
+  - title: "TrueNAS: Community Edition"
+    url: "https://www.truenas.com/truenas-community-editions/"
+  - title: "Unraid: New pricing"
+    url: "https://unraid.net/blog/new-pricing"
+  - title: "NAS Compares: HexOS gets some big updates, is it worth $299 yet? (Nov 2026)"
+    url: "https://nascompares.com/2026/11/16/hexos-gets-big-nas-software-updates-is-it-worth-299-yet/"
+  - title: "Lawrence Systems forum: I tried HexOS (Dec 2024 discussion)"
+    url: "https://forums.lawrencesystems.com/t/i-tried-hexos-and-its-not-for-me-youtube-release/23267"
+---
+
+## How we checked
+
+> We have not installed HexOS ourselves. Prices, plans, requirements and features on this page come from HexOS's own website and documentation, checked on December 4, 2026, plus TrueNAS's announcement and published reviews. Prices change, especially around sales, so check the [HexOS pricing page](https://hexos.com/pricing) before you buy.
+
+## HexOS at a glance
+
+| | |
+| --- | --- |
+| Made by | Eshtek Inc. |
+| Built on | TrueNAS SCALE and OpenZFS |
+| Stable release | 1.0, April 2, 2026 |
+| Cheapest plan | Personal, $39 a year (4 drives) |
+| One-time option | Lifetime, $299 ($199 until Dec 31, 2026) |
+| Runs on | Intel or AMD x86 PCs; no ARM |
+| Minimum RAM | 8 GB |
+| Boot drive | Dedicated SSD, 20 GB or more |
+| Refunds | 30 days |
+
+## What HexOS is
+
+HexOS is a home server operating system for people who want to store photos, media and files, and run apps such as Plex, Jellyfin or Immich, without learning a storage system's admin screens. Its own description is "a home server OS" aimed at users with no IT experience.
+
+Under the surface it is TrueNAS. TrueNAS announced HexOS on July 31, 2024 as the first partner in its "Powered by TrueNAS" program: TrueNAS provides the storage foundation, and Eshtek, co-founded by Jonathan Panozzo, builds the easier interface. HexOS calls itself "the orchestration layer on top" of TrueNAS. When you install it, the installer even asks for a password for the TrueNAS admin user, and HexOS says "the TrueNAS UI is always there" for deeper settings.
+
+What you see day to day is the **Command Deck**, a browser dashboard that works on a computer, tablet or phone.
+
+### From beta to 1.0
+
+| Date | Milestone |
+| --- | --- |
+| July 31, 2024 | Announced as the first "Powered by TrueNAS" partner |
+| April 2, 2026 | HexOS 1.0: HexOS Local, support for TrueNAS SCALE 25.10, apps overhaul |
+| September 3, 2026 | Installer version 25.10.7 (current on the install guide) |
+| November 24, 2026 | Buddy Backups and virtual machines out of beta |
+
+The biggest change in 1.0 was **HexOS Local**. Before it, every click went through HexOS's servers. Since 1.0, the interface is hosted on your own server, and when you are on the same network the browser is sent there automatically. You still sign in at deck.hexos.com.
+
+## What HexOS does
+
+- **Storage:** sets up a pool for you, or lets you choose the layout. One drive has no redundancy, two drives are mirrored, and three or more make an expandable RAIDZ pool. Drive Certification tests new drives before use. Mixing drive sizes is not supported yet; HexOS sponsors ZFS AnyRaid to add it.
+- **Folders:** shared folders you can open from Windows Explorer or macOS Finder, use for Windows Backup or Time Machine, and manage from a browser. "Bring Over" copies files in from cloud storage, another NAS or external drives.
+- **Apps:** a curated catalog of 111 apps on the day we checked, including Plex, Jellyfin, Immich, Nextcloud, Vaultwarden, Pi-hole, Ollama and game servers such as Minecraft. Apps install in a few clicks and are backed up nightly.
+- **Virtual machines:** create a VM, control it from a web client (including on a phone) and pass hardware through to it. VMs need a four-core processor.
+- **Buddy Backup:** encrypted backups to a friend's HexOS server while you store theirs, with restores of a folder or a whole server.
+- **Health:** a Hardware Advisor that checks your parts against known issues, drive checks and on-demand diagnostics.
+
+## How much HexOS costs
+
+HexOS says the software is the same on every plan; the plans differ in drive limit, remote access and support. Prices below were on the HexOS pricing page on December 4, 2026, during a holiday sale that ends December 31, 2026.
+
+| Plan | Regular price | Sale to Dec 31, 2026 | Drives | Anywhere |
+| --- | --- | --- | --- | --- |
+| Personal | $39 a year | $29 first year | Up to 4 | Included |
+| Home | $99 a year | $69 first year | No cap | Included |
+| Lifetime | $299 once | $199 once | No cap | $29 a year extra |
+| Professional | $249 a year | $199 first year | No cap | Included |
+
+Every plan covers **one server**. A few details worth knowing:
+
+- Professional adds priority support through a private ticket. The other plans get public support from the HexOS team on Discord.
+- Personal counts drives, not terabytes: up to four drives in pools, of any size. Spare drives that are not in a pool do not count.
+- You can move up from Personal or Home at any time, prorated. Professional is for commercial use and cannot be switched to another plan.
+- If a subscription ends, HexOS says your data stays put. Installing apps and VMs, Buddy Backup, alerts and support pause until you renew, and the TrueNAS interface is still there.
+- Licenses cannot be given to another person, but you can move one to new hardware after disconnecting the old server. Every purchase has a 30-day refund.
+
+**Which plan makes sense?** At regular prices, Lifetime ($299) costs about what Home costs over three years ($297). If you plan to keep the server longer than that and do not need remote access, Lifetime is cheaper. If you want HexOS Anywhere, Lifetime plus the $29 add-on is $328 for the first year and $29 a year after that.
+
+## Hardware requirements
+
+From HexOS's hardware page:
+
+| Part | Minimum |
+| --- | --- |
+| Processor | Intel or AMD x86, 2 cores, with SSE4.2 and POPCNT; 4 cores for virtual machines |
+| Memory | 8 GB |
+| Boot drive | Dedicated SSD, 20 GB or more, separate from your storage drives |
+| Storage drives | 1 to try it, 2 for a mirror, 3 or more for an expandable pool |
+| Installer | 8 GB or larger USB stick |
+| Not supported | ARM processors |
+
+HexOS also recommends:
+
+- CMR hard drives rather than SMR.
+- Avoiding QLC and DRAM-less SSDs in a storage pool, because they slow down under long writes.
+- Drives of the same size in a pool.
+- Not using USB drives as main storage.
+
+These match TrueNAS's own advice. See our [TrueNAS hardware guide](/mini-pc/truenas-hardware/) for RAM sizing and ECC.
+
+You can use a TrueNAS server, a PC you build, an old desktop with a small SSD and a couple of data drives added, or another brand's NAS if it has an Intel or AMD processor and lets you into the BIOS. A **mini PC** works if it meets the list above, but remember the boot SSD must be separate from your data drives, so check how many drives it can hold. Our [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/) page lists the drive slots in each pick. To see how much space a mirror or RAIDZ pool gives you, use the [RAID calculator](/tools/raid-calculator/).
+
+## How to install HexOS
+
+From the official install guide:
+
+1. **Buy a license.** You will need it to claim the server.
+2. **Make the installer.** Use HexOS Imager (Windows, macOS or Linux) to download, verify and write HexOS to an 8 GB or larger USB stick. Balena Etcher also works; the guide says not to use Rufus.
+3. **Boot the server from the USB** in UEFI mode, with a display, keyboard and an Ethernet cable connected. You may need to change the boot order or turn off Secure Boot.
+4. **Choose Install/Upgrade** and select the boot SSD. Everything on it is erased, and it cannot be used for storage.
+5. **Set the TrueNAS admin password** and keep it safe; you need it for the TrueNAS interface and for recovery.
+6. **Reboot, then open deck.hexos.com** in a browser on another computer to claim and set up the server.
+
+Already run TrueNAS? HexOS can also be installed as an app on an existing TrueNAS system.
+
+## HexOS Anywhere: remote access
+
+HexOS Anywhere lets you open your apps away from home without forwarding ports on your router or installing a VPN app. Traffic goes through HexOS's relay inside an encrypted WireGuard tunnel, so your home IP address is not exposed. You switch it on per app, and each app gets a password or 6-digit PIN by default. You can block countries or IP ranges at the relay.
+
+It is included with Personal, Home and Professional, and costs $29 a year per server with Lifetime.
+
+## HexOS vs TrueNAS vs Unraid
+
+| | HexOS | TrueNAS Community Edition | Unraid |
+| --- | --- | --- | --- |
+| Price | $39–$249 a year, or $299 once | Free | $49 Starter, $109 Unleashed, $249 Lifetime |
+| Built on | TrueNAS SCALE, ZFS | ZFS | Its own array (mixed drive sizes) |
+| Mixed drive sizes | Not supported yet (AnyRaid in development) | Allowed, but each vdev is limited by its smallest drive | Yes, in the array |
+| Interface | Command Deck, TrueNAS UI underneath | TrueNAS UI | Unraid web UI |
+
+Unraid prices are from its own pricing announcement; Starter and Unleashed include a year of updates. TrueNAS describes Community Edition as free and "open core". If you are weighing a hypervisor too, see [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/).
+
+## Pros and cons
+
+**Pros**
+- The simplest way to get ZFS storage, apps and backups running, with the TrueNAS interface still available.
+- One-click apps that HexOS curates and backs up.
+- Remote access without port forwarding on most plans.
+- Buddy Backup gives an off-site copy without a cloud storage bill.
+- Works on ordinary x86 hardware, including old PCs.
+
+**Cons**
+- You pay for software built on a free system. When the beta launched, some forum users called it a paid front end on free software; Lawrence Systems' Tom Lawrence defended its funding and development work in the same thread.
+- Sign-in still goes through deck.hexos.com, even with HexOS Local.
+- Personal is limited to four drives; Lifetime pays extra for remote access.
+- No mixed drive sizes yet.
+- Newer than TrueNAS or Unraid. NAS Compares, in November 2026, said long-term backup and restore reliability and Buddy Backup restores are still to be proven.
+
+## Who should use HexOS?
+
+- **Use HexOS** if you want a NAS with apps on your own hardware, do not want to learn TrueNAS, and are happy to pay for the easier experience.
+- **Use TrueNAS directly** if you are comfortable with its interface and want the same ZFS foundation for free.
+- **Use Unraid** if you have drives of different sizes and want to use them all in one array today.
+
+Planning what to run on it? See our [homelab ideas](/mini-pc/homelab-ideas/) and [mini PC for Jellyfin](/mini-pc/mini-pc-for-jellyfin/) guides.
