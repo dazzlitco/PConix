@@ -1,0 +1,82 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import BacklightBleedTest from '@/tools/backlight-bleed-test/BacklightBleedTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Backlight Bleed Test: Check Your Monitor for Light Bleeding"
+  description="Free monitor bleed test: full-screen black and dark gray screens to spot backlight bleed, IPS glow and clouding, with what monitor makers say is normal."
+  h1="Backlight bleed test"
+  intro="Fill your screen with black and very dark grays to see whether light leaks in at the edges and corners. Run it twice: once in your normal lighting, then in a dark room. Below, see how to tell bleed from IPS glow and what Dell, Acer and BenQ consider normal."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Backlight bleed test' }]}
+  relatedTools={liveLinks(['/tools/dead-pixel-test/', '/tools/refresh-rate-test/', '/tools/ppi-calculator/'])}
+  faq={[
+    { q: 'What is backlight bleed?', a: 'Light from the screen\'s backlight escaping around the edges or corners of an LCD panel, so black areas look gray or bright near the frame. It is easiest to see on a black screen in a dark room. OLED screens have no backlight, so they do not have it.' },
+    { q: 'How do I test my monitor for backlight bleed?', a: 'Open this page on the screen, press Start full screen and look at the edges and corners on the black pattern. Do it once with your usual room lighting and brightness, then again in a dark room. Move your head: a glow that changes with your viewing angle is IPS glow; patches that stay put are bleed.' },
+    { q: 'Is some backlight bleed normal?', a: 'Yes, according to monitor makers. BenQ says light bleed occurs on all LCD monitors and its specifications allow some around the edges. Acer says it does not indicate a defect. Dell says some light leakage is expected on dark images in dark rooms, and tests its monitors at 150 lux of room light (70 lux for gaming monitors).' },
+    { q: 'What is the difference between backlight bleed and IPS glow?', a: 'IPS glow is a property of IPS panels: BenQ describes it as brightness that changes with viewing angle and distance, so it shifts as you move. Backlight bleed is light leaking at the edges, which stays in the same place. Moving your head while looking at the black screen is the quickest way to tell them apart.' },
+    { q: 'Can backlight bleed be fixed?', a: 'Not completely, according to Acer and BenQ. You can make it less noticeable by lowering the brightness, adding light in the room and using lighter themes. Avoid pressing on the panel or loosening its frame, which can damage it and may affect your warranty.' },
+    { q: 'Should I return a monitor with backlight bleed?', a: 'If you only see it on a black screen in a dark room, makers treat it as normal. If it is obvious in everyday use with the lights on, or one unit is clearly worse than another of the same model, contact the seller or the maker. Dell asks for a photo of the problem when you do.' },
+    { q: 'Does this test work on laptops, TVs and phones?', a: 'Yes, on any screen with a browser. It is most useful for LCD screens; OLED screens should show a fully black image with no bleed at all.' },
+  ]}
+>
+  <BacklightBleedTest slot="tool" />
+
+  <h2 style="margin-top:0">How to test for backlight bleed</h2>
+  <ol>
+    <li><strong>Clean the screen</strong> so dust and smudges are not mistaken for light.</li>
+    <li><strong>First pass, normal conditions:</strong> leave your room lights as you usually have them and the monitor at your usual brightness. Press <strong>Start full screen</strong> on the black pattern and look at the edges and corners. This is what you will see day to day.</li>
+    <li><strong>Second pass, worst case:</strong> turn the lights off, wait a minute for your eyes to adjust, and run it again. Raise the brightness if you want to see the most bleed the panel can show.</li>
+    <li><strong>Move your head</strong> left, right, up and down. Note what moves (glow) and what stays put (bleed).</li>
+    <li><strong>Step through the dark grays.</strong> Patches that are still visible on 10% or 25% gray show up in dark games and films too.</li>
+    <li><strong>Sit at your normal distance</strong> and look straight at the center before judging. Leaning close or looking from an angle exaggerates both bleed and glow.</li>
+  </ol>
+  <p>A phone photo can help you show the problem to a seller, but cameras can brighten dark scenes, so judge by eye first.</p>
+
+  <h2>Bleed, IPS glow or clouding?</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:520px">
+      <caption class="sr-only">How to tell backlight bleed, IPS glow and clouding apart</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">Likely cause</th><th scope="col">When you move your head</th></tr></thead>
+      <tbody>
+        <tr><td>Bright patches along the edges or in the corners</td><td>Backlight bleed</td><td>Stays in the same place</td></tr>
+        <tr><td>A glow, often in the corners, on an IPS screen</td><td>IPS glow</td><td>Changes or moves with your viewing angle</td></tr>
+        <tr><td>Uneven, blotchy patches away from the edges</td><td>Clouding (uneven black)</td><td>Mostly stays in place</td></tr>
+        <tr><td>Pure black everywhere</td><td>No bleed, or an OLED screen</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>BenQ describes IPS glow as inconsistent brightness seen from different angles and distances, and says it is exclusive to IPS panels and cannot be fully removed. Backlight bleed affects LCD screens of every panel type.</p>
+
+  <h2>How much bleed is normal?</h2>
+  <p>Monitor makers agree that some bleed is normal on LCD screens:</p>
+  <ul>
+    <li><strong>Dell</strong> says some light leakage is to be expected on dark images in dark rooms, and that such monitors are within specification. It recommends not judging in a dark room: Dell checks standard monitors at 150 lux of room light and gaming monitors at 70 lux.</li>
+    <li><strong>BenQ</strong> says light bleed occurs on all LCD monitors, mostly comes from manufacturing, and that its specifications allow some bleed around the edges, especially on slim, frameless and curved designs.</li>
+    <li><strong>Acer</strong> says bleed does not indicate a defect and should not be noticeable in normal use with some light in the room.</li>
+  </ul>
+  <p>A practical rule from those statements: if you only see bleed on a black screen in a dark room, it is normal. If it shows up in everyday use with the lights on, or your unit is clearly worse than another of the same model, it is worth raising with the seller or maker.</p>
+
+  <h2>How to make backlight bleed less noticeable</h2>
+  <ol>
+    <li><strong>Lower the brightness</strong> in the monitor's menu. BenQ also suggests lowering gamma.</li>
+    <li><strong>Add some light to the room,</strong> such as a lamp behind the monitor. Both Acer and BenQ suggest more ambient light.</li>
+    <li><strong>Use lighter backgrounds and themes</strong> where you can (Acer).</li>
+    <li><strong>For IPS glow,</strong> adjust the monitor's height and tilt and sit a little farther back (BenQ).</li>
+    <li><strong>Leave the panel alone.</strong> Pressing on the screen or loosening the frame screws, which some forums suggest, can damage the panel and may affect your warranty.</li>
+  </ol>
+
+  <h2>Returning or claiming warranty</h2>
+  <ul>
+    <li><strong>Test as soon as the screen arrives.</strong> Return windows are usually shorter than warranties.</li>
+    <li><strong>Describe it under normal conditions:</strong> whether you see it in everyday use, at what brightness, and with what room lighting.</li>
+    <li><strong>Include a photo.</strong> Dell asks for an image of the fault, and suggests comparing with another monitor of the same model if you can.</li>
+    <li><strong>Check the screen for bad pixels too</strong> with the <a href="/tools/dead-pixel-test/">dead pixel test</a>, so you can report everything at once.</li>
+  </ul>
+
+  <h2>How this test works</h2>
+  <p>The test fills the whole screen with pure black (0%), very dark grays (5% and 10%) or a 25% gray, drawn by your browser. The black pattern with a small white cross gives your eyes a point to focus on. The on-screen hint and the mouse pointer hide after a moment so nothing bright stays on screen. Nothing leaves your browser. Turn off night light or blue-light filters and any dynamic contrast or local dimming effects you want to judge separately, because they change how dark scenes look.</p>
+  <p>Shopping for a new screen? Check its pixel density with the <a href="/tools/ppi-calculator/">PPI calculator</a>.</p>
+
+  <p class="small muted">Sources: <a href="https://www.dell.com/support/article/en-in/sln304886" rel="nofollow">Dell, Troubleshooting light leakage or light bleeding</a> (updated May 2026); <a href="https://www.benq.com/en-us/support/faq/0122012.html" rel="nofollow">BenQ, What is backlight bleed</a>; <a href="https://www.benq.com/en-us/support/faq/0122015.html" rel="nofollow">BenQ, What is IPS glow</a>; <a href="https://community.acer.com/kb/articles/82-troubleshooting-backlight-bleeding-and-light-leakage" rel="nofollow">Acer, Troubleshooting backlight bleeding and light leakage</a>. Checked December 5, 2026.</p>
+</ToolLayout>

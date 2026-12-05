@@ -1,0 +1,108 @@
+---
+/**
+ * Backlight bleed test: full-screen black and very dark grays, with an optional
+ * center cross. The hint and the mouse pointer hide after a moment so nothing
+ * bright is left on screen while you look at the edges.
+ */
+import { BLEED_PATTERNS, grayHex } from './logic';
+---
+<div class="tool-shell blt">
+  <div class="tool-inputs">
+    <p class="lead">Press <strong>Start full screen</strong>, then click, tap, or press the arrow keys or space to change the pattern. Press <kbd>Esc</kbd> to stop.</p>
+    <div class="patterns" role="group" aria-label="Start with a pattern">
+      {BLEED_PATTERNS.map((p, i) => (
+        <button type="button" class="pattern" data-i={i} aria-label={`Show ${p.name} full screen`}>
+          <span class="chip" style={`background:${grayHex(p.level)}`}>{p.cross && <span class="mini-cross" aria-hidden="true"></span>}</span>
+          <span class="name">{p.name}</span>
+        </button>
+      ))}
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-primary" data-start>Start full screen</button>
+    </div>
+  </div>
+  <div class="tool-output">
+    <span class="label">What to look for</span>
+    <span class="tip"><strong>Bright patches at the edges or corners</strong> that stay in place when you move your head: backlight bleed.</span>
+    <span class="tip"><strong>A glow that changes as you move your head</strong> or change your viewing angle: IPS glow.</span>
+    <span class="tip"><strong>Uneven, cloudy patches across the middle:</strong> clouding (uneven black).</span>
+    <span class="tip"><strong>Check twice:</strong> once with the room lights on at your usual brightness, then in a dark room.</span>
+  </div>
+  <div class="stage" data-stage hidden tabindex="-1" aria-label="Full screen bleed test. Click or press arrow keys to change pattern, Escape to exit.">
+    <span class="cross" data-cross hidden aria-hidden="true"></span>
+    <span class="hint" data-hint></span>
+  </div>
+</div>
+
+<script>
+  import { BLEED_PATTERNS, grayHex, hintColor, step } from './logic';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.blt')) {
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const hint = root.querySelector<HTMLElement>('[data-hint]')!;
+    const cross = root.querySelector<HTMLElement>('[data-cross]')!;
+    const n = BLEED_PATTERNS.length;
+    let i = 0;
+    let hintTimer: number | undefined;
+    let cursorTimer: number | undefined;
+
+    const showCursorBriefly = () => {
+      stage.classList.remove('no-cursor');
+      clearTimeout(cursorTimer);
+      cursorTimer = window.setTimeout(() => stage.classList.add('no-cursor'), 1500);
+    };
+
+    const paint = () => {
+      const p = BLEED_PATTERNS[i]!;
+      stage.style.background = grayHex(p.level);
+      cross.hidden = !p.cross;
+      hint.textContent = `${p.name} · ${i + 1}/${n} · click or → for next, Esc to exit`;
+      hint.style.color = hintColor(p.level);
+      hint.style.opacity = '1';
+      clearTimeout(hintTimer);
+      hintTimer = window.setTimeout(() => (hint.style.opacity = '0'), 2000);
+      showCursorBriefly();
+    };
+
+    const open = async (start = 0) => {
+      i = start; stage.hidden = false; paint(); stage.focus();
+      try { await stage.requestFullscreen?.(); } catch { /* the fixed overlay still covers the page */ }
+    };
+    const close = async () => {
+      stage.hidden = true;
+      if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch { /* ignore */ } }
+    };
+
+    root.querySelector('[data-start]')!.addEventListener('click', () => open(0));
+    root.querySelectorAll<HTMLButtonElement>('.pattern').forEach((b) => b.addEventListener('click', () => open(Number(b.dataset.i))));
+    stage.addEventListener('click', () => { i = step(i, 1, n); paint(); });
+    stage.addEventListener('mousemove', showCursorBriefly);
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { close(); return; }
+      if (['ArrowRight', 'ArrowDown', ' ', 'Enter'].includes(e.key)) { i = step(i, 1, n); paint(); e.preventDefault(); }
+      if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { i = step(i, -1, n); paint(); e.preventDefault(); }
+    });
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !stage.hidden) stage.hidden = true; });
+  }
+</script>
+
+<style>
+  .lead { font-size: 16px; line-height: 1.6; color: var(--color-text-body); margin: 0; }
+  .patterns { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .pattern { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); background: var(--color-surface); cursor: pointer; text-align: left; font: inherit; color: var(--color-text); min-height: 44px; }
+  .pattern:hover { border-color: var(--color-primary); }
+  .chip { position: relative; width: 36px; height: 28px; border-radius: 4px; border: 1px solid var(--color-border-strong); flex: none; }
+  .mini-cross { position: absolute; inset: 0; background: linear-gradient(var(--color-surface), var(--color-surface)) center / 1px 60% no-repeat, linear-gradient(var(--color-surface), var(--color-surface)) center / 60% 1px no-repeat; }
+  .name { font-size: 14px; line-height: 1.3; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tip { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--color-text-on-dark-muted); }
+  .tip strong { color: var(--color-text-on-dark); }
+  .stage { position: fixed; inset: 0; z-index: 1000; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+  .stage[hidden] { display: none; }
+  .stage.no-cursor { cursor: none; }
+  .cross { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; transform: translate(-50%, -50%); background: linear-gradient(#ffffff, #ffffff) center / 2px 100% no-repeat, linear-gradient(#ffffff, #ffffff) center / 100% 2px no-repeat; }
+  .cross[hidden] { display: none; }
+  .hint { margin-bottom: 24px; font-family: var(--font-mono); font-size: 14px; transition: opacity 0.4s; }
+  kbd { font-family: var(--font-mono); font-size: 0.9em; padding: 1px 6px; border: 1px solid var(--color-border-strong); border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { .hint { transition: none; } }
+</style>

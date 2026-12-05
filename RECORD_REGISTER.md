@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-055 | 2026-12-05 | Draft: page #71 Backlight bleed test | Full-screen black/dark-gray tool + makers' guidance on normal bleed; branch `draft/71-backlight-bleed-test`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-055 · 2026-12-05 · Draft: page #71 Backlight bleed test
+
+**Asked:** draft page #71 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "test bleeding monitor", "bleeding monitor test", "monitor bleed test", "backlight bleed test")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| webcammictest.com backlight bleed | ~1,000 | none | Black + two dark grays, bleed vs glow vs clouding, 6-question FAQ | Unsourced claims ("nearly every IPS glows", warranty, frame loosening) |
+| displayninja.com (Jun 2026) | ~300 | header + video | Brand recognition | Thin; unsourced 20–50% brightness; placeholder PDF link |
+| Dell / BenQ / Acer support | short | few | Official positions on what is normal | Not test tools |
+| darkblackscreen, codeitbro, others | short | few | Black screen | Thin |
+
+Gap PConix fills: a full-screen tool (black, black with center cross, 5%, 10%, 25% gray; hint and pointer auto-hide), a two-pass method (normal lighting first, per Dell's 150/70 lux guidance; then dark room), a bleed vs IPS glow vs clouding table, what Dell, BenQ and Acer say is normal, makers' tips to reduce it, and return/warranty steps, with a 7-question FAQ.
+
+**Built** (branch `draft/71-backlight-bleed-test`, not merged)
+- `src/tools/backlight-bleed-test/logic.ts` (grayHex, patterns, step, hintColor) with 4 tests; `BacklightBleedTest.astro`.
+- `src/pages/tools/backlight-bleed-test.astro`: about 1,360 visible words, 1 table, 4 official sources.
+- Catalog entry (Monitor tag); linked from the dead pixel test (related + inline), refresh rate test and PPI calculator.
+- Checks: build 0 errors; 76 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Chromium: full screen opens, arrows/click cycle patterns, cross toggles, hint and pointer hide after 2 s / 1.5 s, Esc closes; no console errors.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; photos; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
