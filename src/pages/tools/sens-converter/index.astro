@@ -24,7 +24,7 @@ const pairLinks = SENS_PAIRS.map((p) => ({ label: `${g[p.from]?.name ?? p.from} 
   h1="Sensitivity converter"
   intro="Convert your in-game sensitivity between games so your aim feels the same. Keep your mouse DPI; change only the game setting."
   crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Sensitivity converter' }]}
-  relatedTools={liveLinks(['/tools/edpi-calculator/', '/tools/double-click-test/', '/tools/refresh-rate-test/'])}
+  relatedTools={liveLinks(['/tools/mouse-button-test/', '/tools/edpi-calculator/', '/tools/double-click-test/', '/tools/refresh-rate-test/'])}
   faq={[
     { q: 'Does this match scoped or ADS sensitivity?', a: 'No. It matches hip-fire turn speed, the sensitivity used when you are not aiming down sights or scoped in. Each game handles scoped and ADS sensitivity with its own separate multipliers.' },
     { q: 'Should I change my mouse DPI?', a: 'No. Keep your DPI the same and change only the in-game value. DPI only matters for the cm/360 and eDPI figures, which describe your setup as a whole.' },

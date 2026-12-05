@@ -1,0 +1,154 @@
+---
+/**
+ * Mouse button test: press every button and scroll both ways inside the pad.
+ * The diagram lights up each part, and the panel counts presses, hold time,
+ * wheel steps and very short gaps (possible double clicks).
+ */
+import { CHECKS } from './logic';
+---
+<div class="tool-shell mbt">
+  <div class="tool-inputs">
+    <div class="pad" data-pad tabindex="0" role="application" aria-label="Mouse test area: press each mouse button and scroll the wheel here" aria-describedby="mbt-help">
+      <svg class="mouse" viewBox="0 0 200 300" aria-hidden="true">
+        <!-- body -->
+        <path class="shell" d="M100 10 C150 10 180 50 180 110 L180 200 C180 255 145 290 100 290 C55 290 20 255 20 200 L20 110 C20 50 50 10 100 10 Z" />
+        <!-- left and right buttons -->
+        <path class="part" data-part="left" d="M96 14 C56 16 26 50 25 108 L96 108 Z" />
+        <path class="part" data-part="right" d="M104 14 C144 16 174 50 175 108 L104 108 Z" />
+        <!-- wheel -->
+        <rect class="part" data-part="middle" x="88" y="38" width="24" height="48" rx="12" />
+        <path class="arrow" data-part="wheel-up" d="M100 22 L110 32 L90 32 Z" />
+        <path class="arrow" data-part="wheel-down" d="M100 102 L110 92 L90 92 Z" />
+        <!-- side buttons on the left flank -->
+        <rect class="part" data-part="forward" x="12" y="128" width="14" height="34" rx="5" />
+        <rect class="part" data-part="back" x="12" y="168" width="14" height="34" rx="5" />
+        <text x="40" y="150" class="tag">Forward</text>
+        <text x="40" y="190" class="tag">Back</text>
+      </svg>
+      <span class="small muted" id="mbt-help">Hover here, then press every button and scroll up and down. Right-click menus, middle-click scrolling and Back/Forward page changes are blocked inside this box.</span>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-secondary" data-reset>Reset</button>
+      <span class="small muted" data-lastevent aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Checks passed</span>
+    <span class="result" data-out="progress">0 / {CHECKS.length}</span>
+    <span class="label" data-out="verdict">Press each button and scroll both ways</span>
+    <div class="divider"></div>
+    <ul class="checks">
+      {CHECKS.map((c) => (
+        <li data-check={c.id}><span class="dot" aria-hidden="true"></span><span class="name">{c.name}</span><span class="count" data-count={c.id}>0</span></li>
+      ))}
+    </ul>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="stack" style="gap:4px"><span class="label">Last hold time</span><span class="stat" data-out="hold">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Possible double clicks</span><span class="stat" data-out="dbl">0</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { buttonFor, CHECKS, holdTime, progress, wheelDirection, type CheckId } from './logic';
+  import { clickStats } from '../screen-tests/logic';
+
+  const DOUBLE_MS = 80;
+
+  for (const root of document.querySelectorAll<HTMLElement>('.mbt')) {
+    const pad = root.querySelector<HTMLElement>('[data-pad]')!;
+    const lastEl = root.querySelector<HTMLElement>('[data-lastevent]')!;
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const part = (id: string) => root.querySelector<SVGElement>(`[data-part="${id}"]`);
+
+    let seen: Partial<Record<CheckId, number>> = {};
+    let downAt: Partial<Record<string, number>> = {};
+    let presses: Record<string, number[]> = {};
+
+    const render = () => {
+      const p = progress(seen);
+      out('progress', `${p.done} / ${p.total}`);
+      out('verdict', p.done === p.total ? 'Every button and both scroll directions work' : `Still to test: ${p.missing.map((m) => CHECKS.find((c) => c.id === m)!.name).join(', ')}`);
+      for (const c of CHECKS) {
+        const n = seen[c.id] ?? 0;
+        root.querySelector(`[data-count="${c.id}"]`)!.textContent = String(n);
+        root.querySelector(`[data-check="${c.id}"]`)!.classList.toggle('ok', n > 0);
+        part(c.id)?.classList.toggle('seen', n > 0);
+      }
+      const dbl = Object.values(presses).reduce((s, t) => s + clickStats(t, DOUBLE_MS).suspect, 0);
+      out('dbl', String(dbl));
+    };
+
+    const flash = (id: string, on: boolean) => part(id)?.classList.toggle('active', on);
+
+    pad.addEventListener('mousedown', (e) => {
+      const id = buttonFor(e.button);
+      e.preventDefault(); // stops middle-click autoscroll and text selection
+      pad.focus({ preventScroll: true });
+      if (!id) { lastEl.textContent = `Button ${e.button + 1} pressed (not one of the five standard buttons)`; return; }
+      downAt[id] = e.timeStamp;
+      (presses[id] ??= []).push(e.timeStamp);
+      seen[id] = (seen[id] ?? 0) + 1;
+      flash(id, true);
+      lastEl.textContent = `${CHECKS.find((c) => c.id === id)!.name} pressed`;
+      render();
+    });
+    const release = (e: MouseEvent) => {
+      const id = buttonFor(e.button);
+      if (!id) return;
+      flash(id, false);
+      const h = holdTime(downAt[id], e.timeStamp);
+      if (h !== null) out('hold', `${Math.round(h)} ms`);
+      delete downAt[id];
+    };
+    pad.addEventListener('mouseup', (e) => { if (e.button === 3 || e.button === 4) e.preventDefault(); release(e); });
+    pad.addEventListener('mouseleave', () => { for (const k of Object.keys(downAt)) flash(k, false); downAt = {}; });
+    pad.addEventListener('contextmenu', (e) => e.preventDefault());
+    pad.addEventListener('auxclick', (e) => e.preventDefault());
+    pad.addEventListener('wheel', (e) => {
+      const d = wheelDirection(e.deltaY);
+      if (!d) return;
+      e.preventDefault();
+      seen[d] = (seen[d] ?? 0) + 1;
+      flash(d, true); setTimeout(() => flash(d, false), 120);
+      lastEl.textContent = d === 'wheel-up' ? 'Scrolled up' : 'Scrolled down';
+      render();
+    }, { passive: false });
+
+    root.querySelector('[data-reset]')!.addEventListener('click', () => {
+      seen = {}; downAt = {}; presses = {};
+      out('hold', '—'); lastEl.textContent = '';
+      root.querySelectorAll('.active').forEach((el) => el.classList.remove('active'));
+      render();
+    });
+    render();
+  }
+</script>
+
+<style>
+  .pad { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 20px; border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg); user-select: none; cursor: crosshair; outline: none; }
+  .pad:focus-visible { border-color: var(--color-primary); }
+  .pad .small { text-align: center; max-width: 420px; }
+  .mouse { width: min(220px, 60vw); height: auto; }
+  .shell { fill: var(--color-surface, #fff); stroke: var(--color-border-strong); stroke-width: 3; }
+  .part { fill: var(--color-bg); stroke: var(--color-border-strong); stroke-width: 2; transition: fill 0.08s; }
+  .arrow { fill: var(--color-border-strong); transition: fill 0.08s; }
+  .part.seen { fill: var(--color-primary-tint); }
+  .arrow.seen { fill: var(--color-primary); opacity: 0.5; }
+  .part.active, .arrow.active { fill: var(--color-primary); opacity: 1; }
+  .tag { font: 600 12px var(--font-body); fill: var(--color-text-muted); }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .checks li { display: flex; align-items: center; gap: 10px; color: var(--color-text-on-dark-muted); }
+  .checks li.ok { color: var(--color-text-on-dark); }
+  .checks .dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--color-text-on-dark-faint); flex: none; }
+  .checks li.ok .dot { background: var(--color-primary-on-dark); border-color: var(--color-primary-on-dark); }
+  .checks .name { flex: 1; }
+  .checks .count { font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stat { font-size: 22px; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .part, .arrow { transition: none; } }
+</style>

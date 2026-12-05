@@ -1,0 +1,76 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import MouseButtonTest from '@/tools/mouse-button-test/MouseButtonTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Mouse Button Test: Check Every Click, Side Button and Scroll"
+  description="Test every mouse button online: left, right, middle, Back and Forward side buttons and scroll up or down. See hold times and catch double clicks. Free."
+  h1="Mouse button test"
+  intro="Press every button on your mouse and scroll both ways in the box below. Each part of the diagram lights up when your computer receives it, so you can see at a glance which buttons work and which do not."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Mouse button test' }]}
+  relatedTools={liveLinks(['/tools/double-click-test/', '/tools/mouse-dpi-test/', '/tools/edpi-calculator/'])}
+  faq={[
+    { q: 'How do I test my mouse buttons?', a: 'Move the pointer into the test box and press each button once: left, right, the wheel (middle click), and the two side buttons. Then scroll up and down. Every part that works lights up on the diagram and gets a tick in the checklist.' },
+    { q: 'Why are my side buttons not detected?', a: 'Three common reasons. Your mouse software may have mapped them to a keystroke or macro, so the browser receives that instead of a button press. Some browsers do not pass Back and Forward buttons to web pages; a 2026 report on Mozilla\'s forum describes this in Firefox while Chromium browsers receive them. Or the buttons may be faulty. Try Chrome or Edge, and reset the buttons to their default in the mouse software.' },
+    { q: 'Will the side buttons make the page go back?', a: 'Not inside the test box. The test blocks the Back and Forward page changes, the right-click menu and middle-click scrolling while the pointer is in the box, so you can press everything freely.' },
+    { q: 'What does hold time mean?', a: 'The time between pressing and releasing the last button, in milliseconds. A normal quick click is short; holding a button down shows a longer time. It helps confirm that a button releases properly instead of sticking.' },
+    { q: 'What is a possible double click?', a: 'Two presses of the same button less than 80 ms apart. Very few people click that fast on purpose, so it usually means a worn switch registered one press twice. Use the double click test for a longer check.' },
+    { q: 'Does this work on a laptop touchpad or a Mac?', a: 'Yes, for what the touchpad reports: a click, a secondary click and two-finger scrolling. Touchpads have no side buttons, so those checks will stay empty.' },
+    { q: 'Does this test record anything?', a: 'No. It reads button and wheel events on this page only. Nothing is sent or stored.' },
+  ]}
+>
+  <MouseButtonTest slot="tool" />
+
+  <h2 style="margin-top:0">How to test your mouse buttons</h2>
+  <ol>
+    <li><strong>Move the pointer into the test box.</strong></li>
+    <li><strong>Press each button once:</strong> left, right, the scroll wheel (middle click) and both side buttons. Each one lights up while held and stays tinted once it has worked.</li>
+    <li><strong>Scroll up and down.</strong> The arrows above and below the wheel light up.</li>
+    <li><strong>Check the panel.</strong> When all seven checks are ticked, every button and both scroll directions work.</li>
+    <li><strong>Click normally 20 to 30 times</strong> with the left and right buttons and watch <strong>Possible double clicks</strong>. It should stay at zero.</li>
+  </ol>
+
+  <h2>Reading the results</h2>
+  <ul>
+    <li><strong>A button never lights up:</strong> the computer is not receiving it. See the fixes below.</li>
+    <li><strong>A button lights up but stays lit after you let go:</strong> the release was not received, which can mean a sticking switch. Press it again and watch the hold time.</li>
+    <li><strong>Scroll works in only one direction:</strong> check your mouse software for a remapped direction, then try the fixes below; the wheel itself may be faulty.</li>
+    <li><strong>Possible double clicks above zero</strong> while clicking at a normal pace: the switch may be registering one press as two. Confirm with the <a href="/tools/double-click-test/">double click test</a>.</li>
+    <li><strong>"Button 6 pressed" or higher:</strong> your mouse has extra buttons beyond the standard five. The browser saw them, so they work.</li>
+  </ul>
+
+  <h2>Which button is which</h2>
+  <p>Browsers number mouse buttons in a standard way. This test uses those numbers, so it reports what your computer actually receives.</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:480px">
+      <caption class="sr-only">Mouse button numbers and what they usually are</caption>
+      <thead><tr><th scope="col">Button number</th><th scope="col">Usually</th><th scope="col">Shown here as</th></tr></thead>
+      <tbody>
+        <tr><td class="num">0</td><td>Main button (left)</td><td>Left</td></tr>
+        <tr><td class="num">1</td><td>Auxiliary button (wheel click)</td><td>Middle</td></tr>
+        <tr><td class="num">2</td><td>Secondary button (right)</td><td>Right</td></tr>
+        <tr><td class="num">3</td><td>Fourth button, usually Browser Back</td><td>Back (side)</td></tr>
+        <tr><td class="num">4</td><td>Fifth button, usually Browser Forward</td><td>Forward (side)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>If you use a left-handed setup, the left and right buttons are swapped by your operating system, so the test shows the button your computer treats as main.</p>
+
+  <h2>Mouse button not working? Try these fixes</h2>
+  <ol>
+    <li><strong>Check the button settings.</strong> On Windows 11, open Settings → Bluetooth &amp; devices → Mouse and check <strong>Primary mouse button</strong> is set the way you expect. In the same window, <strong>Lines to scroll at a time</strong> controls how far each wheel notch moves.</li>
+    <li><strong>Check your mouse software.</strong> Gaming mouse software can remap or disable buttons per profile. Reset the profile to default and test again.</li>
+    <li><strong>Try a different browser.</strong> If only the side buttons fail, test in Chrome or Edge before assuming they are broken.</li>
+    <li><strong>Try another USB port or computer.</strong> If the button fails everywhere, the fault is in the mouse.</li>
+    <li><strong>For wireless mice,</strong> charge or replace the battery, move the receiver closer, or re-pair over Bluetooth.</li>
+    <li><strong>Clean around the wheel and buttons</strong> with the mouse unplugged.</li>
+    <li><strong>Check the warranty</strong> if a button has failed on every computer.</li>
+  </ol>
+
+  <h2>How this test works</h2>
+  <p>The test listens for the browser's button-press, button-release and wheel events inside the box. Each press is matched to its button number, timed until release, and checked against the previous press of the same button for gaps under 80 ms. Inside the box it blocks the right-click menu, middle-click autoscroll and the Back and Forward page changes, so every button can be pressed safely. Nothing leaves your browser.</p>
+  <p>Next, see how your setup turns in game with the <a href="/tools/edpi-calculator/">eDPI calculator</a>.</p>
+
+  <p class="small muted">Sources: <a href="https://developer.mozilla.org/en-US/docs/Web/API/MouseEvent/button" rel="nofollow">MDN, MouseEvent.button</a> (button numbers); <a href="https://support.microsoft.com/windows/change-mouse-settings-e81356a4-0e74-fe38-7d01-9d79fbf8712b" rel="nofollow">Microsoft Support, Change mouse settings</a> (primary button, lines to scroll); <a href="https://discourse.mozilla.org/t/firefox-mouse-back-forward-buttons-do-not-reliably-reach-page-javascript/148988" rel="nofollow">Mozilla Discourse, Back/Forward buttons in Firefox</a> (side-button reports, July 2026). Checked December 4, 2026.</p>
+</ToolLayout>

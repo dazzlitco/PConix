@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-044 | 2026-12-04 | Draft page #60: Mouse button test | Competitor review; 7-check button and wheel tester on branch draft/60-mouse-button-test; awaiting Anjam's review |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,36 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-044 · 2026-12-04 · Draft: page #60 Mouse button test
+
+**Asked:** draft page #60 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "mouse button test", "mouse clicking test side buttons")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| mouse-sensitivity.com/n/mouse-test | ~240 | mouse diagram | Lighting diagram, scroll arrows | Buttons not named; no FAQ; hidden reset; typo |
+| akkogear.eu mouse button test | ~600 | product thumbnails + diagram | Five buttons, double-click flag (30 ms), 6-question FAQ | Brand page full of promotion; "latency" unexplained; vague side-button claims |
+| devicesfaq.com mouse test | ~1,300 | 1 SVG | Buttons, configurable double-click, wheel, movement; 7-question FAQ | 80 ms stated as absolute fact; threshold described inconsistently |
+| addictivetips.com | ~400 | video | Ranks for the how-to | 2020 article; thin |
+
+Gap PConix fills: a 7-check checklist (left, right, middle, Back, Forward, scroll up, scroll down) with an original lighting diagram. Also hold time per press; a double-click flag reusing the site's tested clickStats (80 ms, linked to the double click test); Back/Forward navigation, the context menu and autoscroll blocked inside the box; a button-number table from MDN; Windows fixes from Microsoft; and a cited note on Firefox side buttons (Mozilla Discourse, July 2026).
+
+**Built** (branch `draft/60-mouse-button-test`, not merged)
+- `src/tools/mouse-button-test/logic.ts`: button map, wheel direction, progress and hold time; 4 tests.
+- `MouseButtonTest.astro`: SVG mouse, checklist, counts, hold time, double clicks, reset, event line.
+- `src/pages/tools/mouse-button-test.astro`: about 1,000 visible words including a table and a 7-question FAQ.
+- Catalog entry with the Mouse tag; linked from the double click test, eDPI calculator and sens converter.
+- The link to the mouse DPI test was removed because #56 is not merged yet. Add it back on merge.
+- Checks: build 0 errors; 76 tests on this branch; 0 broken links; SEO audit 0 errors.
+- Chromium simulation: 7/7 checks, a 40 ms double press flagged, Back navigation and the context menu prevented, page URL unchanged. No overflow at 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review and screenshots; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
