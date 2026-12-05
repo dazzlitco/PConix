@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-056 | 2026-12-05 | Draft: page #72 Proxmox update and free repository | PVE 9 no-subscription repo (GUI + deb822), apt full-upgrade, 8→9, post-install scripts; inline-code wrap fix; branch `draft/72-proxmox-update`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,34 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-056 · 2026-12-05 · Draft: page #72 Proxmox update and free repository
+
+**Asked:** draft page #72 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "proxmox free repository", "proxmox update", "proxmox post install scripts")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| virtualizationhowto repositories guide (2024) | ~1,300 | 9 screenshots | GUI walk-through, subscription tiers | Proxmox 8 era: no deb822 or Trixie; a wrong link; old Ceph names |
+| virtualizationhowto post-install scripts (2025) | ~230 | 12 screenshots | Shows each script step | No warnings at all |
+| free-pmx.github.io apt-update | ~480 | none | full-upgrade advice | Script deletes every file in sources.list.d; no date |
+| Proxmox wiki Package Repositories | reference | none | The authority | Reference only; no update or script guidance |
+
+Gap PConix fills: current Proxmox VE 9.3 instructions: repository table with Proxmox's own advice, GUI and deb822 command-line switch (Enabled: no), Ceph, update by CLI (full-upgrade, with Proxmox's June 2026 docs warning against apt upgrade) and GUI, the 8→9 upgrade steps, what the community post-install script changes and its risks, the subscription message and current prices, 7-question FAQ.
+
+**Built** (branch `draft/72-proxmox-update`, not merged)
+- `src/content/guides/proxmox-update.mdx`: guide, Mini PC & Homelab hub; about 1,420 words, 1 table, 8 sources.
+- Site-wide fix in `src/styles/global.css`: `.prose :not(pre) > code { overflow-wrap: anywhere; }` so long inline file paths wrap on phones (affected this page; #63 had been reworded for the same reason).
+- Catalog entry; related links from Proxmox hardware requirements (plus an inline link), Proxmox vs Unraid, homelab ideas and best mini PC for a home server.
+- The Proxmox Backup Server mention is not linked because #63 is unmerged; link it on merge.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots from a Proxmox host; publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

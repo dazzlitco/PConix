@@ -1,0 +1,158 @@
+---
+title: "Proxmox Update and Free (No-Subscription) Repository Guide"
+description: "Switch Proxmox VE 9 to the free no-subscription repository, update safely with apt full-upgrade or the web UI, and what post-install scripts change."
+h1: "How to update Proxmox and use the free repository"
+lede: "A new Proxmox VE install points at the enterprise repository, which needs a paid subscription, so updates fail without one. Disable it, add the free pve-no-subscription repository, then update with apt update and apt full-upgrade, never plain apt upgrade. You can do all of it in the web interface without a third-party script."
+keyword: proxmox free repository
+hub: mini-pc
+type: guide
+published: 2026-12-05
+updated: 2026-12-05
+related: ["/mini-pc/proxmox-hardware-requirements/", "/mini-pc/proxmox-vs-unraid/", "/mini-pc/homelab-ideas/", "/mini-pc/best-mini-pc-home-server/"]
+faq:
+  - q: "Is the Proxmox no-subscription repository free?"
+    a: "Yes. The pve-no-subscription repository needs no key or account. Proxmox says it is not recommended for production servers, but it is the usual choice for home labs."
+  - q: "Why does Proxmox say 'You do not have a valid subscription'?"
+    a: "That message appears at login when the host has no subscription key. It does not stop Proxmox working. To get updates without a subscription, switch to the no-subscription repository; the message itself stays unless you buy a subscription or patch the web interface, which updates undo."
+  - q: "Should I use apt upgrade or apt full-upgrade on Proxmox?"
+    a: "apt full-upgrade (or apt dist-upgrade). Proxmox's documentation warns that because Proxmox VE is a rolling release on top of Debian, apt upgrade may leave packages partially upgraded or broken, since it cannot remove packages to satisfy new dependencies."
+  - q: "How do I update Proxmox from the web interface?"
+    a: "Select the node, open Updates, click Refresh, then Upgrade. Upgrade opens a console that runs the full upgrade for you. Reboot afterwards if a new kernel was installed."
+  - q: "Are Proxmox post-install scripts safe?"
+    a: "The popular community-scripts project is open source and widely used, but it is not made by Proxmox, and its commands run as root on your host. Its own page advises reading each script before running it. Everything except removing the subscription message can be done in the Proxmox web interface or with a few commands."
+  - q: "How much is a Proxmox subscription?"
+    a: "On December 5, 2026, Proxmox listed Community at €120, Basic at €370, Standard at €550 and Premium at €1,100 per CPU socket per year, excluding VAT. Every tier includes the enterprise repository; they differ in support."
+  - q: "How do I upgrade Proxmox VE 8 to 9?"
+    a: "Follow Proxmox's 'Upgrade from 8 to 9' guide: update to the latest 8.4, make tested backups, run pve8to9 --full and fix what it reports, change the repositories from bookworm to trixie, then run apt update and apt dist-upgrade and reboot."
+sources:
+  - title: "Proxmox VE wiki: Package Repositories (Proxmox VE 9, Debian Trixie)"
+    url: "https://pve.proxmox.com/wiki/Package_Repositories"
+  - title: "Proxmox pve-devel: docs patch, use apt full-upgrade, warn against apt upgrade (June 2026)"
+    url: "https://lore.proxmox.com/all/20260611135847.276100-1-n.frey@proxmox.com/t/"
+  - title: "Proxmox VE wiki: Upgrade from 8 to 9"
+    url: "https://pve.proxmox.com/wiki/Upgrade_from_8_to_9"
+  - title: "Proxmox: Proxmox VE subscription pricing (checked 5 Dec 2026)"
+    url: "https://proxmox.com/en/products/proxmox-virtual-environment/pricing"
+  - title: "Proxmox VE wiki: Roadmap (VE 9.3, 25 Nov 2026)"
+    url: "https://pve.proxmox.com/wiki/Roadmap"
+  - title: "community-scripts/ProxmoxVE on GitHub"
+    url: "https://github.com/community-scripts/ProxmoxVE"
+  - title: "VirtualizationHowTo: Proxmox post-install scripts (what the PVE script changes)"
+    url: "https://www.virtualizationhowto.com/community/proxmox-help/proxmox-post-install-scripts-running-automated-setup-after-installing/"
+  - title: "Proxmox forum: Problems with post install script (Nov 2024)"
+    url: "https://forum.proxmox.com/threads/problems-with-post-install-script.158283/"
+---
+
+## Which Proxmox repository should you use?
+
+Proxmox VE 9 (the current release is 9.3, from November 25, 2026) runs on Debian 13 "Trixie" and offers three update channels:
+
+| Repository | Needs a subscription | Proxmox's advice | Good for |
+| --- | --- | --- | --- |
+| `pve-enterprise` (on by default) | Yes | Recommended, suitable for production | Business servers with a subscription |
+| `pve-no-subscription` | No | Not recommended for production servers | Home labs and testing |
+| `pve-test` | No | Only for testing new features or fixes | Trying fixes before release |
+
+Without a subscription, the enterprise repository returns an error when you update, so a home server needs the no-subscription repository. If you use Ceph, it has matching enterprise and no-subscription repositories too.
+
+## Switch to the free repository in the web interface
+
+1. Select your node, then **Updates → Repositories**.
+2. Select the **pve-enterprise** entry and click **Disable**. If there is a Ceph enterprise entry and you do not use Ceph, or have no subscription, disable it too.
+3. Click **Add**, choose **No-Subscription**, and click **Add**.
+4. Check the status at the top: it should no longer report an enterprise repository without a subscription.
+5. Go to **Updates**, click **Refresh**, then **Upgrade**.
+
+The Repositories panel has been in Proxmox VE since version 7, so the same steps work on any recent install.
+
+## Switch to the free repository from the command line
+
+Proxmox VE 9 uses the newer `.sources` (deb822) file format.
+
+**1. Disable the enterprise repository.** Open `/etc/apt/sources.list.d/pve-enterprise.sources` and add this line to the entry:
+
+```
+Enabled: no
+```
+
+**2. Add the no-subscription repository.** Create `/etc/apt/sources.list.d/proxmox.sources` with:
+
+```
+Types: deb
+URIs: http://download.proxmox.com/debian/pve
+Suites: trixie
+Components: pve-no-subscription
+Signed-By: /usr/share/keyrings/proxmox-archive-keyring.gpg
+```
+
+**3. If you use Ceph,** do the same in `/etc/apt/sources.list.d/ceph.sources`: disable the enterprise entry and add one with `URIs: http://download.proxmox.com/debian/ceph-tentacle` (for Ceph 20.2) and `Components: no-subscription`. Use the Ceph release you actually run.
+
+**4. Refresh the package lists:**
+
+```
+apt update
+```
+
+It should finish without errors from enterprise.proxmox.com.
+
+## How to update Proxmox
+
+### From the command line
+
+```
+apt update
+apt full-upgrade
+```
+
+Use `full-upgrade` (or its older name `dist-upgrade`), **not** `apt upgrade`. Proxmox's documentation warns that because Proxmox VE is a rolling release on top of Debian, `apt upgrade` may leave a partially upgraded or broken system: it cannot remove packages when new versions need it, and `full-upgrade` can.
+
+### From the web interface
+
+Select the node, open **Updates**, click **Refresh** to fetch the package lists, then **Upgrade**. A console opens and runs the full upgrade; answer any prompts there.
+
+### After updating
+
+- **Reboot if a new kernel was installed.** The node's Summary shows the running kernel; a reboot loads the new one.
+- **Before big updates,** back up your VMs and containers, for example to Proxmox Backup Server or another disk, and make sure you can reach the server's console if it does not come back.
+
+## Upgrading from Proxmox VE 8 to 9
+
+Proxmox estimated end of life for Proxmox VE 8 in July 2026, so move to 9 if you have not. From the official upgrade guide:
+
+1. Update to the latest Proxmox VE 8.4.
+2. Make valid, tested backups of all VMs and containers.
+3. Run `pve8to9 --full` and fix everything it reports. If you use Ceph, it must be on Squid (19.2) first.
+4. Change the Debian and Proxmox repositories from `bookworm` to `trixie`. For the base Debian list: `sed -i 's/bookworm/trixie/g' /etc/apt/sources.list`.
+5. Run `apt update` and then `apt dist-upgrade`. Accept the default answer to configuration prompts if unsure.
+6. Run `pve8to9` again, then reboot.
+
+## What about post-install scripts?
+
+The **community-scripts** project (the continuation of tteck's Proxmox helper scripts, about 30,000 stars on GitHub) offers a **PVE Post Install** script that many home users run on a new install. According to VirtualizationHowTo's walk-through, it:
+
+- Corrects the Proxmox VE and Ceph package sources.
+- Disables the enterprise repositories and enables pve-no-subscription.
+- Adds the pve-test repository, disabled.
+- Removes the subscription message shown at login.
+- Can disable high availability services on a single node that is not in a cluster.
+- Runs updates and offers a reboot.
+
+**Before you run it:**
+
+- It is **not made by Proxmox**. The project says it is independent, and that its commands run as root on your host, so read each script first.
+- Scripts can lag behind new releases. In late 2024 the old version refused to run on Proxmox VE 8.3 because of a version check.
+- Apart from removing the subscription message, everything it does can be done in the web interface or with the commands above, as a Proxmox forum member pointed out.
+
+If you do use it, run it on a fresh install, read the prompts, and keep a way to reach the console.
+
+## The "No valid subscription" message
+
+When you log in without a subscription key, Proxmox shows a "No valid subscription" message. It is only a reminder: every feature keeps working, and updates work once you use the no-subscription repository. Your options:
+
+- **Ignore it** and click OK.
+- **Buy a subscription.** Proxmox lists Community at €120 per CPU socket per year (for non-production use), with Basic, Standard and Premium tiers adding support. Every tier includes the enterprise repository.
+- **Remove it with a script** such as the post-install script above. It changes a file in the web interface, and a later Proxmox update can replace that file and bring the message back.
+
+## Next steps
+
+With updates working, plan memory and storage with [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/), or see [homelab ideas](/mini-pc/homelab-ideas/) for what to run first.

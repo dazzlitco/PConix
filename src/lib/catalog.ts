@@ -45,6 +45,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Proxmox vs Unraid', href: '/mini-pc/proxmox-vs-unraid/', hub: 'mini-pc', intent: 'compare', tag: 'Homelab', blurb: 'Which to run on a first home server.', live: true },
   { title: 'Homelab ideas', href: '/mini-pc/homelab-ideas/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'What to run on your first home server.', live: true },
   { title: 'Proxmox hardware requirements', href: '/mini-pc/proxmox-hardware-requirements/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'What Proxmox needs to run well.', live: true },
+  { title: 'Proxmox update and free repository', href: '/mini-pc/proxmox-update/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'Switch to the no-subscription repository and update safely.', live: true },
   { title: 'TrueNAS hardware guide', href: '/mini-pc/truenas-hardware/', hub: 'mini-pc', intent: 'learn', tag: 'Homelab', blurb: 'Hardware choices for a TrueNAS box.', live: true },
   { title: 'Best mini PC for a home server', href: '/mini-pc/best-mini-pc-home-server/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'Our picks for a quiet, low-power server.', live: true },
   { title: 'N150 mini PC guide', href: '/mini-pc/n150-mini-pc/', hub: 'mini-pc', intent: 'buy', tag: 'Mini PC', blurb: 'The best N150 mini PCs and what they suit.', live: true },
