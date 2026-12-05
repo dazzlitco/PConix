@@ -8,7 +8,7 @@ hub: mini-pc
 type: comparison
 published: 2026-12-01
 updated: 2026-12-01
-related: ["/mini-pc/proxmox-hardware-requirements/", "/mini-pc/truenas-hardware/", "/mini-pc/n100-vs-n150/", "/mini-pc/homelab-ideas/"]
+related: ["/mini-pc/proxmox-vs-docker/", "/mini-pc/proxmox-hardware-requirements/", "/mini-pc/truenas-hardware/", "/mini-pc/n100-vs-n150/", "/mini-pc/homelab-ideas/"]
 faq:
   - q: "Is Proxmox free?"
     a: "Proxmox VE is open source under the GNU AGPLv3 and its developer describes it as free software with paid support. Paid subscriptions add access to the Enterprise Repository and, above the Community tier, support tickets."
@@ -72,6 +72,8 @@ The trade-off is speed. Unraid's documentation notes the main array has no strip
 **Proxmox** is built for this. It combines two kinds of virtualization: KVM for full virtual machines and LXC for lightweight Linux containers, all managed from a web interface. It also includes clustering across several machines and a built-in backup tool that snapshots running VMs and containers.
 
 **Unraid** runs Docker containers and virtual machines too, and many home users only need its apps for media servers, downloads and backups. It is not designed for multi-machine clusters.
+
+Planning to run Docker apps on Proxmox? See [Proxmox vs Docker](/mini-pc/proxmox-vs-docker/) for the right way to set it up.
 
 ## Ease of use
 

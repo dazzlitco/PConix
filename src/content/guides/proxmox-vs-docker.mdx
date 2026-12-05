@@ -1,0 +1,179 @@
+---
+title: "Proxmox vs Docker: Which Do You Need for a Home Server?"
+description: "Proxmox vs Docker explained: what each does, Proxmox LXC containers vs Docker, the right way to run Docker on Proxmox, and which setup suits your homelab."
+h1: "Proxmox vs Docker: which one do you need?"
+lede: "They are not rivals. Proxmox runs whole virtual machines and Linux containers; Docker runs individual apps. If you only want a few self-hosted apps on one box, plain Linux with Docker is enough. If you want Windows, a firewall or several separate systems on the same hardware, install Proxmox and run Docker inside a VM."
+keyword: proxmox vs docker
+hub: mini-pc
+type: comparison
+published: 2026-12-05
+updated: 2026-12-05
+related: ["/mini-pc/proxmox-vs-unraid/", "/mini-pc/proxmox-hardware-requirements/", "/mini-pc/homelab-ideas/", "/mini-pc/best-mini-pc-home-server/"]
+faq:
+  - q: "Is Proxmox better than Docker?"
+    a: "Neither is better, because they do different jobs. Proxmox is a hypervisor that runs virtual machines and Linux containers. Docker runs packaged apps on a Linux system. Many home servers use both: Proxmox on the hardware and Docker inside a virtual machine."
+  - q: "Can I run Docker directly on the Proxmox host?"
+    a: "You can, but Proxmox's FAQ says it is not recommended. Docker creates its own firewall rules on the host, and the host is easier to update and restore when it only runs Proxmox. Run Docker in a VM instead."
+  - q: "Should I run Docker in an LXC container or a VM on Proxmox?"
+    a: "Proxmox recommends a VM for application containers such as Docker, for full isolation and live migration. Docker inside an LXC container uses less memory and many homelabs do it, but it needs the nesting feature and can cause permission and storage problems. Use a VM if you want the supported route."
+  - q: "What is a Proxmox container?"
+    a: "A Proxmox container is an LXC system container: a lightweight Linux system that shares the Proxmox host's kernel instead of running its own. It starts fast and uses little memory, but it can only run Linux, not Windows."
+  - q: "Can Proxmox run Docker images without Docker?"
+    a: "Since Proxmox VE 9.1 you can create containers from OCI images, the image format Docker uses, pulled from a registry or uploaded. Proxmox's documentation still calls these application containers a technology preview, so it is not yet a replacement for Docker Compose."
+  - q: "Is Docker free?"
+    a: "Docker Engine, which runs containers on Linux, is open source under the Apache 2.0 license. Docker Desktop is free for personal use, education, non-commercial open source and businesses with fewer than 250 employees and less than $10 million in yearly revenue; larger businesses need a paid subscription."
+  - q: "How much RAM do I need for Proxmox and Docker?"
+    a: "Proxmox recommends at least 2 GB for itself plus the memory you give each VM and container. A small Docker VM for a handful of apps works with a few gigabytes; add more for databases, media servers or many containers. 16 GB or more leaves comfortable room on a mini PC."
+sources:
+  - title: "Proxmox VE docs: Proxmox Container Toolkit (pct)"
+    url: "https://pve.proxmox.com/pve-docs/pct.1.html"
+  - title: "Proxmox VE wiki: FAQ (Docker on Proxmox)"
+    url: "https://pve.proxmox.com/wiki/FAQ"
+  - title: "Proxmox: Proxmox VE 9.1 press release (OCI images, AGPLv3)"
+    url: "https://proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-9-1"
+  - title: "Proxmox: Proxmox VE 9.3 press release"
+    url: "https://proxmox.com/en/about/company-details/press-releases/proxmox-virtual-environment-9-3"
+  - title: "Proxmox VE wiki: System requirements"
+    url: "https://pve.proxmox.com/wiki/System_Requirements"
+  - title: "Proxmox: Proxmox VE subscription pricing"
+    url: "https://proxmox.com/en/products/proxmox-virtual-environment/pricing"
+  - title: "Docker docs: Docker Engine"
+    url: "https://docs.docker.com/engine"
+  - title: "Docker docs: Packet filtering and firewalls"
+    url: "https://docs.docker.com/engine/network/packet-filtering-firewalls/"
+  - title: "VirtualizationHowTo: Do you really need Proxmox if you only run Docker?"
+    url: "https://www.virtualizationhowto.com/2026/10/do-you-really-need-proxmox-if-you-only-run-docker/"
+  - title: "Docker docs: Docker Desktop license agreement"
+    url: "https://docs.docker.com/subscription/desktop-license/"
+---
+
+## The short answer
+
+> **Proxmox VE** is a hypervisor: an operating system you install on the bare hardware so it can run several virtual machines (VMs) and Linux containers side by side, managed from a web page.
+>
+> **Docker** runs apps. Each app comes as a ready-made image with everything it needs, and runs as a container on a Linux system you already have.
+>
+> So the real question is not Proxmox *or* Docker. It is whether you need Proxmox **under** Docker.
+
+- **Docker alone** if your server only runs self-hosted apps (Jellyfin, Home Assistant, Pi-hole, Immich, Nextcloud) on Linux.
+- **Proxmox with Docker in a VM** if you also want Windows, a firewall such as OPNsense, a NAS operating system, or separate machines for testing.
+
+## Proxmox vs Docker at a glance
+
+| | Proxmox VE | Docker |
+| --- | --- | --- |
+| What it is | Hypervisor: an OS for the bare hardware | Container engine that runs on Linux |
+| Runs | Full VMs (KVM) and Linux system containers (LXC) | App containers from images |
+| Guest systems | Windows, Linux, BSD and more in VMs | Linux apps only (sharing the host kernel) |
+| Install on | The bare machine, replacing Windows or Linux | An existing Linux install, VM or NAS |
+| Managed with | Web interface, plus command line | Command line and Compose files, or a web UI such as Portainer |
+| Backups | Built-in VM and container backups and snapshots | Your job: back up volumes and Compose files |
+| Price | Free and open source (AGPLv3); optional subscriptions from €120 per CPU socket per year | Docker Engine free and open source (Apache 2.0) |
+
+Prices checked December 5, 2026.
+
+## What Proxmox does
+
+Proxmox Virtual Environment is a free, open-source virtualization platform built on Debian Linux. You install it on the bare machine, and from then on that machine is a host for other systems. The current release is Proxmox VE 9.3, released on November 25, 2026, on Debian 13.8 with a Linux 7.0 kernel.
+
+It gives you two kinds of guest:
+
+- **Virtual machines (KVM/QEMU).** Each VM is a complete computer with its own kernel, so it can run Windows, any Linux, BSD-based firewalls such as pfSense and OPNsense, or a NAS system like TrueNAS.
+- **Linux containers (LXC).** Lighter system containers that share the Proxmox host's kernel. Proxmox's docs say they use the host's kernel "instead of emulating a full operating system", and only Linux distributions can run in them.
+
+On top of that you get the things that make a home server easy to recover: snapshots before risky changes, scheduled backups of whole VMs and containers, a web console for every guest, and clustering if you later add a second machine.
+
+Proxmox is free to use. The whole platform is published under the GNU AGPLv3, and paid subscriptions (Community €120, Basic €370, Standard €550 and Premium €1,100 per CPU socket per year) add the enterprise update repository and, above Community, support. For a homelab, the free no-subscription repository is fine.
+
+## What Docker does
+
+Docker packages an app and everything it needs into an image, then runs that image as a container. Docker's docs describe Docker Engine as "an open source containerization technology", made of a background service, an API and the `docker` command, released under the Apache License 2.0.
+
+That packaging is why Docker is the default way to self-host apps. Most popular self-hosted apps publish a Docker image, and a short Docker Compose file can describe several apps, their settings and their storage, so you can rebuild the whole stack with one command.
+
+Docker containers share the kernel of the Linux system they run on, so they are light: no separate operating system boots for each app. The trade-off is that they can only run Linux apps, and all containers on a host depend on that one system.
+
+Docker Desktop, the app for Windows and Mac, is free for personal use, education, non-commercial open source and businesses with fewer than 250 employees and under $10 million in yearly revenue. On a Linux server you use Docker Engine directly, which is open source.
+
+## Proxmox containers (LXC) vs Docker containers
+
+Both are called containers, which causes most of the confusion. They solve different problems.
+
+| | Proxmox VM | Proxmox LXC container | Docker container |
+| --- | --- | --- | --- |
+| What runs inside | A whole OS with its own kernel | A whole Linux system, sharing the host kernel | One app (sometimes a few processes) |
+| Operating systems | Windows, Linux, BSD and more | Linux only | Linux apps only |
+| Memory use | Highest | Low | Lowest |
+| Isolation | Strongest | Good when unprivileged | Shares the host kernel |
+| You manage it like | A separate computer | A small Linux server | An app you update by pulling a new image |
+| Typical use | Windows, firewalls, NAS OS, Docker host | Pi-hole, a reverse proxy, a small service | Almost any self-hosted app |
+
+An **LXC container** in Proxmox feels like a tiny Linux server: you log in, install packages and update it like any Linux machine. New containers are unprivileged by default, which Proxmox's docs say the LXC team considers "safe by design"; privileged containers should only be used in trusted environments.
+
+A **Docker container** is closer to an app installer. You don't log in and update packages; you pull a newer image and recreate the container, and your data lives in volumes outside it.
+
+## How to run Docker on Proxmox
+
+There are three ways, and Proxmox has clear advice on each.
+
+### 1. Docker in a VM (recommended)
+
+Create a Linux VM (Debian or Ubuntu Server are common), install Docker Engine in it, and run all your Docker apps there. Proxmox's container docs say running application containers inside a Proxmox QEMU VM "remains a recommended practice", especially where you need maximum isolation or live migration.
+
+Why it works well:
+
+- The VM is one unit you can snapshot before updates and back up on a schedule, which captures every app and its data together.
+- Docker's changes to networking and firewall rules stay inside the VM, not on the Proxmox host.
+- If something breaks, you roll back the VM instead of repairing the host.
+
+The cost is a little more memory, because the VM runs its own Linux kernel. A small Debian VM is light enough that this rarely matters on a mini PC with 16 GB or more.
+
+### 2. Docker in an LXC container (popular, unsupported)
+
+Many homelabs run Docker inside an unprivileged LXC container with the **nesting** feature turned on, because it uses less memory than a VM. It works for lots of people, but it is not the route Proxmox recommends, and homelab writers such as VirtualizationHowTo point to permission and storage problems it can cause. If you choose it, take a backup before every Proxmox upgrade so you can roll back.
+
+### 3. Docker directly on the Proxmox host (avoid)
+
+Proxmox's FAQ says plainly: "It is not recommended to run docker directly on your Proxmox VE host." Docker's own docs explain that it creates firewall rules on the host for its bridge networks, and that you should not modify them. On a hypervisor that has its own firewall and bridges, that is an extra layer to untangle, and it turns the host into a machine that is harder to update and restore.
+
+### New: OCI images in Proxmox 9.1 and later
+
+Since Proxmox VE 9.1 (November 2025), Proxmox can create containers straight from OCI images, the same image format Docker uses, either pulled from a registry or uploaded by hand. It is a useful way to run a single app image without a Docker host. Proxmox's current documentation still lists these application containers as a technology preview, and there is no equivalent to Docker Compose, so for a stack of apps a Docker VM is still the practical choice.
+
+## When Docker alone is enough
+
+Skip Proxmox if all of these are true:
+
+- Your server runs only Linux apps that have Docker images.
+- You don't need Windows, a virtual firewall or a NAS operating system on the same machine.
+- You are happy to rebuild from your Compose files and data backups if the OS ever fails.
+
+In that case, install Debian or Ubuntu Server on the machine, add Docker Engine and Docker Compose, and run everything there. It is one less layer to learn and update, and hardware such as an Intel iGPU for Jellyfin or Plex transcoding is available to containers without any passthrough setup. Back up your Compose files and app data volumes to another disk or machine.
+
+Many NAS systems, including Synology, QNAP and TrueNAS, can also run Docker containers, so you may not need a separate server at all.
+
+## When to install Proxmox
+
+Install Proxmox first if any of these apply:
+
+- **You want more than Linux apps.** A Windows VM, Home Assistant OS as a full VM, a firewall (OPNsense or pfSense) or TrueNAS all need a hypervisor.
+- **You want easy rollback.** Snapshots and whole-machine backups make it safe to experiment.
+- **You want separation.** Keep public-facing apps in one VM and private ones in another, or keep a test VM you can wipe.
+- **You want to learn.** Proxmox is a good way to learn virtualization, networking and clustering on cheap hardware.
+
+Then run Docker inside a VM for your apps. You get Docker's huge app library plus Proxmox's backups and flexibility.
+
+## Hardware for Proxmox and Docker
+
+Docker runs on almost anything that runs Linux, including a Raspberry Pi. Proxmox needs a 64-bit Intel or AMD processor; for running VMs it recommends a CPU with Intel VT or AMD-V and at least 2 GB of memory for Proxmox itself plus whatever you give the guests, on SSD storage.
+
+In practice, a mini PC with a recent Intel N-series or Ryzen chip, 16 GB of RAM and an NVMe SSD runs Proxmox with a Docker VM and a few LXC containers comfortably. See our [Proxmox hardware requirements](/mini-pc/proxmox-hardware-requirements/) guide and our picks for the [best mini PC for a home server](/mini-pc/best-mini-pc-home-server/).
+
+## Which should you choose?
+
+1. **New to self-hosting, a few apps, one machine:** Linux plus Docker. Add Proxmox later if you outgrow it.
+2. **You want Windows, a firewall or a NAS OS too:** Proxmox, with Docker in a Debian or Ubuntu VM.
+3. **You want the lowest memory use and accept some tinkering:** Proxmox with Docker in an LXC container, with backups before upgrades.
+4. **Your server is mainly storage:** compare [Proxmox vs Unraid](/mini-pc/proxmox-vs-unraid/) first; Unraid and NAS systems run Docker apps too.
+
+Not sure what to run yet? Our [homelab ideas](/mini-pc/homelab-ideas/) list starts with apps that work well in Docker.

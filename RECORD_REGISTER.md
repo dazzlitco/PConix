@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-060 | 2026-12-05 | Draft: page #76 Proxmox vs Docker | Comparison of Proxmox VMs, LXC and Docker, with the three ways to run Docker on Proxmox; branch `draft/76-proxmox-vs-docker`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,33 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-060 · 2026-12-05 · Draft: page #76 Proxmox vs Docker
+
+**Asked:** draft page #76 with a competitor review, review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "proxmox vs docker", "proxmox lxc container vs docker")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| wundertech.net (updated Apr 2026) | ~900–1,000 | 3 screenshots (Proxmox, Portainer) | Clear decision questions | Anecdotal; no sources; LXC vs VM advice inconsistent; no FAQ |
+| virtualizationhowto.com (Oct 2026) | ~1,900–2,000 | 9 screenshots | Backups, passthrough and isolation covered well | No FAQ; leans to Proxmox; skips OCI images in the body |
+| wz-it.com (Oct 2026) | ~1,800–2,000 | Logos only | VM/LXC/Docker table; OCI images; 7 FAQs | Sales page; unsourced ratings |
+| smenode, zimaspace, stackshare, trustradius | varies | – | – | Thin, vendor or review-site pages |
+
+Gap PConix fills: a plain answer up front, an at-a-glance table, a VM vs LXC vs Docker table (targets "proxmox container" and "lxc proxmox"), the three ways to run Docker on Proxmox with Proxmox's own advice quoted (VM recommended, host not recommended, OCI images still a technology preview), current version (VE 9.3, Nov 25, 2026), licensing and prices from the makers' pages, hardware notes and a 7-question FAQ. 10 sources, mostly primary (Proxmox and Docker docs).
+
+**Built** (branch `draft/76-proxmox-vs-docker`, not merged)
+- `src/content/guides/proxmox-vs-docker.mdx`: comparison, Mini PC & Homelab hub; about 2,280 words on the page, 2 tables, 10 sources.
+- Unsourced claims removed during checks (LXC GPU-sharing claim dropped; LXC problems attributed to VirtualizationHowTo; Docker firewall point sourced to Docker's docs).
+- Catalog entry (compare intent, Homelab tag); related links from Proxmox vs Unraid (plus an inline link), Proxmox hardware requirements and homelab ideas.
+- Checks: build 0 errors; 72 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px (tables scroll inside their wrappers on phones).
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots (see the session summary); publishing on hold. On merge, link #76 with #63 Proxmox Backup Server, #66 GPU passthrough, #69 Proxmox port and login, #70 pfSense vs OPNsense and #72 Proxmox update.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
