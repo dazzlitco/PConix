@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-052 | 2026-12-05 | Draft: page #68 Best Ollama models | Picks by memory and job + searchable list of all 278 library models (new ollamaModels data); branch `draft/68-best-ollama-models`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,36 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-052 · 2026-12-05 · Draft: page #68 Best Ollama models (with full list)
+
+**Asked:** draft page #68 with a competitor review, a review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERPs for "best ollama models", "ollama models list")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| localaimaster.com (Dec 2026) | ~13,000 | 6 screenshots + 3 product photos | Own benchmarks, `ollama list/show` screenshots, VRAM picks | Self-contradicting context and speed figures; heavy course promotion |
+| computingforgeeks cheat sheet (Nov 2026) | ~8,000–9,000 | none inline | Top 15, library table, hardware budgets, 10-question FAQ | Date conflicts; vendor scores unverified; heavy promotion |
+| morphllm.com (Nov 2026) | ~7,000–8,000 | hero only | Coding focus, pull-count list, 8-question FAQ | Conflicting pull counts and sizes; product pitches |
+| dev.to, promptquorum, others | shorter | few | Quick picks | Thin; dated |
+
+Gap PConix fills: picks by GPU memory with exact download sizes and pull commands, picks by job, the 15 most popular, the newest models, and the complete library (278 models) in a searchable, filterable table, all copied from ollama.com on one date. No unverifiable benchmarks.
+
+**Built** (branch `draft/68-best-ollama-models`, not merged)
+- `src/data/ollama-models.json`: 278 records (rank, capabilities, sizes, pulls, updated text; source = each model page; checked 2026-12-05), copied from ollama.com/library (Popular) in the built-in browser. New `ollamaModels` collection in `src/content.config.ts`.
+- Download sizes and context windows for the picks read from each model's tags page the same day.
+- `src/tools/ollama-models/logic.ts` (parsePulls, isCloudOnly, matches) with 4 tests; `OllamaModelTable.astro`: search, filter (local, each capability), sort.
+- `src/content/guides/best-ollama-models.mdx`: guide, Local AI hub; about 1,700 words of guidance plus the 278-row table (about 4,200 words in all), 7-question FAQ.
+- Catalog entry; related links from best local LLMs (plus an inline link), Ollama vs LM Studio, install a local LLM on Windows and how much VRAM.
+- Fixes during checks: cloud-only now means "cloud tag and no size" (20 local models list no size); compact cells for the long table.
+- Checks: build 0 errors; 76 tests; 0 broken links; SEO audit 0 errors; no page overflow at 1280 or 375 px; search/filter/sort tested in Chromium.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review; screenshots; the list goes stale quickly, so refresh the data monthly (with the D-032 refresh); publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 

@@ -1,0 +1,101 @@
+---
+/**
+ * The full Ollama library as a searchable, filterable table.
+ * Data: src/data/ollama-models.json (ollama.com/library, sorted by Popular, on the checked date).
+ */
+import { getCollection } from 'astro:content';
+import { CAPABILITIES, isCloudOnly, parsePulls } from './logic';
+
+const models = (await getCollection('ollamaModels')).map((m) => m.data).sort((a, b) => a.rank - b.rank);
+const checked = models[0]?.checked;
+const checkedText = checked ? checked.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }) : '';
+const localCount = models.filter((m) => !isCloudOnly(m)).length;
+---
+<div class="omt" data-omt>
+  <div class="controls">
+    <label class="field">
+      <span class="small muted">Search by name</span>
+      <input type="search" data-q placeholder="e.g. qwen, gemma, llama" autocomplete="off" />
+    </label>
+    <label class="field">
+      <span class="small muted">Show</span>
+      <select data-filter>
+        <option value="all">All models ({models.length})</option>
+        <option value="local">Runs on your PC ({localCount})</option>
+        {CAPABILITIES.map((c) => <option value={c}>{c[0].toUpperCase() + c.slice(1)}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      <span class="small muted">Sort by</span>
+      <select data-sort>
+        <option value="rank">Most pulls</option>
+        <option value="name">Name (A–Z)</option>
+      </select>
+    </label>
+  </div>
+  <p class="small muted count" aria-live="polite" data-count>{models.length} models</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:600px">
+      <caption class="sr-only">Every model in the Ollama library on {checkedText}, with capabilities, sizes and pull counts</caption>
+      <thead>
+        <tr><th scope="col">#</th><th scope="col">Model</th><th scope="col">Capabilities</th><th scope="col">Sizes</th><th scope="col">Pulls</th><th scope="col">Updated</th></tr>
+      </thead>
+      <tbody data-rows>
+        {models.map((m) => (
+          <tr data-name={m.name} data-caps={m.capabilities.join(' ')} data-cloudonly={isCloudOnly(m) ? '1' : '0'} data-rank={m.rank} data-pulls={parsePulls(m.pulls)}>
+            <td class="num">{m.rank}</td>
+            <td><a href={m.source} rel="nofollow noopener" target="_blank"><code>{m.name}</code></a></td>
+            <td>{m.capabilities.length ? m.capabilities.map((c) => <span class={`cap cap-${c}`}>{c}</span>) : <span class="muted">—</span>}</td>
+            <td class="sizes">{m.sizes.length ? m.sizes.join(', ') : <span class="muted">{isCloudOnly(m) ? 'cloud only' : 'not listed'}</span>}</td>
+            <td class="num">{m.pulls}</td>
+            <td class="small">{m.updated}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">From ollama.com/library sorted by Popular on {checkedText}. "Updated" is as the library showed it that day. Model names link to each model's page on ollama.com.</p>
+</div>
+
+<script>
+  import { matches, type Filter } from './logic';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-omt]')) {
+    const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+    const filter = root.querySelector<HTMLSelectElement>('[data-filter]')!;
+    const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const tbody = root.querySelector<HTMLElement>('[data-rows]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const rows = [...tbody.querySelectorAll<HTMLTableRowElement>('tr')];
+
+    const apply = () => {
+      const f = filter.value as Filter;
+      let shown = 0;
+      for (const r of rows) {
+        const ok = matches({ name: r.dataset.name!, capabilities: r.dataset.caps!.split(' ').filter(Boolean), sizes: r.dataset.cloudonly === '1' ? [] : ['x'] }, q.value, f);
+        r.hidden = !ok;
+        if (ok) shown++;
+      }
+      const sorted = [...rows].sort((a, b) => sort.value === 'name' ? a.dataset.name!.localeCompare(b.dataset.name!) : Number(a.dataset.rank) - Number(b.dataset.rank));
+      tbody.append(...sorted);
+      count.textContent = `${shown} model${shown === 1 ? '' : 's'}`;
+    };
+    q.addEventListener('input', apply);
+    filter.addEventListener('change', apply);
+    sort.addEventListener('change', apply);
+  }
+</script>
+
+<style>
+  .omt { display: flex; flex-direction: column; gap: 12px; margin: 16px 0 24px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 180px; }
+  .field input, .field select { font: inherit; padding: 10px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-surface); color: var(--color-text); min-height: 44px; }
+  .count { margin: 0; }
+  .cap { display: inline-block; margin: 0 4px 4px 0; padding: 1px 8px; border-radius: 999px; font-size: 13px; background: var(--color-surface-sunken); color: var(--color-text); border: 1px solid var(--color-border); }
+  .cap-cloud { background: var(--color-primary-tint); }
+  .sizes { max-width: 190px; }
+  .omt th, .omt td { min-width: 0; padding: 8px 12px; vertical-align: middle; }
+  td code { font-size: 14px; white-space: nowrap; }
+  .omt td.num { white-space: nowrap; }
+</style>

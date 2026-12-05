@@ -1,0 +1,165 @@
+---
+title: "Best Ollama Models by GPU Memory, Plus the Full Model List"
+description: "The best Ollama models for 4 to 48 GB of memory, the best for coding, vision and embeddings, and a searchable list of all 278 models in the Ollama library."
+h1: "Best Ollama models, and the full Ollama model list"
+lede: "With 8 GB of GPU memory, start with qwen3.5 (9B) or gemma4 (E4B), both about 6.6 GB to download. With 16 GB, try gpt-oss 20B. With 24 GB, qwen3.8 27B is the newest large Qwen. Below the picks is every model in the Ollama library, all 278 of them, which you can search and filter."
+keyword: best ollama models
+hub: local-ai
+type: guide
+published: 2026-12-05
+updated: 2026-12-05
+related: ["/local-ai/best-local-llm/", "/tools/llm-vram-calculator/", "/local-ai/how-much-vram/", "/local-ai/ollama-vs-lm-studio/", "/local-ai/best-local-llm-coding/", "/local-ai/install-local-llm-windows/"]
+faq:
+  - q: "What is the best Ollama model?"
+    a: "The best one is the newest capable model that fits your memory. On December 5, 2026: qwen3.5 9B or gemma4 E4B for 8 GB, gemma4 12B for 12 GB, gpt-oss 20B for 16 GB, and qwen3.8 27B for 24 GB. Check the size against your GPU memory before you pull."
+  - q: "How do I see the list of Ollama models?"
+    a: "Run ollama ls to list the models already on your computer, and ollama ps to see which are loaded right now. To see every model you can download, browse ollama.com/library, or search the full list on this page."
+  - q: "How many models are in the Ollama library?"
+    a: "278 on December 5, 2026, when we copied the library. 21 of them are cloud-only models that run on Ollama's servers; the other 257 can be downloaded and run on your own computer."
+  - q: "Which Ollama model is best for coding?"
+    a: "For a 24 GB GPU, qwen3-coder 30B (19 GB) is built for coding agents. With 16 GB, devstral-small-2 24B (15 GB) is made for exploring codebases and editing multiple files. For autocomplete on small GPUs, qwen2.5-coder comes in sizes from 0.5B to 32B."
+  - q: "How much memory does an Ollama model need?"
+    a: "At least its download size, because the weights are loaded into memory, plus extra for the context window. A 6.6 GB model fits an 8 GB GPU with a modest context. Work it out for your model and context length with our LLM VRAM calculator."
+  - q: "What are Ollama cloud models?"
+    a: "Models that run on Ollama's cloud service instead of your computer, so you can use models too large for your hardware. They need an Ollama account, and Ollama says it does not use prompts and responses to train models. Models tagged cloud with no size listed are cloud-only."
+  - q: "Is the most popular Ollama model the best?"
+    a: "Not necessarily. Pull counts add up over years, so older models such as llama3.1 and llama3.2 still lead the list. Newer families like gemma4, qwen3.5 and qwen3.8 support more, such as vision, tools and thinking, at the same size."
+sources:
+  - title: "Ollama: Model library, sorted by Popular (copied 5 Dec 2026)"
+    url: "https://ollama.com/library"
+  - title: "Ollama: model tag pages (download sizes and context windows)"
+    url: "https://ollama.com/library/gemma4/tags"
+  - title: "Ollama docs: CLI reference"
+    url: "https://docs.ollama.com/cli.md"
+  - title: "Ollama docs: Cloud"
+    url: "https://docs.ollama.com/cloud.md"
+---
+
+import OllamaModelTable from '../../tools/ollama-models/OllamaModelTable.astro';
+
+## How we chose
+
+> We copied the whole Ollama library on December 5, 2026: every model's capabilities, sizes and pull count, plus the download size and context window of each model we recommend from its tags page. We picked by what fits common amounts of GPU memory, how new the model is and what it can do. We have not run our own benchmarks. New models arrive every week, so check the library too.
+
+Sizes below are Ollama's download sizes for the default 4-bit (Q4_K_M or similar) tag. All of these picks have a context window of 128K tokens or more. A model needs at least that much memory, plus room for its context window. Check your exact setup with the [LLM VRAM calculator](/tools/llm-vram-calculator/).
+
+## Best Ollama models by GPU memory
+
+| Your GPU memory | Model | Pull command | Download | Can do |
+| --- | --- | --- | --- | --- |
+| 4 GB or CPU only | Llama 3.2 3B | `ollama run llama3.2` | 2.0 GB | Tools |
+| 4–6 GB | Qwen3.5 4B | `ollama run qwen3.5:4b` | 3.3 GB | Vision, tools, thinking |
+| 8 GB | Qwen3.5 9B | `ollama run qwen3.5` | 6.6 GB | Vision, tools, thinking |
+| 8 GB | Gemma 4 E4B | `ollama run gemma4` | 6.6 GB | Vision, tools, thinking, audio |
+| 12 GB | Gemma 4 12B | `ollama run gemma4:12b` | 8.0 GB | Vision, tools, thinking, audio |
+| 16 GB | gpt-oss 20B | `ollama run gpt-oss` | 14 GB | Tools, thinking |
+| 24 GB | Qwen3.8 27B | `ollama run qwen3.8` | 18 GB | Vision, tools, thinking |
+| 24 GB | Gemma 4 31B | `ollama run gemma4:31b` | 20 GB | Vision, tools, thinking, audio |
+| 48 GB | Llama 3.3 70B | `ollama run llama3.3` | 43 GB | Tools |
+| 80 GB or more | gpt-oss 120B | `ollama run gpt-oss:120b` | 65 GB | Tools, thinking |
+
+The 16 GB pick is tight: at 14 GB, gpt-oss 20B leaves little room for a long context on a 16 GB card. If it spills into system memory it slows down; shorten the context or pick Gemma 4 12B instead. For a deeper look at which open models fit which GPU, see [best local LLMs](/local-ai/best-local-llm/).
+
+## Best Ollama models by job
+
+### General chat and assistants
+
+- **qwen3.5** (0.8B to 122B): the most pulled new family, with vision, tools and thinking at every size. Its default `ollama run qwen3.5` is the 9B.
+- **gemma4** (E2B to 31B): Google's newest, and the only popular family here that also lists audio. The default is E4B.
+- **qwen3.8** (27B): the newest large Qwen, updated two days before we checked.
+
+### Coding
+
+| Model | Size to pull | Download | Context | Notes |
+| --- | --- | --- | --- | --- |
+| qwen3-coder | 30B | 19 GB | 256K | Long-context coding and agent tasks |
+| devstral-small-2 | 24B | 15 GB | 384K | Built for coding agents that explore codebases and edit many files |
+| qwen2.5-coder | 0.5B to 32B | 0.4 to 20 GB | 32K | Small sizes suit code completion on modest GPUs |
+
+More on picking a coding model in [best local LLM for coding](/local-ai/best-local-llm-coding/).
+
+### Reasoning
+
+**deepseek-r1** is one of the most pulled models in the library and lists tools and thinking. The 8B (5.2 GB) suits 8 GB GPUs, the 14B (9.0 GB) 12 GB, and the 32B (20 GB) 24 GB. Most of the new families above also have a thinking mode.
+
+### Vision and documents
+
+- **qwen3-vl** (2B to 235B): Qwen's vision-language family; the 8B is 6.2 GB.
+- **gemma4**, **qwen3.5** and **qwen3.8** read images too, so you may not need a separate vision model.
+- **glm-ocr** (2.7 GB): built for reading complex documents.
+
+### Embeddings for search and RAG
+
+- **nomic-embed-text** (274 MB): the second most pulled model in the whole library, with a 2K context.
+- **qwen3-embedding** (0.6B, 4B, 8B): larger, with a 32K to 40K context.
+- **embeddinggemma** (300M) and **mxbai-embed-large** (335M) are other small options.
+
+### Small models for laptops and mini PCs
+
+For machines without a strong GPU, try **llama3.2** 1B or 3B, **qwen3.5** 0.8B to 4B, **gemma4** E2B or **phi4-mini** (2.5 GB). See [how much VRAM you need](/local-ai/how-much-vram/) for what each size needs.
+
+## The most popular Ollama models
+
+The 15 most pulled models on December 5, 2026. Popularity builds up over years, so older models rank high.
+
+| # | Model | Pulls | Capabilities | Last updated |
+| --- | --- | --- | --- | --- |
+| 1 | llama3.1 | 121.6M | Tools | 2 years ago |
+| 2 | nomic-embed-text | 100.2M | Embedding | 2 years ago |
+| 3 | deepseek-r1 | 95.7M | Tools, thinking | 1 year ago |
+| 4 | llama3.2 | 89M | Tools | 2 years ago |
+| 5 | qwen2.5 | 48.6M | Tools | 2 years ago |
+| 6 | qwen3 | 45.7M | Tools, thinking | 1 year ago |
+| 7 | gemma3 | 42.4M | Vision | 1 month ago |
+| 8 | gemma2 | 38.2M | – | 2 years ago |
+| 9 | mistral | 34.4M | Tools | 1 year ago |
+| 10 | gemma4 | 30.5M | Vision, tools, thinking, audio, cloud | 1 month ago |
+| 11 | qwen3.5 | 28.4M | Vision, tools, thinking | 1 month ago |
+| 12 | llama3 | 26.1M | – | 2 years ago |
+| 13 | qwen2.5-coder | 24.8M | Tools | 1 year ago |
+| 14 | phi3 | 18.4M | – | 2 years ago |
+| 15 | mxbai-embed-large | 17.7M | Embedding | 2 years ago |
+
+## Newest models in the library
+
+Updated in the week before we checked:
+
+- **qwen4**: Qwen's newest, with vision, tools and thinking. Its 35B-A3B 4-bit tag is a 37 GB download with a 1M context.
+- **qwen3.8** 27B (18 GB), **medgemma2** (E4B and 26B), **molmo3** (4B and 8B) and **flint-1.1**.
+- **inkling-2-mini**: a 26B mixture-of-experts model (19 GB) with a 1M context.
+- Cloud-only: **glm-5.4** and **ergo**.
+
+## The full Ollama model list
+
+Every model in the library, all 278. Search by name, show only models that run on your PC, or filter by what they can do.
+
+<OllamaModelTable />
+
+## How to list, pull and remove Ollama models
+
+| Task | Command |
+| --- | --- |
+| Download and start a model | `ollama run gemma4` |
+| Download only | `ollama pull gemma4` |
+| List models on your computer | `ollama ls` |
+| See which models are loaded now | `ollama ps` |
+| Unload a model | `ollama stop gemma4` |
+| Delete a model | `ollama rm gemma4` |
+
+Add a tag after a colon for a specific size or quantization, for example `ollama run gemma4:12b`. Without a tag you get the model's `latest` tag, which is usually a mid-sized 4-bit version. New to Ollama? See [how to install a local LLM on Windows](/local-ai/install-local-llm-windows/) or compare it with [LM Studio](/local-ai/ollama-vs-lm-studio/).
+
+## What the capability tags mean
+
+| Tag | Meaning |
+| --- | --- |
+| tools | Can call functions or tools you give it, for agents and apps |
+| thinking | Can reason step by step before answering |
+| vision | Accepts images as input |
+| audio | Accepts audio as input |
+| embedding | Turns text into vectors for search and RAG, not for chat |
+| decision | Returns choices, yes/no answers or scores for structured questions |
+| cloud | Can run on Ollama's cloud service; cloud-only if no size is listed |
+
+## About cloud models
+
+Ollama's cloud models run on Ollama's servers, not your computer, so you can use models far larger than your GPU. They need an Ollama account, and Ollama says it does not use prompts and responses to train models. If you want everything to stay on your machine, stick to models with a size listed and leave out the cloud tags.

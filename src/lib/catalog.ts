@@ -58,6 +58,7 @@ export const CATALOG: CatalogItem[] = [
   { title: 'Install a local LLM on Windows', href: '/local-ai/install-local-llm-windows/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Run a language model on your own PC.', live: true },
   { title: 'How much VRAM do I need?', href: '/local-ai/how-much-vram/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'GPU memory for local AI models, explained.', live: true },
   { title: 'Best local LLMs', href: '/local-ai/best-local-llm/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Open models worth running at home.', live: true },
+  { title: 'Best Ollama models', href: '/local-ai/best-ollama-models/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Picks by GPU memory, plus all 278 models in the Ollama library.', live: true },
   { title: 'Best local LLM for coding', href: '/local-ai/best-local-llm-coding/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'Coding models you can run yourself.', live: true },
   { title: 'Best open-source LLMs to run locally', href: '/local-ai/best-open-source-llms/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'The open models people actually run.', live: true },
   { title: 'Ryzen AI Max+ 395 for local AI', href: '/local-ai/ryzen-ai-max-395/', hub: 'local-ai', intent: 'learn', tag: 'Local AI', blurb: 'What the big-memory APU can run.', live: true },

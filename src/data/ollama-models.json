@@ -1,0 +1,4223 @@
+[
+ {
+  "id": "llama3.1",
+  "name": "llama3.1",
+  "rank": 1,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "8b",
+   "70b",
+   "405b"
+  ],
+  "pulls": "121.6M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama3.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nomic-embed-text",
+  "name": "nomic-embed-text",
+  "rank": 2,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [],
+  "pulls": "100.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/nomic-embed-text",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-r1",
+  "name": "deepseek-r1",
+  "rank": 3,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "1.5b",
+   "7b",
+   "8b",
+   "14b",
+   "32b",
+   "70b",
+   "671b"
+  ],
+  "pulls": "95.7M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/deepseek-r1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama3.2",
+  "name": "llama3.2",
+  "rank": 4,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "1b",
+   "3b"
+  ],
+  "pulls": "89M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama3.2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen2.5",
+  "name": "qwen2.5",
+  "rank": 5,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "0.5b",
+   "1.5b",
+   "3b",
+   "7b",
+   "14b",
+   "32b",
+   "72b"
+  ],
+  "pulls": "48.6M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/qwen2.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3",
+  "name": "qwen3",
+  "rank": 6,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "0.6b",
+   "1.7b",
+   "4b",
+   "8b",
+   "14b",
+   "30b",
+   "32b",
+   "235b"
+  ],
+  "pulls": "45.7M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/qwen3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "gemma3",
+  "name": "gemma3",
+  "rank": 7,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "270m",
+   "1b",
+   "4b",
+   "12b",
+   "27b"
+  ],
+  "pulls": "42.4M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/gemma3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "gemma2",
+  "name": "gemma2",
+  "rank": 8,
+  "capabilities": [],
+  "sizes": [
+   "2b",
+   "9b",
+   "27b"
+  ],
+  "pulls": "38.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/gemma2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral",
+  "name": "mistral",
+  "rank": 9,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "34.4M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/mistral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "gemma4",
+  "name": "gemma4",
+  "rank": 10,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "audio",
+   "cloud"
+  ],
+  "sizes": [
+   "e2b",
+   "e4b",
+   "12b",
+   "26b",
+   "31b"
+  ],
+  "pulls": "30.5M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/gemma4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3.5",
+  "name": "qwen3.5",
+  "rank": 11,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "0.8b",
+   "2b",
+   "4b",
+   "9b",
+   "27b",
+   "35b",
+   "122b"
+  ],
+  "pulls": "28.4M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/qwen3.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama3",
+  "name": "llama3",
+  "rank": 12,
+  "capabilities": [],
+  "sizes": [
+   "8b",
+   "70b"
+  ],
+  "pulls": "26.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen2.5-coder",
+  "name": "qwen2.5-coder",
+  "rank": 13,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "0.5b",
+   "1.5b",
+   "3b",
+   "7b",
+   "14b",
+   "32b"
+  ],
+  "pulls": "24.8M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/qwen2.5-coder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phi3",
+  "name": "phi3",
+  "rank": 14,
+  "capabilities": [],
+  "sizes": [
+   "3.8b",
+   "14b"
+  ],
+  "pulls": "18.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/phi3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mxbai-embed-large",
+  "name": "mxbai-embed-large",
+  "rank": 15,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "335m"
+  ],
+  "pulls": "17.7M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/mxbai-embed-large",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "gpt-oss",
+  "name": "gpt-oss",
+  "rank": 16,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [
+   "20b",
+   "120b"
+  ],
+  "pulls": "16.3M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/gpt-oss",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llava",
+  "name": "llava",
+  "rank": 17,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "7b",
+   "13b",
+   "34b"
+  ],
+  "pulls": "15.5M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llava",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3-coder",
+  "name": "qwen3-coder",
+  "rank": 18,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "30b",
+   "480b"
+  ],
+  "pulls": "11.7M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/qwen3-coder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "glm-ocr",
+  "name": "glm-ocr",
+  "rank": 19,
+  "capabilities": [
+   "vision",
+   "tools"
+  ],
+  "sizes": [],
+  "pulls": "9.6M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/glm-ocr",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "bge-m3",
+  "name": "bge-m3",
+  "rank": 20,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "567m"
+  ],
+  "pulls": "9.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/bge-m3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "codellama",
+  "name": "codellama",
+  "rank": 21,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b",
+   "34b",
+   "70b"
+  ],
+  "pulls": "8.7M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/codellama",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "gemma",
+  "name": "gemma",
+  "rank": 22,
+  "capabilities": [],
+  "sizes": [
+   "2b",
+   "7b"
+  ],
+  "pulls": "8.5M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/gemma",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen",
+  "name": "qwen",
+  "rank": 23,
+  "capabilities": [],
+  "sizes": [
+   "0.5b",
+   "1.8b",
+   "4b",
+   "7b",
+   "14b",
+   "32b",
+   "72b",
+   "110b"
+  ],
+  "pulls": "8.5M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/qwen",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3.8",
+  "name": "qwen3.8",
+  "rank": 24,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "27b"
+  ],
+  "pulls": "8.2M",
+  "updated": "2 days ago",
+  "source": "https://ollama.com/library/qwen3.8",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3.6",
+  "name": "qwen3.6",
+  "rank": 25,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "27b",
+   "35b"
+  ],
+  "pulls": "8M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/qwen3.6",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phi4",
+  "name": "phi4",
+  "rank": 26,
+  "capabilities": [],
+  "sizes": [
+   "14b"
+  ],
+  "pulls": "7.9M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/phi4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3-vl",
+  "name": "qwen3-vl",
+  "rank": 27,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "2b",
+   "4b",
+   "8b",
+   "30b",
+   "32b",
+   "235b"
+  ],
+  "pulls": "7.7M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/qwen3-vl",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama2",
+  "name": "llama2",
+  "rank": 28,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b",
+   "70b"
+  ],
+  "pulls": "7.7M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "tinyllama",
+  "name": "tinyllama",
+  "rank": 29,
+  "capabilities": [],
+  "sizes": [
+   "1.1b"
+  ],
+  "pulls": "7M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/tinyllama",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen2.5vl",
+  "name": "qwen2.5vl",
+  "rank": 30,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "3b",
+   "7b",
+   "32b",
+   "72b"
+  ],
+  "pulls": "6.8M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/qwen2.5vl",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen2",
+  "name": "qwen2",
+  "rank": 31,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "0.5b",
+   "1.5b",
+   "7b",
+   "72b"
+  ],
+  "pulls": "6.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/qwen2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-nemo",
+  "name": "mistral-nemo",
+  "rank": 32,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "12b"
+  ],
+  "pulls": "5.8M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/mistral-nemo",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "minicpm-v",
+  "name": "minicpm-v",
+  "rank": 33,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "8b"
+  ],
+  "pulls": "5.8M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/minicpm-v",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama3.2-vision",
+  "name": "llama3.2-vision",
+  "rank": 34,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "11b",
+   "90b"
+  ],
+  "pulls": "5.7M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/llama3.2-vision",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-coder",
+  "name": "deepseek-coder",
+  "rank": 35,
+  "capabilities": [],
+  "sizes": [
+   "1.3b",
+   "6.7b",
+   "33b"
+  ],
+  "pulls": "5M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/deepseek-coder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3-embedding",
+  "name": "qwen3-embedding",
+  "rank": 36,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "0.6b",
+   "4b",
+   "8b"
+  ],
+  "pulls": "5M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/qwen3-embedding",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama3.3",
+  "name": "llama3.3",
+  "rank": 37,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "70b"
+  ],
+  "pulls": "4.5M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/llama3.3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "dolphin3",
+  "name": "dolphin3",
+  "rank": 38,
+  "capabilities": [],
+  "sizes": [
+   "8b"
+  ],
+  "pulls": "4.3M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/dolphin3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "smollm2",
+  "name": "smollm2",
+  "rank": 39,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "135m",
+   "360m",
+   "1.7b"
+  ],
+  "pulls": "4.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/smollm2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "all-minilm",
+  "name": "all-minilm",
+  "rank": 40,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "22m",
+   "33m"
+  ],
+  "pulls": "4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/all-minilm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-v3",
+  "name": "deepseek-v3",
+  "rank": 41,
+  "capabilities": [],
+  "sizes": [
+   "671b"
+  ],
+  "pulls": "3.9M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/deepseek-v3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "olmo2",
+  "name": "olmo2",
+  "rank": 42,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b"
+  ],
+  "pulls": "3.8M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/olmo2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-coder-v2",
+  "name": "deepseek-coder-v2",
+  "rank": 43,
+  "capabilities": [],
+  "sizes": [
+   "16b",
+   "236b"
+  ],
+  "pulls": "3.5M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/deepseek-coder-v2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "codegemma",
+  "name": "codegemma",
+  "rank": 44,
+  "capabilities": [],
+  "sizes": [
+   "2b",
+   "7b"
+  ],
+  "pulls": "3.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/codegemma",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "snowflake-arctic-embed",
+  "name": "snowflake-arctic-embed",
+  "rank": 45,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "22m",
+   "33m",
+   "110m",
+   "137m",
+   "335m"
+  ],
+  "pulls": "3.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/snowflake-arctic-embed",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "orca-mini",
+  "name": "orca-mini",
+  "rank": 46,
+  "capabilities": [],
+  "sizes": [
+   "3b",
+   "7b",
+   "13b",
+   "70b"
+  ],
+  "pulls": "3.2M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/orca-mini",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-small",
+  "name": "mistral-small",
+  "rank": 47,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "22b",
+   "24b"
+  ],
+  "pulls": "3.2M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/mistral-small",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "starcoder2",
+  "name": "starcoder2",
+  "rank": 48,
+  "capabilities": [],
+  "sizes": [
+   "3b",
+   "7b",
+   "15b"
+  ],
+  "pulls": "3.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/starcoder2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3.1-moe",
+  "name": "granite3.1-moe",
+  "rank": 49,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "1b",
+   "3b"
+  ],
+  "pulls": "3.1M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/granite3.1-moe",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-3-super",
+  "name": "nemotron-3-super",
+  "rank": 50,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [
+   "120b"
+  ],
+  "pulls": "3.1M",
+  "updated": "8 months ago",
+  "source": "https://ollama.com/library/nemotron-3-super",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "embeddinggemma",
+  "name": "embeddinggemma",
+  "rank": 51,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "300m"
+  ],
+  "pulls": "3.1M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/embeddinggemma",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "translategemma",
+  "name": "translategemma",
+  "rank": 52,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "4b",
+   "12b",
+   "27b"
+  ],
+  "pulls": "3M",
+  "updated": "10 months ago",
+  "source": "https://ollama.com/library/translategemma",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mixtral",
+  "name": "mixtral",
+  "rank": 53,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "8x7b",
+   "8x22b"
+  ],
+  "pulls": "3M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/mixtral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "devstral-small-2",
+  "name": "devstral-small-2",
+  "rank": 54,
+  "capabilities": [
+   "vision",
+   "tools"
+  ],
+  "sizes": [
+   "24b"
+  ],
+  "pulls": "2.9M",
+  "updated": "11 months ago",
+  "source": "https://ollama.com/library/devstral-small-2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama2-uncensored",
+  "name": "llama2-uncensored",
+  "rank": 55,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "70b"
+  ],
+  "pulls": "2.8M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/llama2-uncensored",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "falcon3",
+  "name": "falcon3",
+  "rank": 56,
+  "capabilities": [],
+  "sizes": [
+   "1b",
+   "3b",
+   "7b",
+   "10b"
+  ],
+  "pulls": "2.7M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/falcon3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "gemma3n",
+  "name": "gemma3n",
+  "rank": 57,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "e2b",
+   "e4b"
+  ],
+  "pulls": "2.6M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/gemma3n",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-small3.2",
+  "name": "mistral-small3.2",
+  "rank": 58,
+  "capabilities": [
+   "vision",
+   "tools"
+  ],
+  "sizes": [
+   "24b"
+  ],
+  "pulls": "2.6M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/mistral-small3.2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "smollm",
+  "name": "smollm",
+  "rank": 59,
+  "capabilities": [],
+  "sizes": [
+   "135m",
+   "360m",
+   "1.7b"
+  ],
+  "pulls": "2.5M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/smollm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "sqlcoder",
+  "name": "sqlcoder",
+  "rank": 60,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "15b"
+  ],
+  "pulls": "2.5M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/sqlcoder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llava-llama3",
+  "name": "llava-llama3",
+  "rank": 61,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "8b"
+  ],
+  "pulls": "2.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llava-llama3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwq",
+  "name": "qwq",
+  "rank": 62,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "32b"
+  ],
+  "pulls": "2.3M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/qwq",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "moondream",
+  "name": "moondream",
+  "rank": 63,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "1.8b"
+  ],
+  "pulls": "2.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/moondream",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3-coder-next",
+  "name": "qwen3-coder-next",
+  "rank": 64,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [],
+  "pulls": "2.3M",
+  "updated": "10 months ago",
+  "source": "https://ollama.com/library/qwen3-coder-next",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "dolphin-llama3",
+  "name": "dolphin-llama3",
+  "rank": 65,
+  "capabilities": [],
+  "sizes": [
+   "8b",
+   "70b"
+  ],
+  "pulls": "2.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/dolphin-llama3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "glm-4.7-flash",
+  "name": "glm-4.7-flash",
+  "rank": 66,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "2.3M",
+  "updated": "6 months ago",
+  "source": "https://ollama.com/library/glm-4.7-flash",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "starcoder",
+  "name": "starcoder",
+  "rank": 67,
+  "capabilities": [],
+  "sizes": [
+   "1b",
+   "3b",
+   "7b",
+   "15b"
+  ],
+  "pulls": "2.2M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/starcoder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "cogito",
+  "name": "cogito",
+  "rank": 68,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "3b",
+   "8b",
+   "14b",
+   "32b",
+   "70b"
+  ],
+  "pulls": "2.2M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/cogito",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "wizardcoder",
+  "name": "wizardcoder",
+  "rank": 69,
+  "capabilities": [],
+  "sizes": [
+   "33b"
+  ],
+  "pulls": "2.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/wizardcoder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "dolphin-mixtral",
+  "name": "dolphin-mixtral",
+  "rank": 70,
+  "capabilities": [],
+  "sizes": [
+   "8x7b",
+   "8x22b"
+  ],
+  "pulls": "2M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/dolphin-mixtral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "openhermes",
+  "name": "openhermes",
+  "rank": 71,
+  "capabilities": [],
+  "sizes": [],
+  "pulls": "2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/openhermes",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "dolphin-mistral",
+  "name": "dolphin-mistral",
+  "rank": 72,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/dolphin-mistral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama4",
+  "name": "llama4",
+  "rank": 73,
+  "capabilities": [
+   "vision",
+   "tools"
+  ],
+  "sizes": [
+   "16x17b",
+   "128x17b"
+  ],
+  "pulls": "2M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/llama4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phi4-mini",
+  "name": "phi4-mini",
+  "rank": 74,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "3.8b"
+  ],
+  "pulls": "1.9M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/phi4-mini",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "hermes3",
+  "name": "hermes3",
+  "rank": 75,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "3b",
+   "8b",
+   "70b",
+   "405b"
+  ],
+  "pulls": "1.9M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/hermes3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite-code",
+  "name": "granite-code",
+  "rank": 76,
+  "capabilities": [],
+  "sizes": [
+   "3b",
+   "8b",
+   "20b",
+   "34b"
+  ],
+  "pulls": "1.8M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/granite-code",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phi4-reasoning",
+  "name": "phi4-reasoning",
+  "rank": 77,
+  "capabilities": [],
+  "sizes": [
+   "14b"
+  ],
+  "pulls": "1.8M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/phi4-reasoning",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "ministral-3",
+  "name": "ministral-3",
+  "rank": 78,
+  "capabilities": [
+   "vision",
+   "tools"
+  ],
+  "sizes": [
+   "3b",
+   "8b",
+   "14b"
+  ],
+  "pulls": "1.7M",
+  "updated": "11 months ago",
+  "source": "https://ollama.com/library/ministral-3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "yi",
+  "name": "yi",
+  "rank": 79,
+  "capabilities": [],
+  "sizes": [
+   "6b",
+   "9b",
+   "34b"
+  ],
+  "pulls": "1.7M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/yi",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "dolphin-phi",
+  "name": "dolphin-phi",
+  "rank": 80,
+  "capabilities": [],
+  "sizes": [
+   "2.7b"
+  ],
+  "pulls": "1.7M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/dolphin-phi",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite4",
+  "name": "granite4",
+  "rank": 81,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "350m",
+   "1b",
+   "3b"
+  ],
+  "pulls": "1.6M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/granite4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "command-r",
+  "name": "command-r",
+  "rank": 82,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "35b"
+  ],
+  "pulls": "1.6M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/command-r",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phi",
+  "name": "phi",
+  "rank": 83,
+  "capabilities": [],
+  "sizes": [
+   "2.7b"
+  ],
+  "pulls": "1.6M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/phi",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-openorca",
+  "name": "mistral-openorca",
+  "rank": 84,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "1.6M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/mistral-openorca",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "magistral",
+  "name": "magistral",
+  "rank": 85,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "24b"
+  ],
+  "pulls": "1.5M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/magistral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nomic-embed-text-v2-moe",
+  "name": "nomic-embed-text-v2-moe",
+  "rank": 86,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [],
+  "pulls": "1.5M",
+  "updated": "11 months ago",
+  "source": "https://ollama.com/library/nomic-embed-text-v2-moe",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "openchat",
+  "name": "openchat",
+  "rank": 87,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "1.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/openchat",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "codestral",
+  "name": "codestral",
+  "rank": 88,
+  "capabilities": [],
+  "sizes": [
+   "22b"
+  ],
+  "pulls": "1.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/codestral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "vicuna",
+  "name": "vicuna",
+  "rank": 89,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b",
+   "33b"
+  ],
+  "pulls": "1.4M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/vicuna",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-large",
+  "name": "mistral-large",
+  "rank": 90,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "123b"
+  ],
+  "pulls": "1.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/mistral-large",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "wizard-vicuna-uncensored",
+  "name": "wizard-vicuna-uncensored",
+  "rank": 91,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b",
+   "30b"
+  ],
+  "pulls": "1.4M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/wizard-vicuna-uncensored",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-llm",
+  "name": "deepseek-llm",
+  "rank": 92,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "67b"
+  ],
+  "pulls": "1.4M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/deepseek-llm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "falcon",
+  "name": "falcon",
+  "rank": 93,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "40b",
+   "180b"
+  ],
+  "pulls": "1.4M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/falcon",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "zephyr",
+  "name": "zephyr",
+  "rank": 94,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "141b"
+  ],
+  "pulls": "1.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/zephyr",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "glm4",
+  "name": "glm4",
+  "rank": 95,
+  "capabilities": [],
+  "sizes": [
+   "9b"
+  ],
+  "pulls": "1.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/glm4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "lfm2.5-thinking",
+  "name": "lfm2.5-thinking",
+  "rank": 96,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "1.2b"
+  ],
+  "pulls": "1.3M",
+  "updated": "10 months ago",
+  "source": "https://ollama.com/library/lfm2.5-thinking",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nous-hermes",
+  "name": "nous-hermes",
+  "rank": 97,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b"
+  ],
+  "pulls": "1.3M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/nous-hermes",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llava-phi3",
+  "name": "llava-phi3",
+  "rank": 98,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "3.8b"
+  ],
+  "pulls": "1.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llava-phi3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "neural-chat",
+  "name": "neural-chat",
+  "rank": 99,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "1.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/neural-chat",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepscaler",
+  "name": "deepscaler",
+  "rank": 100,
+  "capabilities": [],
+  "sizes": [
+   "1.5b"
+  ],
+  "pulls": "1.3M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/deepscaler",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-v2",
+  "name": "deepseek-v2",
+  "rank": 101,
+  "capabilities": [],
+  "sizes": [
+   "16b",
+   "236b"
+  ],
+  "pulls": "1.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/deepseek-v2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "wizardlm2",
+  "name": "wizardlm2",
+  "rank": 102,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "8x22b"
+  ],
+  "pulls": "1.3M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/wizardlm2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama2-chinese",
+  "name": "llama2-chinese",
+  "rank": 103,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b"
+  ],
+  "pulls": "1.2M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/llama2-chinese",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen2-math",
+  "name": "qwen2-math",
+  "rank": 104,
+  "capabilities": [],
+  "sizes": [
+   "1.5b",
+   "7b",
+   "72b"
+  ],
+  "pulls": "1.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/qwen2-math",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "stablelm2",
+  "name": "stablelm2",
+  "rank": 105,
+  "capabilities": [],
+  "sizes": [
+   "1.6b",
+   "12b"
+  ],
+  "pulls": "1.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/stablelm2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "openthinker",
+  "name": "openthinker",
+  "rank": 106,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "32b"
+  ],
+  "pulls": "1.2M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/openthinker",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "devstral",
+  "name": "devstral",
+  "rank": 107,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "24b"
+  ],
+  "pulls": "1.2M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/devstral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3.3",
+  "name": "granite3.3",
+  "rank": 108,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "2b",
+   "8b"
+  ],
+  "pulls": "1.2M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/granite3.3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "yi-coder",
+  "name": "yi-coder",
+  "rank": 109,
+  "capabilities": [],
+  "sizes": [
+   "1.5b",
+   "9b"
+  ],
+  "pulls": "1.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/yi-coder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "codeqwen",
+  "name": "codeqwen",
+  "rank": 110,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "1.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/codeqwen",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "aya",
+  "name": "aya",
+  "rank": 111,
+  "capabilities": [],
+  "sizes": [
+   "8b",
+   "35b"
+  ],
+  "pulls": "1.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/aya",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "lfm2",
+  "name": "lfm2",
+  "rank": 112,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "24b"
+  ],
+  "pulls": "1.2M",
+  "updated": "9 months ago",
+  "source": "https://ollama.com/library/lfm2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nous-hermes2",
+  "name": "nous-hermes2",
+  "rank": 113,
+  "capabilities": [],
+  "sizes": [
+   "10.7b",
+   "34b"
+  ],
+  "pulls": "1.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/nous-hermes2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "wizard-math",
+  "name": "wizard-math",
+  "rank": 114,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b",
+   "70b"
+  ],
+  "pulls": "1.2M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/wizard-math",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "internlm2",
+  "name": "internlm2",
+  "rank": 115,
+  "capabilities": [],
+  "sizes": [
+   "1m",
+   "1.8b",
+   "7b",
+   "20b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/internlm2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "stable-code",
+  "name": "stable-code",
+  "rank": 116,
+  "capabilities": [],
+  "sizes": [
+   "3b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/stable-code",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama-guard3",
+  "name": "llama-guard3",
+  "rank": 117,
+  "capabilities": [],
+  "sizes": [
+   "1b",
+   "8b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama-guard3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "aya-expanse",
+  "name": "aya-expanse",
+  "rank": 118,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "8b",
+   "32b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/aya-expanse",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "xwinlm",
+  "name": "xwinlm",
+  "rank": 119,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b"
+  ],
+  "pulls": "1.1M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/xwinlm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3.1-dense",
+  "name": "granite3.1-dense",
+  "rank": 120,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "2b",
+   "8b"
+  ],
+  "pulls": "1.1M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/granite3.1-dense",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3-dense",
+  "name": "granite3-dense",
+  "rank": 121,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "2b",
+   "8b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/granite3-dense",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "dolphincoder",
+  "name": "dolphincoder",
+  "rank": 122,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "15b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/dolphincoder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phi3.5",
+  "name": "phi3.5",
+  "rank": 123,
+  "capabilities": [],
+  "sizes": [
+   "3.8b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/phi3.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama3-chatqa",
+  "name": "llama3-chatqa",
+  "rank": 124,
+  "capabilities": [],
+  "sizes": [
+   "8b",
+   "70b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama3-chatqa",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "samantha-mistral",
+  "name": "samantha-mistral",
+  "rank": 125,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "1.1M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/samantha-mistral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "yarn-llama2",
+  "name": "yarn-llama2",
+  "rank": 126,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b"
+  ],
+  "pulls": "1.1M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/yarn-llama2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3.2-vision",
+  "name": "granite3.2-vision",
+  "rank": 127,
+  "capabilities": [
+   "vision",
+   "tools"
+  ],
+  "sizes": [
+   "2b"
+  ],
+  "pulls": "1.1M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/granite3.2-vision",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama3-gradient",
+  "name": "llama3-gradient",
+  "rank": 128,
+  "capabilities": [],
+  "sizes": [
+   "8b",
+   "70b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama3-gradient",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama3-groq-tool-use",
+  "name": "llama3-groq-tool-use",
+  "rank": 129,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "8b",
+   "70b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama3-groq-tool-use",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-3-nano",
+  "name": "nemotron-3-nano",
+  "rank": 130,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "4b",
+   "30b"
+  ],
+  "pulls": "1.1M",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nemotron-3-nano",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-small3.1",
+  "name": "mistral-small3.1",
+  "rank": 131,
+  "capabilities": [
+   "vision",
+   "tools"
+  ],
+  "sizes": [
+   "24b"
+  ],
+  "pulls": "1.1M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/mistral-small3.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phind-codellama",
+  "name": "phind-codellama",
+  "rank": 132,
+  "capabilities": [],
+  "sizes": [
+   "34b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/phind-codellama",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "starling-lm",
+  "name": "starling-lm",
+  "rank": 133,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "1.1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/starling-lm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3-moe",
+  "name": "granite3-moe",
+  "rank": 134,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "1b",
+   "3b"
+  ],
+  "pulls": "1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/granite3-moe",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "stable-beluga",
+  "name": "stable-beluga",
+  "rank": 135,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b",
+   "70b"
+  ],
+  "pulls": "1M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/stable-beluga",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "solar",
+  "name": "solar",
+  "rank": 136,
+  "capabilities": [],
+  "sizes": [
+   "10.7b"
+  ],
+  "pulls": "1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/solar",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "shieldgemma",
+  "name": "shieldgemma",
+  "rank": 137,
+  "capabilities": [],
+  "sizes": [
+   "2b",
+   "9b",
+   "27b"
+  ],
+  "pulls": "1M",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/shieldgemma",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "wizardlm",
+  "name": "wizardlm",
+  "rank": 138,
+  "capabilities": [],
+  "sizes": [],
+  "pulls": "1M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/wizardlm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "orca2",
+  "name": "orca2",
+  "rank": 139,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "13b"
+  ],
+  "pulls": "1M",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/orca2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepcoder",
+  "name": "deepcoder",
+  "rank": 140,
+  "capabilities": [],
+  "sizes": [
+   "1.5b",
+   "14b"
+  ],
+  "pulls": "1M",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/deepcoder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "reader-lm",
+  "name": "reader-lm",
+  "rank": 141,
+  "capabilities": [],
+  "sizes": [
+   "0.5b",
+   "1.5b"
+  ],
+  "pulls": "999.4K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/reader-lm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "paraphrase-multilingual",
+  "name": "paraphrase-multilingual",
+  "rank": 142,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "278m"
+  ],
+  "pulls": "983.6K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/paraphrase-multilingual",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "llama-pro",
+  "name": "llama-pro",
+  "rank": 143,
+  "capabilities": [],
+  "sizes": [],
+  "pulls": "976.7K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/llama-pro",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-3.5-lightning",
+  "name": "nemotron-3.5-lightning",
+  "rank": 144,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "30b"
+  ],
+  "pulls": "967.6K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nemotron-3.5-lightning",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "yarn-mistral",
+  "name": "yarn-mistral",
+  "rank": 145,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "961.4K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/yarn-mistral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nexusraven",
+  "name": "nexusraven",
+  "rank": 146,
+  "capabilities": [],
+  "sizes": [
+   "13b"
+  ],
+  "pulls": "954.8K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/nexusraven",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "meditron",
+  "name": "meditron",
+  "rank": 147,
+  "capabilities": [],
+  "sizes": [
+   "7b",
+   "70b"
+  ],
+  "pulls": "954.5K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/meditron",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "bakllava",
+  "name": "bakllava",
+  "rank": 148,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "941.6K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/bakllava",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "command-r-plus",
+  "name": "command-r-plus",
+  "rank": 149,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "104b"
+  ],
+  "pulls": "861.9K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/command-r-plus",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "ornith",
+  "name": "ornith",
+  "rank": 150,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "9b",
+   "35b"
+  ],
+  "pulls": "837.7K",
+  "updated": "5 months ago",
+  "source": "https://ollama.com/library/ornith",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "exaone-deep",
+  "name": "exaone-deep",
+  "rank": 151,
+  "capabilities": [],
+  "sizes": [
+   "2.4b",
+   "7.8b",
+   "32b"
+  ],
+  "pulls": "813.2K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/exaone-deep",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron3",
+  "name": "nemotron3",
+  "rank": 152,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "audio"
+  ],
+  "sizes": [
+   "33b"
+  ],
+  "pulls": "788.2K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nemotron3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-v3.1",
+  "name": "deepseek-v3.1",
+  "rank": 153,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "671b"
+  ],
+  "pulls": "771.5K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/deepseek-v3.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "tinydolphin",
+  "name": "tinydolphin",
+  "rank": 154,
+  "capabilities": [],
+  "sizes": [
+   "1.1b"
+  ],
+  "pulls": "770.1K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/tinydolphin",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "medllama2",
+  "name": "medllama2",
+  "rank": 155,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "765K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/medllama2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-mini",
+  "name": "nemotron-mini",
+  "rank": 156,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "4b"
+  ],
+  "pulls": "759.8K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/nemotron-mini",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-ocr",
+  "name": "deepseek-ocr",
+  "rank": 157,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "3b"
+  ],
+  "pulls": "734.7K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/deepseek-ocr",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "codegeex4",
+  "name": "codegeex4",
+  "rank": 158,
+  "capabilities": [],
+  "sizes": [
+   "9b"
+  ],
+  "pulls": "731K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/codegeex4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite4.1",
+  "name": "granite4.1",
+  "rank": 159,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "3b",
+   "8b",
+   "30b"
+  ],
+  "pulls": "719.4K",
+  "updated": "6 months ago",
+  "source": "https://ollama.com/library/granite4.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "opencoder",
+  "name": "opencoder",
+  "rank": 160,
+  "capabilities": [],
+  "sizes": [
+   "1.5b",
+   "8b"
+  ],
+  "pulls": "718.1K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/opencoder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "wizardlm-uncensored",
+  "name": "wizardlm-uncensored",
+  "rank": 161,
+  "capabilities": [],
+  "sizes": [
+   "13b"
+  ],
+  "pulls": "686.6K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/wizardlm-uncensored",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron",
+  "name": "nemotron",
+  "rank": 162,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "70b"
+  ],
+  "pulls": "665.5K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/nemotron",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "reflection",
+  "name": "reflection",
+  "rank": 163,
+  "capabilities": [],
+  "sizes": [
+   "70b"
+  ],
+  "pulls": "651.4K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/reflection",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "exaone3.5",
+  "name": "exaone3.5",
+  "rank": 164,
+  "capabilities": [],
+  "sizes": [
+   "2.4b",
+   "7.8b",
+   "32b"
+  ],
+  "pulls": "642.2K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/exaone3.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "codeup",
+  "name": "codeup",
+  "rank": 165,
+  "capabilities": [],
+  "sizes": [
+   "13b"
+  ],
+  "pulls": "634.4K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/codeup",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3-next",
+  "name": "qwen3-next",
+  "rank": 166,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "80b"
+  ],
+  "pulls": "631.9K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/qwen3-next",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "athene-v2",
+  "name": "athene-v2",
+  "rank": 167,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "72b"
+  ],
+  "pulls": "628.4K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/athene-v2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nous-hermes2-mixtral",
+  "name": "nous-hermes2-mixtral",
+  "rank": 168,
+  "capabilities": [],
+  "sizes": [
+   "8x7b"
+  ],
+  "pulls": "627.7K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/nous-hermes2-mixtral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "everythinglm",
+  "name": "everythinglm",
+  "rank": 169,
+  "capabilities": [],
+  "sizes": [
+   "13b"
+  ],
+  "pulls": "606.9K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/everythinglm",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nuextract",
+  "name": "nuextract",
+  "rank": 170,
+  "capabilities": [],
+  "sizes": [
+   "3.8b"
+  ],
+  "pulls": "606.6K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/nuextract",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "megadolphin",
+  "name": "megadolphin",
+  "rank": 171,
+  "capabilities": [],
+  "sizes": [
+   "120b"
+  ],
+  "pulls": "606K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/megadolphin",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mathstral",
+  "name": "mathstral",
+  "rank": 172,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "601K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/mathstral",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "solar-pro",
+  "name": "solar-pro",
+  "rank": 173,
+  "capabilities": [],
+  "sizes": [
+   "22b"
+  ],
+  "pulls": "597.6K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/solar-pro",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "magicoder",
+  "name": "magicoder",
+  "rank": 174,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "594K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/magicoder",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "notus",
+  "name": "notus",
+  "rank": 175,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "580.4K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/notus",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "stablelm-zephyr",
+  "name": "stablelm-zephyr",
+  "rank": 176,
+  "capabilities": [],
+  "sizes": [
+   "3b"
+  ],
+  "pulls": "579.9K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/stablelm-zephyr",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "falcon2",
+  "name": "falcon2",
+  "rank": 177,
+  "capabilities": [],
+  "sizes": [
+   "11b"
+  ],
+  "pulls": "576.7K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/falcon2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "notux",
+  "name": "notux",
+  "rank": 178,
+  "capabilities": [],
+  "sizes": [
+   "8x7b"
+  ],
+  "pulls": "575.9K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/notux",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "bespoke-minicheck",
+  "name": "bespoke-minicheck",
+  "rank": 179,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "570.2K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/bespoke-minicheck",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "ornith-1.5",
+  "name": "ornith-1.5",
+  "rank": 180,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "9b",
+   "35b",
+   "122b",
+   "397b"
+  ],
+  "pulls": "566.2K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/ornith-1.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "duckdb-nsql",
+  "name": "duckdb-nsql",
+  "rank": 181,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "565K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/duckdb-nsql",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "firefunction-v2",
+  "name": "firefunction-v2",
+  "rank": 182,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "70b"
+  ],
+  "pulls": "560.7K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/firefunction-v2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistrallite",
+  "name": "mistrallite",
+  "rank": 183,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "559.5K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/mistrallite",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "minimax-m3",
+  "name": "minimax-m3",
+  "rank": 184,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "555K",
+  "updated": "6 months ago",
+  "source": "https://ollama.com/library/minimax-m3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "wizard-vicuna",
+  "name": "wizard-vicuna",
+  "rank": 185,
+  "capabilities": [],
+  "sizes": [
+   "13b"
+  ],
+  "pulls": "552.8K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/wizard-vicuna",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "rnj-1",
+  "name": "rnj-1",
+  "rank": 186,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "8b"
+  ],
+  "pulls": "550.7K",
+  "updated": "12 months ago",
+  "source": "https://ollama.com/library/rnj-1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "open-orca-platypus2",
+  "name": "open-orca-platypus2",
+  "rank": 187,
+  "capabilities": [],
+  "sizes": [
+   "13b"
+  ],
+  "pulls": "545.2K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/open-orca-platypus2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-v4-pro",
+  "name": "deepseek-v4-pro",
+  "rank": 188,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "544.8K",
+  "updated": "3 months ago",
+  "source": "https://ollama.com/library/deepseek-v4-pro",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "codebooga",
+  "name": "codebooga",
+  "rank": 189,
+  "capabilities": [],
+  "sizes": [
+   "34b"
+  ],
+  "pulls": "537.5K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/codebooga",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "kimi-k2.6",
+  "name": "kimi-k2.6",
+  "rank": 190,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "532.7K",
+  "updated": "7 months ago",
+  "source": "https://ollama.com/library/kimi-k2.6",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "goliath",
+  "name": "goliath",
+  "rank": 191,
+  "capabilities": [],
+  "sizes": [],
+  "pulls": "526.5K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/goliath",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "snowflake-arctic-embed2",
+  "name": "snowflake-arctic-embed2",
+  "rank": 192,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "568m"
+  ],
+  "pulls": "523.9K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/snowflake-arctic-embed2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "medgemma",
+  "name": "medgemma",
+  "rank": 193,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "4b",
+   "27b"
+  ],
+  "pulls": "515.3K",
+  "updated": "7 months ago",
+  "source": "https://ollama.com/library/medgemma",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "olmo-3",
+  "name": "olmo-3",
+  "rank": 194,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "7b",
+   "32b"
+  ],
+  "pulls": "504.8K",
+  "updated": "11 months ago",
+  "source": "https://ollama.com/library/olmo-3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "muse-glimmer",
+  "name": "muse-glimmer",
+  "rank": 195,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "30b"
+  ],
+  "pulls": "500.8K",
+  "updated": "3 months ago",
+  "source": "https://ollama.com/library/muse-glimmer",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3.2",
+  "name": "granite3.2",
+  "rank": 196,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "2b",
+   "8b"
+  ],
+  "pulls": "498.2K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/granite3.2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite-embedding",
+  "name": "granite-embedding",
+  "rank": 197,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "30m",
+   "278m"
+  ],
+  "pulls": "459.8K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/granite-embedding",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "sailor2",
+  "name": "sailor2",
+  "rank": 198,
+  "capabilities": [],
+  "sizes": [
+   "1b",
+   "8b",
+   "20b"
+  ],
+  "pulls": "454.4K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/sailor2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-medium-3.5",
+  "name": "mistral-medium-3.5",
+  "rank": 199,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "128b"
+  ],
+  "pulls": "453.1K",
+  "updated": "7 months ago",
+  "source": "https://ollama.com/library/mistral-medium-3.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "r1-1776",
+  "name": "r1-1776",
+  "rank": 200,
+  "capabilities": [],
+  "sizes": [
+   "70b",
+   "671b"
+  ],
+  "pulls": "447.4K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/r1-1776",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "tulu3",
+  "name": "tulu3",
+  "rank": 201,
+  "capabilities": [],
+  "sizes": [
+   "8b",
+   "70b"
+  ],
+  "pulls": "442K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/tulu3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "glm-5.3",
+  "name": "glm-5.3",
+  "rank": 202,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "441.3K",
+  "updated": "3 months ago",
+  "source": "https://ollama.com/library/glm-5.3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "lfm2.5",
+  "name": "lfm2.5",
+  "rank": 203,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "8b",
+   "24b"
+  ],
+  "pulls": "428.4K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/lfm2.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "dbrx",
+  "name": "dbrx",
+  "rank": 204,
+  "capabilities": [],
+  "sizes": [
+   "132b"
+  ],
+  "pulls": "398.5K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/dbrx",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "devstral-2",
+  "name": "devstral-2",
+  "rank": 205,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "123b"
+  ],
+  "pulls": "396.9K",
+  "updated": "11 months ago",
+  "source": "https://ollama.com/library/devstral-2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "glm-5.2",
+  "name": "glm-5.2",
+  "rank": 206,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "395.4K",
+  "updated": "5 months ago",
+  "source": "https://ollama.com/library/glm-5.2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "command-r7b",
+  "name": "command-r7b",
+  "rank": 207,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "370K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/command-r7b",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite4.2",
+  "name": "granite4.2",
+  "rank": 208,
+  "capabilities": [],
+  "sizes": [
+   "3b",
+   "8b",
+   "30b"
+  ],
+  "pulls": "368K",
+  "updated": "3 months ago",
+  "source": "https://ollama.com/library/granite4.2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite3-guardian",
+  "name": "granite3-guardian",
+  "rank": 209,
+  "capabilities": [],
+  "sizes": [
+   "2b",
+   "8b"
+  ],
+  "pulls": "366.5K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/granite3-guardian",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "alfred",
+  "name": "alfred",
+  "rank": 210,
+  "capabilities": [],
+  "sizes": [
+   "40b"
+  ],
+  "pulls": "364.4K",
+  "updated": "3 years ago",
+  "source": "https://ollama.com/library/alfred",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phi4-mini-reasoning",
+  "name": "phi4-mini-reasoning",
+  "rank": 211,
+  "capabilities": [],
+  "sizes": [
+   "3.8b"
+  ],
+  "pulls": "344K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/phi4-mini-reasoning",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "olmo-3.1",
+  "name": "olmo-3.1",
+  "rank": 212,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "32b"
+  ],
+  "pulls": "332.9K",
+  "updated": "11 months ago",
+  "source": "https://ollama.com/library/olmo-3.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-v4.1-flash",
+  "name": "deepseek-v4.1-flash",
+  "rank": 213,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "324.9K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/deepseek-v4.1-flash",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "deepseek-v2.5",
+  "name": "deepseek-v2.5",
+  "rank": 214,
+  "capabilities": [],
+  "sizes": [
+   "236b"
+  ],
+  "pulls": "324.5K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/deepseek-v2.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen3.8-flash-next",
+  "name": "qwen3.8-flash-next",
+  "rank": 215,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "324.4K",
+  "updated": "3 weeks ago",
+  "source": "https://ollama.com/library/qwen3.8-flash-next",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "bge-large",
+  "name": "bge-large",
+  "rank": 216,
+  "capabilities": [
+   "embedding"
+  ],
+  "sizes": [
+   "335m"
+  ],
+  "pulls": "319.4K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/bge-large",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "inkling-2-mini",
+  "name": "inkling-2-mini",
+  "rank": 217,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "310.9K",
+  "updated": "10 hours ago",
+  "source": "https://ollama.com/library/inkling-2-mini",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "smallthinker",
+  "name": "smallthinker",
+  "rank": 218,
+  "capabilities": [],
+  "sizes": [
+   "3b"
+  ],
+  "pulls": "289.4K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/smallthinker",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "kimi-k2.7-code",
+  "name": "kimi-k2.7-code",
+  "rank": 219,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "275.3K",
+  "updated": "5 months ago",
+  "source": "https://ollama.com/library/kimi-k2.7-code",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "command-a",
+  "name": "command-a",
+  "rank": 220,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "111b"
+  ],
+  "pulls": "261.7K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/command-a",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "bonsai-2",
+  "name": "bonsai-2",
+  "rank": 221,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "2b",
+   "4b",
+   "9b",
+   "27b"
+  ],
+  "pulls": "258.2K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/bonsai-2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "glm-5.3-flash",
+  "name": "glm-5.3-flash",
+  "rank": 222,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "257.7K",
+  "updated": "3 months ago",
+  "source": "https://ollama.com/library/glm-5.3-flash",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "cogito-2.1",
+  "name": "cogito-2.1",
+  "rank": 223,
+  "capabilities": [],
+  "sizes": [
+   "671b"
+  ],
+  "pulls": "255.8K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/cogito-2.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "medgemma1.5",
+  "name": "medgemma1.5",
+  "rank": 224,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "4b"
+  ],
+  "pulls": "253.2K",
+  "updated": "7 months ago",
+  "source": "https://ollama.com/library/medgemma1.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "embeddinggemma-2",
+  "name": "embeddinggemma-2",
+  "rank": 225,
+  "capabilities": [
+   "vision",
+   "embedding",
+   "audio"
+  ],
+  "sizes": [
+   "270m",
+   "440m",
+   "570m",
+   "740m"
+  ],
+  "pulls": "247.9K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/embeddinggemma-2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "functiongemma",
+  "name": "functiongemma",
+  "rank": 226,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "270m"
+  ],
+  "pulls": "241.8K",
+  "updated": "11 months ago",
+  "source": "https://ollama.com/library/functiongemma",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "marco-o1",
+  "name": "marco-o1",
+  "rank": 227,
+  "capabilities": [],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "239.9K",
+  "updated": "2 years ago",
+  "source": "https://ollama.com/library/marco-o1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "command-r7b-arabic",
+  "name": "command-r7b-arabic",
+  "rank": 228,
+  "capabilities": [
+   "tools"
+  ],
+  "sizes": [
+   "7b"
+  ],
+  "pulls": "223.5K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/command-r7b-arabic",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "qwen4",
+  "name": "qwen4",
+  "rank": 229,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "218.4K",
+  "updated": "yesterday",
+  "source": "https://ollama.com/library/qwen4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "laguna-s-2.1",
+  "name": "laguna-s-2.1",
+  "rank": 230,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "215.9K",
+  "updated": "3 months ago",
+  "source": "https://ollama.com/library/laguna-s-2.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "ripple-preview",
+  "name": "ripple-preview",
+  "rank": 231,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "65b"
+  ],
+  "pulls": "213.8K",
+  "updated": "3 weeks ago",
+  "source": "https://ollama.com/library/ripple-preview",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mimo-v2.6",
+  "name": "mimo-v2.6",
+  "rank": 232,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "9b"
+  ],
+  "pulls": "207.3K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/mimo-v2.6",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "tev1",
+  "name": "tev1",
+  "rank": 233,
+  "capabilities": [
+   "tools",
+   "decision",
+   "thinking"
+  ],
+  "sizes": [
+   "0.8b",
+   "4b"
+  ],
+  "pulls": "206.4K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/tev1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-cascade-2",
+  "name": "nemotron-cascade-2",
+  "rank": 234,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "30b"
+  ],
+  "pulls": "195.6K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nemotron-cascade-2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "gpt-oss-safeguard",
+  "name": "gpt-oss-safeguard",
+  "rank": 235,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "20b",
+   "120b"
+  ],
+  "pulls": "189.6K",
+  "updated": "1 year ago",
+  "source": "https://ollama.com/library/gpt-oss-safeguard",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "phonon",
+  "name": "phonon",
+  "rank": 236,
+  "capabilities": [],
+  "sizes": [],
+  "pulls": "188.9K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/phonon",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "laguna-xs-2.1",
+  "name": "laguna-xs-2.1",
+  "rank": 237,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "173.2K",
+  "updated": "3 months ago",
+  "source": "https://ollama.com/library/laguna-xs-2.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-3-ultra",
+  "name": "nemotron-3-ultra",
+  "rank": 238,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "165.2K",
+  "updated": "6 months ago",
+  "source": "https://ollama.com/library/nemotron-3-ultra",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "d3",
+  "name": "d3",
+  "rank": 239,
+  "capabilities": [
+   "vision",
+   "decision"
+  ],
+  "sizes": [
+   "2b",
+   "4b",
+   "9b",
+   "27b"
+  ],
+  "pulls": "165K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/d3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "clef",
+  "name": "clef",
+  "rank": 240,
+  "capabilities": [
+   "vision",
+   "decision",
+   "cloud"
+  ],
+  "sizes": [
+   "27b"
+  ],
+  "pulls": "154.1K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/clef",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "lfm3",
+  "name": "lfm3",
+  "rank": 241,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "1.7b"
+  ],
+  "pulls": "146.6K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/lfm3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "strands-decider",
+  "name": "strands-decider",
+  "rank": 242,
+  "capabilities": [
+   "decision"
+  ],
+  "sizes": [
+   "2b"
+  ],
+  "pulls": "143.5K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/strands-decider",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "flint",
+  "name": "flint",
+  "rank": 243,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "40b"
+  ],
+  "pulls": "135.8K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/flint",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "kimi-k3",
+  "name": "kimi-k3",
+  "rank": 244,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "132.6K",
+  "updated": "4 months ago",
+  "source": "https://ollama.com/library/kimi-k3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nimble",
+  "name": "nimble",
+  "rank": 245,
+  "capabilities": [
+   "tools",
+   "decision",
+   "thinking"
+  ],
+  "sizes": [
+   "9b"
+  ],
+  "pulls": "124.6K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nimble",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "minicpm-v4.6",
+  "name": "minicpm-v4.6",
+  "rank": 246,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "1b"
+  ],
+  "pulls": "121K",
+  "updated": "6 months ago",
+  "source": "https://ollama.com/library/minicpm-v4.6",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "clef-flash",
+  "name": "clef-flash",
+  "rank": 247,
+  "capabilities": [
+   "vision",
+   "decision"
+  ],
+  "sizes": [
+   "9b"
+  ],
+  "pulls": "114K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/clef-flash",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-3.5-bolt",
+  "name": "nemotron-3.5-bolt",
+  "rank": 248,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "audio"
+  ],
+  "sizes": [
+   "e4b"
+  ],
+  "pulls": "110.2K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nemotron-3.5-bolt",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "d1",
+  "name": "d1",
+  "rank": 249,
+  "capabilities": [
+   "vision",
+   "decision"
+  ],
+  "sizes": [
+   "2b",
+   "3b"
+  ],
+  "pulls": "108.1K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/d1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "north-mini-code-1.0",
+  "name": "north-mini-code-1.0",
+  "rank": 250,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "105.8K",
+  "updated": "5 months ago",
+  "source": "https://ollama.com/library/north-mini-code-1.0",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "lfm3-omni",
+  "name": "lfm3-omni",
+  "rank": 251,
+  "capabilities": [
+   "vision",
+   "tools",
+   "audio"
+  ],
+  "sizes": [
+   "2b"
+  ],
+  "pulls": "104.3K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/lfm3-omni",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "autotrust-jev",
+  "name": "autotrust-jev",
+  "rank": 252,
+  "capabilities": [
+   "vision",
+   "decision"
+  ],
+  "sizes": [
+   "9b",
+   "35b"
+  ],
+  "pulls": "102.4K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/autotrust-jev",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "d1-omni",
+  "name": "d1-omni",
+  "rank": 253,
+  "capabilities": [
+   "vision",
+   "decision",
+   "audio"
+  ],
+  "sizes": [
+   "600m",
+   "2b"
+  ],
+  "pulls": "93.1K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/d1-omni",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "minicpm-v4.5",
+  "name": "minicpm-v4.5",
+  "rank": 254,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "8b"
+  ],
+  "pulls": "92.3K",
+  "updated": "6 months ago",
+  "source": "https://ollama.com/library/minicpm-v4.5",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "beam",
+  "name": "beam",
+  "rank": 255,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "85.7K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/beam",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "lfm3-vl",
+  "name": "lfm3-vl",
+  "rank": 256,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "2b"
+  ],
+  "pulls": "84.5K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/lfm3-vl",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "pplx-decider-flash",
+  "name": "pplx-decider-flash",
+  "rank": 257,
+  "capabilities": [
+   "vision",
+   "decision"
+  ],
+  "sizes": [
+   "4b"
+  ],
+  "pulls": "73.1K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/pplx-decider-flash",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "lfm3-audio",
+  "name": "lfm3-audio",
+  "rank": 258,
+  "capabilities": [
+   "vision",
+   "tools",
+   "audio"
+  ],
+  "sizes": [
+   "2b"
+  ],
+  "pulls": "71.2K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/lfm3-audio",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "pplx-decider",
+  "name": "pplx-decider",
+  "rank": 259,
+  "capabilities": [
+   "vision",
+   "decision"
+  ],
+  "sizes": [
+   "27b"
+  ],
+  "pulls": "64.7K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/pplx-decider",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "minimax-m3.1-flash",
+  "name": "minimax-m3.1-flash",
+  "rank": 260,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "64.1K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/minimax-m3.1-flash",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "granite4.1-guardian",
+  "name": "granite4.1-guardian",
+  "rank": 261,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "8b"
+  ],
+  "pulls": "62.4K",
+  "updated": "5 months ago",
+  "source": "https://ollama.com/library/granite4.1-guardian",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "laguna-xs.2",
+  "name": "laguna-xs.2",
+  "rank": 262,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "59.2K",
+  "updated": "4 months ago",
+  "source": "https://ollama.com/library/laguna-xs.2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "kev",
+  "name": "kev",
+  "rank": 263,
+  "capabilities": [
+   "decision"
+  ],
+  "sizes": [],
+  "pulls": "58.9K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/kev",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nemotron-3.5-super",
+  "name": "nemotron-3.5-super",
+  "rank": 264,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking"
+  ],
+  "sizes": [
+   "120b"
+  ],
+  "pulls": "58.7K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nemotron-3.5-super",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "nimble-v3",
+  "name": "nimble-v3",
+  "rank": 265,
+  "capabilities": [
+   "tools",
+   "decision",
+   "thinking"
+  ],
+  "sizes": [
+   "9b"
+  ],
+  "pulls": "46.4K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/nimble-v3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "laya",
+  "name": "laya",
+  "rank": 266,
+  "capabilities": [
+   "embedding",
+   "decision"
+  ],
+  "sizes": [],
+  "pulls": "45.6K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/laya",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mistral-large-4",
+  "name": "mistral-large-4",
+  "rank": 267,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "43.7K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/mistral-large-4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "kimi-k3.1-pro",
+  "name": "kimi-k3.1-pro",
+  "rank": 268,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "40.8K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/kimi-k3.1-pro",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "muse-spark-open",
+  "name": "muse-spark-open",
+  "rank": 269,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "30.5K",
+  "updated": "1 month ago",
+  "source": "https://ollama.com/library/muse-spark-open",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mimo-v2.6-flash",
+  "name": "mimo-v2.6-flash",
+  "rank": 270,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "16.6K",
+  "updated": "2 months ago",
+  "source": "https://ollama.com/library/mimo-v2.6-flash",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "inkling-2-small",
+  "name": "inkling-2-small",
+  "rank": 271,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "15.5K",
+  "updated": "3 weeks ago",
+  "source": "https://ollama.com/library/inkling-2-small",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "mimo-v2.6-pro",
+  "name": "mimo-v2.6-pro",
+  "rank": 272,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "15.5K",
+  "updated": "2 months ago",
+  "source": "https://ollama.com/library/mimo-v2.6-pro",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "medgemma2",
+  "name": "medgemma2",
+  "rank": 273,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "audio"
+  ],
+  "sizes": [
+   "e4b",
+   "26b"
+  ],
+  "pulls": "11.3K",
+  "updated": "2 days ago",
+  "source": "https://ollama.com/library/medgemma2",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "hy4",
+  "name": "hy4",
+  "rank": 274,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "9058",
+  "updated": "2 weeks ago",
+  "source": "https://ollama.com/library/hy4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "flint-1.1",
+  "name": "flint-1.1",
+  "rank": 275,
+  "capabilities": [
+   "tools",
+   "thinking"
+  ],
+  "sizes": [],
+  "pulls": "7343",
+  "updated": "2 days ago",
+  "source": "https://ollama.com/library/flint-1.1",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "glm-5.4",
+  "name": "glm-5.4",
+  "rank": 276,
+  "capabilities": [
+   "vision",
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "4930",
+  "updated": "3 days ago",
+  "source": "https://ollama.com/library/glm-5.4",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "molmo3",
+  "name": "molmo3",
+  "rank": 277,
+  "capabilities": [
+   "vision"
+  ],
+  "sizes": [
+   "4b",
+   "8b"
+  ],
+  "pulls": "2605",
+  "updated": "yesterday",
+  "source": "https://ollama.com/library/molmo3",
+  "checked": "2026-12-05"
+ },
+ {
+  "id": "ergo",
+  "name": "ergo",
+  "rank": 278,
+  "capabilities": [
+   "tools",
+   "thinking",
+   "cloud"
+  ],
+  "sizes": [],
+  "pulls": "2127",
+  "updated": "3 days ago",
+  "source": "https://ollama.com/library/ergo",
+  "checked": "2026-12-05"
+ }
+]

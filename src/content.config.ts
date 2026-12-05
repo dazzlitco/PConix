@@ -194,4 +194,22 @@ const gameReqs = defineCollection({
   schema: z.object({ id: z.string(), name: z.string(), min: reqTier, rec: reqTier.optional(), ...sourced }),
 });
 
-export const collections = { guides, hubs, pages, games, psus, gpus, benchmarks, minipcs, llmModels, gameReqs };
+const ollamaModels = defineCollection({
+  loader: file('src/data/ollama-models.json'),
+  schema: z.object({
+    id: z.string(),
+    name: z.string(),
+    /** Position on ollama.com/library sorted by Popular on the checked date. */
+    rank: z.number().int().positive(),
+    capabilities: z.array(z.enum(['tools', 'thinking', 'vision', 'embedding', 'audio', 'cloud', 'decision'])),
+    /** Parameter sizes listed for download; empty for cloud-only models. */
+    sizes: z.array(z.string()),
+    /** Pull count as the library shows it, e.g. "121.6M". */
+    pulls: z.string(),
+    /** "Updated" text as the library showed it on the checked date, e.g. "1 month ago". */
+    updated: z.string(),
+    ...sourced,
+  }),
+});
+
+export const collections = { guides, hubs, pages, games, psus, gpus, benchmarks, minipcs, llmModels, gameReqs, ollamaModels };
