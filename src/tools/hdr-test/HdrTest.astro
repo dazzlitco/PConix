@@ -1,0 +1,97 @@
+---
+/**
+ * HDR test: (1) what the browser reports through CSS media queries, and
+ * (2) an HDR10 (PQ) clip with steps from 100 to 4000 nits beside a plain page-white box.
+ * On a working HDR setup the brighter steps look brighter than page white.
+ */
+import { HDR_STEPS } from './logic';
+---
+<div class="tool-shell hdt">
+  <div class="tool-inputs">
+    <div class="compare">
+      <div class="clip">
+        <video data-video muted loop autoplay playsinline preload="auto" aria-label={`HDR test clip: gray squares at ${HDR_STEPS.join(', ')} nits`}>
+          <source src="/media/hdr-test/hdr-steps-av1.mp4" type='video/mp4; codecs="av01.0.08M.10"' />
+          <source src="/media/hdr-test/hdr-steps-hevc.mp4" type='video/mp4; codecs="hvc1.2.4.L120.B0"' />
+        </video>
+        <span class="small muted cap">HDR10 clip: squares at {HDR_STEPS.join(', ')} nits</span>
+      </div>
+      <div class="white">
+        <div class="swatch" aria-hidden="true"></div>
+        <span class="small muted cap">Page white (SDR)</span>
+      </div>
+    </div>
+    <p class="small muted" data-playnote hidden>Your browser could not play the HDR clip (AV1 or HEVC 10-bit). Try Chrome, Edge or Safari, and keep the browser up to date.</p>
+    <div class="row">
+      <button type="button" class="btn btn-primary" data-full>Full screen</button>
+      <span class="small muted">Turn on HDR in your system settings first, then compare the squares with the white box.</span>
+    </div>
+  </div>
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Your browser reports</span>
+    <span class="result sm" data-out="verdict">Checking…</span>
+    <div class="divider"></div>
+    <ul class="checks">
+      <li><span class="name">HDR screen (dynamic-range)</span><span class="val" data-out="dr">—</span></li>
+      <li><span class="name">HDR video (video-dynamic-range)</span><span class="val" data-out="vdr">—</span></li>
+      <li><span class="name">Color gamut</span><span class="val" data-out="gamut">—</span></li>
+      <li><span class="name">Color depth</span><span class="val" data-out="depth">—</span></li>
+      <li><span class="name">Plays the HDR clip</span><span class="val" data-out="play">—</span></li>
+    </ul>
+    <span class="tip">These checks show what the screen <strong>can</strong> do, not whether HDR is switched on. The clip shows whether it is working.</span>
+  </div>
+</div>
+
+<script>
+  import { summarize } from './logic';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.hdt')) {
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const mq = (q: string) => window.matchMedia(q).matches;
+    const yes = (b: boolean) => (b ? 'Yes' : 'No');
+
+    const s = {
+      dynamicRange: mq('(dynamic-range: high)'),
+      videoDynamicRange: mq('(video-dynamic-range: high)'),
+      gamut: mq('(color-gamut: rec2020)') ? 'rec2020' as const : mq('(color-gamut: p3)') ? 'p3' as const : mq('(color-gamut: srgb)') ? 'srgb' as const : null,
+    };
+    out('verdict', summarize(s).text);
+    root.querySelector('[data-out="verdict"]')!.setAttribute('data-level', summarize(s).level);
+    out('dr', yes(s.dynamicRange));
+    out('vdr', yes(s.videoDynamicRange));
+    out('gamut', s.gamut === 'rec2020' ? 'Rec. 2020' : s.gamut === 'p3' ? 'Display P3' : s.gamut === 'srgb' ? 'sRGB' : 'Not reported');
+    out('depth', screen.colorDepth ? `${screen.colorDepth}-bit` : 'Not reported');
+
+    const video = root.querySelector<HTMLVideoElement>('[data-video]')!;
+    const note = root.querySelector<HTMLElement>('[data-playnote]')!;
+    const fail = () => { out('play', 'No'); note.hidden = false; };
+    video.addEventListener('loadeddata', () => out('play', 'Yes'));
+    video.addEventListener('error', fail, true);
+    video.querySelectorAll('source').forEach((src, i, all) => { if (i === all.length - 1) src.addEventListener('error', fail); });
+    const canAv1 = video.canPlayType('video/mp4; codecs="av01.0.08M.10"');
+    const canHevc = video.canPlayType('video/mp4; codecs="hvc1.2.4.L120.B0"');
+    if (!canAv1 && !canHevc) fail();
+
+    root.querySelector('[data-full]')!.addEventListener('click', () => {
+      root.querySelector<HTMLElement>('.compare')!.requestFullscreen?.().catch(() => {});
+    });
+  }
+</script>
+
+<style>
+  .compare { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1fr); gap: 16px; align-items: start; background: #000000; padding: 16px; border-radius: var(--radius-md); }
+  .compare:fullscreen { align-content: center; padding: 4vw; }
+  .clip, .white { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  video { width: 100%; height: auto; display: block; background: #000000; border-radius: 4px; }
+  .swatch { aspect-ratio: 1; width: 100%; background: #ffffff; border-radius: 4px; }
+  .cap { color: var(--color-text-on-dark-muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .result.sm { font-size: 24px; line-height: 1.25; word-break: normal; }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .checks li { display: flex; justify-content: space-between; gap: 12px; color: var(--color-text-on-dark-muted); }
+  .checks .val { color: var(--color-text-on-dark); font-weight: 600; white-space: nowrap; }
+  .tip { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--color-text-on-dark-muted); }
+  .tip strong { color: var(--color-text-on-dark); }
+  @media (max-width: 560px) { .compare { grid-template-columns: 1fr; } .swatch { aspect-ratio: auto; height: 60px; } }
+</style>

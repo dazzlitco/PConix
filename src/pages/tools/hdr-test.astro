@@ -1,0 +1,92 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import HdrTest from '@/tools/hdr-test/HdrTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="HDR Test: Check If HDR Works on Your Monitor and Browser"
+  description="Free HDR test: see what your browser reports and compare a real HDR10 clip from 100 to 4000 nits with normal page white, to check HDR is actually working."
+  h1="HDR test"
+  intro="Check whether HDR is really working on your screen. The panel shows what your browser reports, and the clip shows real HDR10 squares from 100 to 4,000 nits next to ordinary page white. On a working HDR setup, the brighter squares glow brighter than the white box."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'HDR test' }]}
+  relatedTools={liveLinks(['/tools/dead-pixel-test/', '/tools/refresh-rate-test/', '/tools/backlight-bleed-test/', '/tools/ppi-calculator/'])}
+  faq={[
+    { q: 'How do I know if HDR is working?', a: 'Turn on HDR in your system settings, then watch the clip on this page. If HDR is working, the squares from about 400 nits up look clearly brighter than the white box beside them, and you can tell several of them apart. If they all look the same as, or dimmer than, the white box, the browser or display is not showing HDR.' },
+    { q: 'My browser says HDR is supported, but the squares look the same. Why?', a: 'The browser check only reports what the screen can do; MDN notes it does not test whether HDR is switched on. Turn on HDR in Windows (Settings, System, Display) or in macOS display settings, use an up-to-date Chrome, Edge or Safari, and on a laptop make sure HDR video is not turned off on battery.' },
+    { q: 'Why does the 203 nits square look like normal white?', a: '203 nits is the reference white level for HDR content in ITU guidance, which the W3C HDR work also uses. On a well-set-up HDR display, ordinary white should look about that bright, so the 203 square should be close to page white and only the higher steps should be brighter.' },
+    { q: 'What is the brightest square my screen can show?', a: 'Count the squares you can still tell apart from the next one. If 1000 and 2000 look identical, your display tops out somewhere around 1000 nits in this test. It is a quick visual check, not a calibrated measurement, and screens often dim large bright areas.' },
+    { q: 'Does this work on a phone or a Mac?', a: 'Yes, if the browser can play 10-bit AV1 or HEVC video and the screen supports HDR. Many recent phones, tablets and MacBooks have HDR screens. If the clip does not play, the panel says so.' },
+    { q: 'What does DisplayHDR 400 mean?', a: 'It is VESA\'s entry HDR certification. The tier number is the minimum peak brightness in its 10% center patch test: 400 nits for DisplayHDR 400, 1000 for DisplayHDR 1000. Higher tiers also have stricter requirements for black level and color.' },
+    { q: 'Does this test record anything?', a: 'No. Everything runs in your browser and nothing is sent or stored.' },
+  ]}
+>
+  <HdrTest slot="tool" />
+
+  <h2 style="margin-top:0">How to use the HDR test</h2>
+  <ol>
+    <li><strong>Turn on HDR</strong> for your display. On Windows 11: Settings → System → Display, choose the HDR display, and turn on <strong>HDR</strong>. On a Mac, HDR screens switch automatically; check your display settings if you changed them.</li>
+    <li><strong>Open this page in a current Chrome, Edge or Safari</strong> on that screen.</li>
+    <li><strong>Read the panel.</strong> It shows what your browser reports about the screen.</li>
+    <li><strong>Look at the clip.</strong> Compare each square with the white box on the right. Press <strong>Full screen</strong> for a closer look.</li>
+    <li><strong>Find the brightest step you can tell apart</strong> from the one after it.</li>
+  </ol>
+
+  <h2>Reading the results</h2>
+  <div class="table-wrap">
+    <table class="table" style="min-width:520px">
+      <caption class="sr-only">What you see in the HDR clip and what it means</caption>
+      <thead><tr><th scope="col">What you see</th><th scope="col">What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Squares from about 400 nits up are clearly brighter than the white box</td><td>HDR is working</td></tr>
+        <tr><td>You can tell 1000, 2000 and 4000 apart</td><td>A bright HDR display, or one that tone-maps highlights well</td></tr>
+        <tr><td>Steps above a certain level all look the same</td><td>Your display's peak brightness in this test is around that level</td></tr>
+        <tr><td>Every square from 203 up looks the same as the white box</td><td>HDR is off, or the browser is showing the clip in SDR</td></tr>
+        <tr><td>The panel says the clip did not play</td><td>Your browser cannot decode 10-bit AV1 or HEVC; try another browser</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The 203-nit square marks the reference white for HDR content, the level ITU guidance and the W3C's HDR work use for ordinary white. On a well-set-up HDR screen it should look close to page white.</p>
+
+  <h2>What the panel checks</h2>
+  <ul>
+    <li><strong>HDR screen</strong> uses the CSS <code>dynamic-range: high</code> media query: the browser and screen support high peak brightness, high contrast and more than 8 bits per color.</li>
+    <li><strong>HDR video</strong> uses <code>video-dynamic-range: high</code>, which matters on TVs and devices that draw video on a separate layer.</li>
+    <li><strong>Color gamut</strong> shows the widest range the browser reports: sRGB, Display P3 or Rec. 2020.</li>
+    <li><strong>Color depth</strong> is the bit depth the browser reports for the screen.</li>
+  </ul>
+  <p>MDN notes that these queries test whether a device is <em>capable</em> of HDR, not whether HDR is switched on, which is why the clip is the real test.</p>
+
+  <h2>HDR not working? Try these fixes</h2>
+  <ol>
+    <li><strong>Turn on HDR in Windows:</strong> Settings → System → Display → choose the HDR-capable display → turn on HDR.</li>
+    <li><strong>Balance SDR and HDR brightness:</strong> on the same page, the <strong>SDR content brightness</strong> slider sets how bright normal (SDR) white looks with HDR on.</li>
+    <li><strong>On a laptop,</strong> clear <strong>Turn off HDR video streaming when my PC is running on battery</strong>, or plug in.</li>
+    <li><strong>Calibrate:</strong> Microsoft's <strong>Windows HDR Calibration</strong> app sets your display's darkest and brightest levels.</li>
+    <li><strong>Check the display reports HDR:</strong> Microsoft says a display must report <code>Eotf2084Supported</code> (shown in the DirectX Diagnostic Tool) to count as HDR-capable.</li>
+    <li><strong>Use the right cable and port:</strong> HDR needs a connection with enough bandwidth, such as DisplayPort or a recent HDMI port, and HDR turned on in the monitor's own menu if it has a setting.</li>
+    <li><strong>Update your browser and graphics driver.</strong></li>
+  </ol>
+
+  <h2>DisplayHDR tiers</h2>
+  <p>VESA's DisplayHDR certification is printed on many monitor boxes. Each tier sets a minimum peak brightness in VESA's 10% center patch test:</p>
+  <div class="table-wrap">
+    <table class="table" style="min-width:420px">
+      <caption class="sr-only">VESA DisplayHDR tiers and minimum peak brightness</caption>
+      <thead><tr><th scope="col">Tier</th><th scope="col">Minimum peak brightness</th></tr></thead>
+      <tbody>
+        <tr><td>DisplayHDR 400 / True Black 400</td><td class="num">400 nits</td></tr>
+        <tr><td>DisplayHDR 500 / True Black 500</td><td class="num">500 nits</td></tr>
+        <tr><td>DisplayHDR 600 / True Black 600</td><td class="num">600 nits</td></tr>
+        <tr><td>DisplayHDR 1000</td><td class="num">1,000 nits</td></tr>
+        <tr><td>DisplayHDR 1400</td><td class="num">1,400 nits</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>True Black tiers are for OLED and similar screens with very deep blacks; their full-screen brightness minimums are lower (250 to 350 nits). Use the clip to see roughly where your screen tops out compared with its rating.</p>
+
+  <h2>How this test works</h2>
+  <p>The clip is a two-second HDR10 video encoded with the SMPTE ST 2084 (PQ) curve, BT.2020 color and 10-bit depth, in AV1 with an HEVC fallback. Each square is a fixed brightness from 100 to 4,000 nits, and the labels are drawn at 100 nits. The white box beside it is ordinary page white, which your system shows at its SDR brightness. Browsers that cannot show HDR tone-map the clip to SDR, so the brighter squares bunch up near white. We made the clip ourselves; the script that generates it is in our site's source code.</p>
+  <p>Checking a new monitor? Run the <a href="/tools/dead-pixel-test/">dead pixel test</a> and the <a href="/tools/refresh-rate-test/">refresh rate test</a> too.</p>
+
+  <p class="small muted">Sources: <a href="https://developer.mozilla.org/docs/Web/CSS/@media/dynamic-range" rel="nofollow">MDN, dynamic-range</a>; <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/video-dynamic-range" rel="nofollow">MDN, video-dynamic-range</a>; <a href="https://www.w3.org/TR/css-color-hdr/" rel="nofollow">W3C, CSS Color HDR Module (203 cd/m² reference white, from ITU-R BT.2408)</a>; <a href="https://support.microsoft.com/en-us/windows/2d767185-38ec-7fdc-6f97-bbc6c5ef24e6" rel="nofollow">Microsoft, HDR settings in Windows</a>; <a href="https://displayhdr.org/performance-criteria-cts1-1/" rel="nofollow">VESA, DisplayHDR performance criteria</a>. Checked December 5, 2026.</p>
+</ToolLayout>

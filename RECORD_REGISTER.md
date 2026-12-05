@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-058 | 2026-12-05 | Draft: page #74 HDR test | HDR10 brightness-step clip beside page white, plus browser HDR checks; branch `draft/74-hdr-test`, not merged |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,36 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-058 · 2026-12-05 · Draft: page #74 HDR test
+
+**Asked:** after #73, build page #74 without waiting, with a competitor review, review link, image keywords and anything needed from Anjam. Publishing stays on hold.
+
+**Competitor review** (SERP for "hdr test")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| testufo.com/hdr | ~600–700 | Live test only | Strong brand; flashing HDR/WCG labels | Chrome needs an experimental flag; little help on fixing HDR |
+| hardwaretest.vercel.app/hdr-test | not counted | Live test | Simple capability check | Media-query result only, which MDN says does not show HDR is on |
+| timbrica.com/en/hdr-test | not counted | Live test | Several patterns | Thin explanation; no sources |
+| gregbenzphotography.com (HDR gain maps) | long article | HDR photos | Deep photo-HDR knowledge | About photos, not a monitor check |
+| tftcentral HDR demo video | – | Video | Trusted reviewer | A video to download, not a browser test |
+
+Gap PConix fills: a real HDR10 (PQ, BT.2020, 10-bit) clip with labelled steps from 100 to 4,000 nits shown beside SDR page white, so people can see whether HDR is actually on; the browser's capability checks explained with MDN's caveat; Windows fixes from Microsoft's HDR settings page; VESA DisplayHDR tiers; the 203-nit reference white (W3C/ITU-R BT.2408); 7-question FAQ.
+
+**Built** (branch `draft/74-hdr-test`, not merged)
+- `src/tools/hdr-test/logic.ts`: PQ (SMPTE ST 2084) encode/decode, the step list and the capability summary; `tests/hdr-test.test.ts` (5 tests).
+- `src/tools/hdr-test/HdrTest.astro` and `src/pages/tools/hdr-test.astro`: about 1,280 words on the page.
+- `public/media/hdr-test/hdr-steps-av1.mp4` (10 KB) and `hdr-steps-hevc.mp4` (18 KB), made by `scripts/make-hdr-test-clip.py` (ffmpeg commands in its docstring). Our own clip: no third-party media.
+- Catalog entry (Monitor tag); related links from the dead pixel and refresh rate tests. Backlight bleed test (#71) is not merged, so the inline link points to the refresh rate test instead; `liveLinks` hides #71 from the related list until it ships.
+- Checks: build 0 errors; 77 tests; 0 broken links; SEO audit 0 errors; clip plays (AV1) in Chromium; no overflow at 1280 or 375 px; no console errors.
+- Review preview published as a private artifact (with the clip).
+
+**Open**
+- The clip has only been checked on an SDR screen here: Anjam to check it on an HDR monitor with HDR on (squares above 203 should look brighter than the white box) and on an iPhone or Mac (HEVC fallback).
+- On merge, add the inline backlight bleed link back and link the screen tests (#58, #67, #71, #74) to each other. Publishing on hold.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
