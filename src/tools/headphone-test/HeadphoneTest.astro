@@ -1,0 +1,263 @@
+---
+/**
+ * Headphone test: left/right channels, polarity (in phase vs out of phase),
+ * a 20 Hz–20 kHz frequency sweep and a tap-along delay test.
+ * All sound is generated in the browser with the Web Audio API.
+ */
+---
+<div class="tool-shell hpt">
+  <div class="tool-inputs">
+    <p class="small notice">Turn your volume down before you start, then raise it slowly. Sound is generated on this page; nothing is recorded or uploaded.</p>
+
+    <section class="block" aria-labelledby="hpt-lr">
+      <h2 id="hpt-lr" class="block-title">1. Left and right</h2>
+      <p class="small muted">Each button plays a tone in one ear only. "Both" should sound centered, in the middle of your head.</p>
+      <div class="btns">
+        <button type="button" class="btn btn-secondary" data-ch="left">◀ Left</button>
+        <button type="button" class="btn btn-secondary" data-ch="both">Both</button>
+        <button type="button" class="btn btn-secondary" data-ch="right">Right ▶</button>
+      </div>
+      <button type="button" class="link-btn small" data-auto>Play left, right, both in turn</button>
+    </section>
+
+    <section class="block" aria-labelledby="hpt-ph">
+      <h2 id="hpt-ph" class="block-title">2. Polarity (wiring)</h2>
+      <p class="small muted">"In phase" should sound focused in the center. "Out of phase" should sound vague, spread out or hard to place. If it is the other way round, one side may be wired backwards.</p>
+      <div class="btns">
+        <button type="button" class="btn btn-secondary" data-phase="in">In phase</button>
+        <button type="button" class="btn btn-secondary" data-phase="out">Out of phase</button>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="hpt-sw">
+      <h2 id="hpt-sw" class="block-title">3. Frequency sweep, 20 Hz to 20 kHz</h2>
+      <p class="small muted">A tone rises from deep bass to very high treble over 30 seconds. Press "Mark" when you start hearing it, and again when it fades out.</p>
+      <div class="btns">
+        <button type="button" class="btn btn-secondary" data-sweep>Start sweep</button>
+        <button type="button" class="btn btn-secondary" data-mark disabled>Mark</button>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="hpt-dl">
+      <h2 id="hpt-dl" class="block-title">4. Delay (latency)</h2>
+      <p class="small muted">Press start, then tap the big button (or the space bar) exactly when you hear each click, for all 16 clicks. Tap with the sound, not ahead of it.</p>
+      <div class="btns">
+        <button type="button" class="btn btn-secondary" data-delay>Start delay test</button>
+      </div>
+      <button type="button" class="tap" data-tap disabled>Tap on each click</button>
+    </section>
+  </div>
+
+  <div class="tool-output" aria-live="polite">
+    <span class="label">Now playing</span>
+    <span class="result" data-out="now">—</span>
+    <div class="ears" aria-hidden="true"><span class="ear" data-ear="left">L</span><span class="ear" data-ear="right">R</span></div>
+    <div class="divider"></div>
+    <div class="grid2">
+      <div class="stack" style="gap:4px"><span class="label">Sweep: first heard</span><span class="stat" data-out="low">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Sweep: last heard</span><span class="stat" data-out="high">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Delay you hear</span><span class="stat" data-out="delay">—</span></div>
+      <div class="stack" style="gap:4px"><span class="label">Tapping steadiness</span><span class="stat" data-out="spread">—</span></div>
+    </div>
+    <span class="label" data-out="verdict"></span>
+    <span class="small" style="color:var(--color-text-on-dark-muted)" data-out="browser"></span>
+  </div>
+</div>
+
+<script>
+  import { channelGains, delayVerdict, estimateDelay, formatHz, sweepFrequency, type Channel } from './logic';
+
+  const SWEEP_S = 30;
+  const BEATS = 16;
+  const BEAT_MS = 600;
+
+  for (const root of document.querySelectorAll<HTMLElement>('.hpt')) {
+    const out = (k: string, t: string) => root.querySelectorAll(`[data-out="${k}"]`).forEach((el) => (el.textContent = t));
+    const ears = { left: root.querySelector<HTMLElement>('[data-ear="left"]')!, right: root.querySelector<HTMLElement>('[data-ear="right"]')! };
+    let ctx: AudioContext | null = null;
+    let stopCurrent: (() => void) | null = null;
+    let marks: number[] = [];
+
+    const audio = () => {
+      if (!ctx) ctx = new AudioContext();
+      if (ctx.state === 'suspended') void ctx.resume();
+      return ctx;
+    };
+    const light = (l: boolean, r: boolean) => { ears.left.classList.toggle('on', l); ears.right.classList.toggle('on', r); };
+    const stop = () => { if (stopCurrent) { stopCurrent(); stopCurrent = null; } light(false, false); };
+
+    /** Routes a mono source to the chosen ears through a channel merger (exact isolation). */
+    const toEars = (c: AudioContext, src: AudioNode, gains: { left: number; right: number }, level = 0.25) => {
+      const gl = c.createGain(); const gr = c.createGain();
+      gl.gain.value = gains.left * level; gr.gain.value = gains.right * level;
+      const merger = c.createChannelMerger(2);
+      src.connect(gl); src.connect(gr);
+      gl.connect(merger, 0, 0); gr.connect(merger, 0, 1);
+      merger.connect(c.destination);
+      return () => { try { merger.disconnect(); } catch { /* already gone */ } };
+    };
+
+    const playChannel = (ch: Channel, seconds = 1.5) => {
+      stop();
+      const c = audio();
+      const osc = c.createOscillator(); osc.frequency.value = 440;
+      const env = c.createGain(); const t0 = c.currentTime;
+      env.gain.setValueAtTime(0, t0);
+      // Three short beeps so the side is easy to locate.
+      for (let i = 0; i < 3; i++) {
+        const s = t0 + i * (seconds / 3);
+        env.gain.linearRampToValueAtTime(1, s + 0.02);
+        env.gain.setValueAtTime(1, s + seconds / 3 - 0.12);
+        env.gain.linearRampToValueAtTime(0, s + seconds / 3 - 0.05);
+      }
+      osc.connect(env);
+      const g = channelGains(ch);
+      const off = toEars(c, env, g);
+      osc.start(t0); osc.stop(t0 + seconds);
+      light(g.left > 0, g.right > 0);
+      out('now', ch === 'both' ? 'Both ears' : ch === 'left' ? 'Left ear only' : 'Right ear only');
+      const timer = setTimeout(() => { light(false, false); out('now', '—'); }, seconds * 1000);
+      stopCurrent = () => { clearTimeout(timer); try { osc.stop(); } catch { /* stopped */ } off(); out('now', '—'); };
+    };
+
+    const playPhase = (inPhase: boolean) => {
+      stop();
+      const c = audio();
+      const len = Math.floor(c.sampleRate * 3);
+      const buf = c.createBuffer(2, len, c.sampleRate);
+      const L = buf.getChannelData(0); const R = buf.getChannelData(1);
+      // Low-passed noise: easy to localize, not harsh.
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        last = 0.85 * last + 0.15 * (Math.random() * 2 - 1);
+        const fade = Math.min(1, i / 2000, (len - i) / 2000);
+        L[i] = last * fade * 0.8;
+        R[i] = (inPhase ? 1 : -1) * L[i]!;
+      }
+      const src = c.createBufferSource(); src.buffer = buf;
+      const g = c.createGain(); g.gain.value = 0.35;
+      src.connect(g); g.connect(c.destination); src.start();
+      light(true, true);
+      out('now', inPhase ? 'In phase: should sound centered' : 'Out of phase: should sound vague');
+      src.onended = () => { light(false, false); out('now', '—'); };
+      stopCurrent = () => { try { src.stop(); } catch { /* stopped */ } g.disconnect(); };
+    };
+
+    const sweepBtn = root.querySelector<HTMLButtonElement>('[data-sweep]')!;
+    const markBtn = root.querySelector<HTMLButtonElement>('[data-mark]')!;
+    let sweepStart = 0; let sweeping = false; let raf = 0;
+    const endSweep = () => { sweeping = false; cancelAnimationFrame(raf); sweepBtn.textContent = 'Start sweep'; markBtn.disabled = true; };
+    const startSweep = () => {
+      stop();
+      const c = audio();
+      marks = []; out('low', '—'); out('high', '—');
+      const osc = c.createOscillator(); const t0 = c.currentTime + 0.05;
+      osc.frequency.setValueAtTime(20, t0);
+      osc.frequency.exponentialRampToValueAtTime(20000, t0 + SWEEP_S);
+      const env = c.createGain();
+      env.gain.setValueAtTime(0, t0); env.gain.linearRampToValueAtTime(1, t0 + 0.2);
+      env.gain.setValueAtTime(1, t0 + SWEEP_S - 0.2); env.gain.linearRampToValueAtTime(0, t0 + SWEEP_S);
+      osc.connect(env);
+      const off = toEars(c, env, { left: 1, right: 1 }, 0.2);
+      osc.start(t0); osc.stop(t0 + SWEEP_S);
+      sweepStart = t0; sweeping = true; light(true, true);
+      sweepBtn.textContent = 'Stop sweep'; markBtn.disabled = false;
+      const tick = () => {
+        if (!sweeping) return;
+        const t = c.currentTime - sweepStart;
+        out('now', formatHz(sweepFrequency(t, SWEEP_S)));
+        if (t >= SWEEP_S) { endSweep(); light(false, false); out('now', '—'); return; }
+        raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+      stopCurrent = () => { try { osc.stop(); } catch { /* stopped */ } off(); endSweep(); out('now', '—'); };
+    };
+    sweepBtn.addEventListener('click', () => (sweeping ? stop() : startSweep()));
+    markBtn.addEventListener('click', () => {
+      if (!sweeping || !ctx) return;
+      const f = sweepFrequency(ctx.currentTime - sweepStart, SWEEP_S);
+      marks.push(f);
+      out('low', formatHz(Math.min(...marks)));
+      if (marks.length > 1) out('high', formatHz(Math.max(...marks)));
+    });
+
+    const delayBtn = root.querySelector<HTMLButtonElement>('[data-delay]')!;
+    const tapBtn = root.querySelector<HTMLButtonElement>('[data-tap]')!;
+    let beats: number[] = []; let taps: number[] = []; let delayRunning = false;
+    const finishDelay = () => {
+      delayRunning = false; tapBtn.disabled = true; delayBtn.disabled = false; light(false, false);
+      const r = estimateDelay(beats, taps);
+      if (!r || r.used < 6) { out('delay', '—'); out('spread', '—'); out('verdict', 'Not enough taps matched the clicks. Try again and tap with each click.'); return; }
+      out('delay', `${Math.round(Math.max(0, r.delayMs))} ms`);
+      out('spread', `± ${Math.round(r.spreadMs)} ms`);
+      out('verdict', `${delayVerdict(Math.max(0, r.delayMs))}${r.spreadMs > 40 ? '. Tapping was uneven, so run it again for a steadier result.' : ''}`);
+    };
+    delayBtn.addEventListener('click', () => {
+      stop();
+      const c = audio();
+      beats = []; taps = []; delayRunning = true; delayBtn.disabled = true; tapBtn.disabled = false; tapBtn.focus();
+      out('delay', '…'); out('spread', '—'); out('verdict', 'Tap with each click');
+      const startAt = c.currentTime + 0.8;
+      // Clock mapping taken once: page time (ms) at which the audio clock reaches t.
+      // Beats are timed from when the page plays each click, so the result includes
+      // every delay after that: browser, system, Bluetooth and the headphones.
+      const perfNow = performance.now(); const ctxNow = c.currentTime;
+      const perfAtCtx = (t: number) => perfNow + (t - ctxNow) * 1000;
+      for (let i = 0; i < BEATS; i++) {
+        const at = startAt + (i * BEAT_MS) / 1000;
+        const osc = c.createOscillator(); osc.frequency.value = 1000;
+        const env = c.createGain();
+        env.gain.setValueAtTime(0, at); env.gain.linearRampToValueAtTime(1, at + 0.002); env.gain.exponentialRampToValueAtTime(0.001, at + 0.06);
+        osc.connect(env); toEars(c, env, { left: 1, right: 1 }, 0.3);
+        osc.start(at); osc.stop(at + 0.08);
+        beats.push(perfAtCtx(at));
+      }
+      out('now', 'Clicks playing');
+      setTimeout(finishDelay, 800 + BEATS * BEAT_MS + 400);
+    });
+    const tap = (e: Event) => { if (!delayRunning) return; e.preventDefault(); taps.push(performance.now()); light(true, true); setTimeout(() => light(false, false), 80); };
+    tapBtn.addEventListener('pointerdown', tap);
+    root.addEventListener('keydown', (e) => { if (delayRunning && e.code === 'Space') tap(e); });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-ch]').forEach((b) => b.addEventListener('click', () => playChannel(b.dataset.ch as Channel)));
+    root.querySelector('[data-auto]')!.addEventListener('click', () => {
+      const seq: Channel[] = ['left', 'right', 'both'];
+      seq.forEach((ch, i) => setTimeout(() => playChannel(ch, 1.5), i * 1800));
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-phase]').forEach((b) => b.addEventListener('click', () => playPhase(b.dataset.phase === 'in')));
+
+    if (!('AudioContext' in window)) {
+      out('now', 'Your browser cannot play generated sound');
+      root.querySelectorAll('button').forEach((b) => ((b as HTMLButtonElement).disabled = true));
+    } else {
+      const probe = window.AudioContext.prototype as unknown as Record<string, unknown>;
+      out('browser', 'outputLatency' in probe ? 'Your browser also reports its own audio output delay after the first sound plays.' : '');
+    }
+    // After any sound starts, show the browser's own reported output latency where available.
+    root.addEventListener('click', () => {
+      setTimeout(() => {
+        if (ctx && typeof ctx.outputLatency === 'number' && ctx.outputLatency > 0) out('browser', `Browser-reported output delay: ${Math.round(ctx.outputLatency * 1000)} ms (this is only what your system tells the browser; Bluetooth buffering may add more).`);
+      }, 400);
+    });
+  }
+</script>
+
+<style>
+  .notice { border-left: 3px solid var(--color-primary); padding: 8px 12px; background: var(--color-primary-tint); border-radius: var(--radius-sm); margin: 0; }
+  .block { display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--color-border); }
+  .block-title { font-size: 17px; margin: 0; }
+  .block p { margin: 0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btns .btn { flex: 1 1 120px; }
+  .link-btn { background: none; border: 0; padding: 4px 0; color: var(--color-primary); text-decoration: underline; cursor: pointer; align-self: flex-start; font: inherit; }
+  .tap { width: 100%; min-height: 96px; border: 2px dashed var(--color-border-strong); border-radius: var(--radius-md); background: var(--color-bg); font: 600 20px var(--font-heading); color: var(--color-text); cursor: pointer; touch-action: manipulation; user-select: none; }
+  .tap:not([disabled]) { border-color: var(--color-primary); }
+  .tap[disabled] { opacity: 0.6; cursor: default; }
+  .ears { display: flex; justify-content: space-between; gap: 16px; }
+  .ear { flex: 1; text-align: center; padding: 10px 0; border-radius: var(--radius-md); border: 1px solid var(--color-border-on-dark); font-weight: 700; opacity: 0.6; transition: opacity 0.1s, background 0.1s; }
+  .ear.on { opacity: 1; background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .divider { height: 1px; background: var(--color-border-on-dark); }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .stat { font-size: 22px; font-weight: 600; }
+  @media (prefers-reduced-motion: reduce) { .ear { transition: none; } }
+</style>

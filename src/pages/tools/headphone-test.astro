@@ -1,0 +1,78 @@
+---
+import ToolLayout from '@/layouts/ToolLayout.astro';
+import HeadphoneTest from '@/tools/headphone-test/HeadphoneTest.astro';
+import { liveLinks } from '@/lib/catalog';
+---
+<ToolLayout
+  title="Headphone Test: Left and Right, Frequency and Delay"
+  description="Free online headphone test: check left and right channels, wiring polarity, bass to treble with a 20 Hz–20 kHz sweep, and Bluetooth delay, in your browser."
+  h1="Headphone test"
+  intro="Check that your headphones play the right sound in each ear, are wired correctly, cover the full range from bass to treble, and how much delay you hear. Four quick tests, nothing to install, no recording."
+  crumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Headphone test' }]}
+  relatedTools={liveLinks(['/tools/refresh-rate-test/', '/tools/mouse-dpi-test/', '/tools/double-click-test/'])}
+  faq={[
+    { q: 'How do I test my headphones left and right?', a: 'Put the headphones on the right way round (most are marked L and R), turn the volume down, and press Left, Right and Both in the first test. Left should play only in your left ear, Right only in your right, and Both in the middle of your head.' },
+    { q: 'Why is sound only coming out of one side of my headphones?', a: 'Check the plug first: push it fully into the socket and try another device. On Windows, check that Mono audio is off and that the left and right balance are at the same level under Settings, System, Sound. If one side is still silent on every device, the cable or that side\'s driver is likely faulty.' },
+    { q: 'Why do left and right sound swapped?', a: 'Check you are wearing them the right way round, then check any balance or channel-swap setting in your sound software. If the test still plays Left in your right ear on more than one device, the wiring is swapped.' },
+    { q: 'What does the polarity test show?', a: 'It plays the same sound in both ears, first in phase and then with one side inverted. With correct wiring, the in-phase sound is focused in the center and the out-of-phase sound is vague. If it is the other way round, one side is wired backwards. It only works with stereo headphones.' },
+    { q: 'Why can\'t I hear the highest frequencies?', a: 'Normal human hearing covers about 20 Hz to 20,000 Hz, but hearing loss with age is greatest at high frequencies, so many adults stop hearing the sweep well before 20 kHz. Many headphones and speakers also play less at the very top and bottom of the range.' },
+    { q: 'How accurate is the delay test?', a: 'It estimates the delay you hear, from the moment the page plays a click until you hear it. Your tapping adds some error, so it reports the median of your taps and how steady they were. Use it to compare connections, such as wired against Bluetooth, rather than as a lab figure.' },
+    { q: 'Is it safe for my ears?', a: 'Start with the volume low and raise it slowly. The sweep and tones are played at a reduced level, but your device volume decides how loud they are. Stop if anything is uncomfortable.' },
+    { q: 'Does this test record my microphone?', a: 'No. It only plays sound generated on this page. It never asks for microphone access, and nothing is uploaded or stored.' },
+  ]}
+>
+  <HeadphoneTest slot="tool" />
+
+  <h2 style="margin-top:0">How to use the headphone test</h2>
+  <ol>
+    <li><strong>Turn the volume down</strong> on your computer or phone, then put the headphones on the right way round.</li>
+    <li><strong>Left and right:</strong> press each button. The L and R markers light up to show where the sound should be.</li>
+    <li><strong>Polarity:</strong> play In phase, then Out of phase, and compare where the sound seems to come from.</li>
+    <li><strong>Frequency sweep:</strong> start it and press Mark when you first hear the tone and again when it fades out at the top.</li>
+    <li><strong>Delay:</strong> start it and tap along with all 16 clicks. Repeat once to check you get a similar number.</li>
+  </ol>
+  <p>The tests work with wired and wireless headphones, earbuds, gaming headsets and speakers. Use a laptop or desktop browser for the delay test; it also works on phones.</p>
+
+  <h2>Left and right test: what your result means</h2>
+  <ul>
+    <li><strong>Left plays left, right plays right, both sounds centered:</strong> your channels are working and the right way round.</li>
+    <li><strong>Sound in both ears for Left or Right:</strong> your system is mixing to mono. On Windows 11, open Settings → System → Sound and turn off <strong>Mono audio</strong>.</li>
+    <li><strong>Both sounds off-center:</strong> one side is louder. In the same Sound settings, open your output device's properties and set the left and right balance to the same level.</li>
+    <li><strong>Left and right swapped:</strong> check you are wearing them correctly (look for L and R marks), then check your sound software. Swapped on every device means swapped wiring.</li>
+    <li><strong>One side silent:</strong> see the troubleshooting steps below.</li>
+  </ul>
+
+  <h2>Polarity test: is one side wired backwards?</h2>
+  <p>A headphone driver moves in and out to make sound. If one side is wired the opposite way, the two sides push against each other. Bass sounds thinner and the stereo image feels odd, even though both sides play.</p>
+  <p>This test plays the same noise in both ears twice. <strong>In phase</strong>, both sides move together, and a correctly wired pair places the sound clearly in the center of your head. <strong>Out of phase</strong>, one side is inverted, so the sound should seem vague, spread out or hard to place. If the in-phase sound is the vague one, one side's wiring is likely reversed. That can happen with cheap or counterfeit headphones or after a repair. The test needs stereo headphones: on a mono headset the out-of-phase sound may be nearly silent.</p>
+
+  <h2>Frequency sweep: bass, treble and your hearing</h2>
+  <p>Normal human hearing covers roughly <strong>20 Hz to 20,000 Hz</strong> (20 kHz). The sweep plays every frequency in that range, rising evenly by octave, so you can hear where the bass starts and where the treble disappears.</p>
+  <ul>
+    <li><strong>Low end:</strong> where you first hear the sweep depends mostly on the headphones. Small earbuds that do not seal well lose deep bass; a good seal brings it back.</li>
+    <li><strong>High end:</strong> where the sweep fades out depends mostly on your ears. Hearing loss with age is greatest at high frequencies, so most adults stop hearing it before 20 kHz. This is a rough check, not a hearing test.</li>
+    <li><strong>Rattles or buzzing</strong> at one point in the sweep can point to a damaged driver or a loose part. Try the other side and another pair to compare.</li>
+    <li><strong>A side that cuts out</strong> or sounds very different from the other during the sweep suggests a mismatch between the two drivers.</li>
+  </ul>
+
+  <h2>Delay test: wired vs Bluetooth</h2>
+  <p>Wired headphones add almost no delay. Bluetooth headphones have to compress, send and buffer the sound, which adds a delay you can sometimes notice as lip sync being off in videos or sounds arriving late in games.</p>
+  <p>How much delay is noticeable? In SoundGuys' testing, delays under about 20 ms are not perceptible, some people struggle to notice 40 to 80 ms, and above 150 ms becomes quite noticeable. In the same 2021 tests on four Android phones, the common Bluetooth codecs averaged around 300 ms or more (SBC 308 ms, aptX 316 ms, LDAC 324 ms, AAC 369 ms), with large differences between phones. Newer phones and codecs can do much better, which is why it is worth measuring your own setup.</p>
+  <p>The delay test plays 16 clicks and you tap along. It matches each tap to its click, takes the median, and shows how steady your tapping was. The result includes everything between the page and your ears: the browser, your operating system, Bluetooth and the headphones. Your browser may also report its own output delay, shown under the results, but that figure does not include all Bluetooth buffering.</p>
+  <p><strong>To reduce delay:</strong> use a wired connection or the low-latency 2.4 GHz dongle that some gaming headsets include, turn on any game or low-latency mode in the headphone's app, and keep the headphones close to the device.</p>
+
+  <h2>Headphones not working? Troubleshooting checklist</h2>
+  <ol>
+    <li><strong>Check the output device.</strong> On Windows 11, Settings → System → Sound → Output: make sure your headphones are selected. On a Mac, check System Settings → Sound → Output.</li>
+    <li><strong>Check the plug.</strong> Push it in fully. A plug that is not seated, or a plug type the socket does not expect, can cause one-sided or mono sound.</li>
+    <li><strong>Try another device</strong> and another port. If the fault follows the headphones, the headphones are the problem; if not, it is the computer's settings or socket.</li>
+    <li><strong>For Bluetooth:</strong> remove the headphones from your Bluetooth list, pair them again, and update the headphone's firmware in its app if it has one.</li>
+    <li><strong>Check Mono audio and balance</strong> in your system's sound settings, as above.</li>
+    <li><strong>Wiggle the cable gently near both ends</strong> while the left and right test plays. Crackling or cutting out points to a broken wire.</li>
+  </ol>
+
+  <h2>How this test works</h2>
+  <p>Every sound is generated in your browser with the Web Audio API. Nothing is downloaded or recorded. The left and right test sends a tone to only one output channel at a time. The polarity test plays the same filtered noise in both channels, inverting one side for the out-of-phase version. The sweep is a logarithmic tone from 20 Hz to 20 kHz over 30 seconds. The delay test schedules 16 clicks 600 ms apart on the audio clock and compares them with your taps.</p>
+
+  <p class="small muted">Sources: <a href="https://openstax.org/books/college-physics-2e/pages/17-6-hearing" rel="nofollow">OpenStax College Physics 2e, 17.6 Hearing</a> (hearing range, high-frequency loss); <a href="https://support.microsoft.com/en-US/windows/hardware/bluetooth/fix-bluetooth-audio-only-playing-in-one-channel" rel="nofollow">Microsoft Support, Fix Bluetooth audio only playing in one channel</a> (Mono audio, balance); <a href="https://audiocheck.net/soundtests_headphones.php" rel="nofollow">AudioCheck headphone tests</a> (polarity test); <a href="https://soundguys.com/android-bluetooth-latency-22732" rel="nofollow">SoundGuys, Android Bluetooth latency</a> (delay figures and perception, 2021). Checked December 4, 2026.</p>
+</ToolLayout>

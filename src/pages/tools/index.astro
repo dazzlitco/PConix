@@ -6,7 +6,7 @@ import { byHub, find } from '@/lib/catalog';
 const tools = byHub('tools');
 const groups = [
   { title: 'Gaming and mouse', tags: ['Gaming', 'Mouse'] },
-  { title: 'Monitor', tags: ['Monitor'] },
+  { title: 'Monitor and audio', tags: ['Monitor', 'Audio'] },
   { title: 'PC building', tags: ['Build'] },
   { title: 'Homelab and local AI', tags: ['Homelab', 'Local AI'] },
 ].map((g) => ({ ...g, items: tools.filter((t) => g.tags.includes(t.tag)).sort((a, b) => Number(b.live) - Number(a.live)) }));

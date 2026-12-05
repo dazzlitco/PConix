@@ -14,6 +14,7 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 
 | ID | Date | Session | Summary |
 | --- | --- | --- | --- |
+| R-041 | 2026-12-04 | Draft page #57: Headphone test | Competitor review; 4-part tool + guide built on branch draft/57-headphone-test; awaiting Anjam's review |
 | R-039 | 2026-12-04 | Competitor research + Batch 4 remap | 10 competitors analysed in Semrush; Batch 4 rebuilt with every keyword at KD ≤ 20 (D-031) |
 | R-038 | 2026-12-04 | Keyword research for Batch 4 | 25 new pages planned (56–80) from Semrush data; 6 quick wins on existing pages (D-030) |
 | R-037 | 2026-12-04 | Backlink audit + disavow file | 2,031 referring domains reviewed in Semrush; 2,030 spam domains in a disavow file (D-029); 1 real link kept |
@@ -57,6 +58,36 @@ Add a new entry at the top of the log after every session. Never edit or delete 
 ---
 
 ## Log
+
+### R-041 · 2026-12-04 · Draft: page #57 Headphone test
+
+**Asked:** draft page #57 with a competitor review, a review link, image keywords and anything needed from Anjam.
+
+**Competitor review** (SERPs for "headphone test left and right", "online headphone test", "headphone delay test")
+
+| Page | Words | Images | Strength | Weakness |
+| --- | --- | --- | --- | --- |
+| webcammictest.com/headphones | ~550 | none found | Ranks #1 for "headphone test"; left/right with auto-play | Thin; no Hz ranges; no FAQ; keyword repetition |
+| webcammictest.com/headphones/delay | ~550 | none found | Tap-to-marker delay test, median of 5 marks, codec FAQ | Separate page; one test only |
+| audiocheck.net headphone tests | ~2,200 | few | Deepest test set (sweeps, polarity, THD, binaural) | Old (2009–2022 copyright, Massdrop prices); paywalled downloads; no FAQ |
+| mictest.dev, headphonecheck.org, others | – | – | Single-purpose left/right tools | Could not be fetched; small tool pages |
+
+Gap PConix fills: four tests on one page (left/right, polarity, 20 Hz–20 kHz sweep with marks, tap-along delay). Fixes are cited (Microsoft Mono audio and balance). Bluetooth delay figures and perception thresholds are cited (SoundGuys 2021). Also a troubleshooting checklist, a no-recording statement and an 8-question FAQ.
+
+**Built** (branch `draft/57-headphone-test`, not merged)
+- `src/tools/headphone-test/logic.ts`: channel gains, log sweep and its inverse, Hz formatting, tap-delay estimate (median and MAD) and delay verdict; 9 tests.
+- `HeadphoneTest.astro`: Web Audio. Channel-merger isolation for left/right; filtered noise with one side inverted for polarity; 30 s exponential sweep with marks; 16 clicks 600 ms apart with tap matching; shows the browser-reported outputLatency where available.
+- `src/pages/tools/headphone-test.astro`: about 1,060 words of body text plus an 8-question FAQ (about 1,470 in all).
+- New "Audio" tag; the tools hub group is now "Monitor and audio". Linked from the refresh rate, double click and dead pixel tests.
+- Checks: build 0 errors; 81 tests on this branch; 0 broken links; SEO audit 0 errors.
+- Chromium simulation: Left lit the L marker only; the sweep read 200 Hz at 10 s, as expected; taps 120 ms after each click measured 130 ms (harness overhead). No overflow at 375 px.
+- Review preview published as a private artifact.
+
+**Open**
+- Anjam's review, images and a decision on publishing now or on a schedule.
+- Merging: branches #56 and #57 both add a register entry and a catalog line, so expect simple merge conflicts.
+
+---
 
 ### R-039 · 2026-12-04 · Competitor research and Batch 4 remap
 
